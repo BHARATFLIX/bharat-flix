@@ -4,7 +4,7 @@
   "start_url": "/bharat-flix/index.html",
   "scope": "/bharat-flix/",
   "display": "standalone",
-  "background_color": "#FF6A00",
+  "background_color": "#FFFFFF",
   "theme_color": "#FF6A00",
   "icons": [
     {
