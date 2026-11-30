@@ -86,7 +86,7 @@ const SUPABASE_URL="https://noujvlvcddquyubwzsjm.supabase.co";
 const SUPABASE_KEY="sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const BF_GODAM_ID="-1003847641214";
-let BF_USER_ID=localStorage.getItem('bf_user_id')||crypto.randomUUID(); localStorage.setItem('bf_user_id',BF_USER_inputअ
+let BF_USER_ID=localStorage.getItem('bf_user_id')||crypto.randomUUID(); localStorage.setItem('bf_user_id',BF_USER_ID);
 function applyLang(code){document.documentElement.lang=code;let d=DICT[code]||DICT['en'];document.querySelectorAll('[data-t]').forEach(el=>{let k=el.getAttribute('data-t');if(d[k])el.innerText=d[k];});document.querySelectorAll('[data-tph]').forEach(el=>{let k=el.getAttribute('data-tph');if(d[k])el.placeholder=d[k];});}
 function changeLang(code){localStorage.setItem('bf_lang',code);applyLang(code);toast('Language Badal Gayi');}
 function saveAllSettingsLocal(){let payload={language:document.getElementById('appLang').value,quality:document.getElementById('appQuality').value,volume:document.getElementById('appVolume').value,dark_mode:document.getElementById('swTheme').classList.contains('on'),notifications:document.getElementById('swNoti').classList.contains('on')};localStorage.setItem('bf_settings',JSON.stringify(payload));localStorage.setItem('bf_lang',payload.language);applyLang(payload.language);toast('Setting Save');}
