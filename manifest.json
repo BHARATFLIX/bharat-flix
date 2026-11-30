@@ -5,7 +5,7 @@
   "scope": "/bharat-flix/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#FF6A00",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "https://bharatflix.github.io/bharat-flix/apk-icon.png",
