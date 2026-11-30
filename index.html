@@ -162,7 +162,7 @@ function notInterestedShort(){let v=shortList[shortIdx].v;getCount(v.id).notInte
 function closeShortSheets(){document.getElementById('shortCommentSheet').classList.remove('open');document.getElementById('shortMenuSheet').classList.remove('open');document.getElementById('profileSheet').classList.remove('open');document.getElementById('bellSheet').style.display='none';let vid=document.getElementById('shortMainVideo');if(document.getElementById('shortPlayer').classList.contains('open'))vid.play();}
 function goHomeFromShort(){closeShortPlayer();}function openUploadFromShort(){closeShortPlayerNoBack();forceAppHome();togglePop('uploadBox');}function openSubsFromShort(){closeShortPlayerNoBack();forceAppHome();togglePop('notiBox');}
 let deferredPrompt=null,installBtn=document.getElementById('installBtn');
-function isReallyInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||localStorage.getItem('bf_installed')==='yes';}
+function isReallyInstalled(){ return false; }
 function setInstallState(){if(isReallyInstalled()){installBtn.style.display='none';}else{installBtn.style.display='block';installBtn.textContent='Install';installBtn.style.background='#2563eb';}}setInstallState();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setInstallState();});
 window.addEventListener('appinstalled',()=>{deferredPrompt=null;localStorage.setItem('bf_installed','yes');toast('Install Ho Gaya - App Ki Tarah Khul Gaya');setInstallState();});
