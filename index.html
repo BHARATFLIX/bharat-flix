@@ -60,22 +60,52 @@
   <div style="display:flex; align-items:center; gap:8px;">
     <div style="display:flex; align-items:center; gap:6px; flex:1;">
       <img src="logo.png" style="width:38px; height:38px; border-radius:50%;">
-      <div style="font-weight:900; font-size:20px; line-height:18px;">
-        <div style="color:#ff8c00;">Bharat</div>
-        <div style="color:#1a9a00;">Flix</div>
+      <div style="font-weight:900; font-size:22px; line-height:20px;">
+        <div style="background:linear-gradient(180deg,#ff9933,#ff6a00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0px 2px 0px #b35400, 0px 3px 2px rgba(0,0,0,0.3);">Bharat</div>
+        <div style="background:linear-gradient(180deg,#2ecc71,#006400); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0px 2px 0px #004d00, 0px 3px 2px rgba(0,0,0,0.3);">Flix</div>
       </div>
     </div>
-    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">🔍</button>
-    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0; position:relative;">🔔<span style="position:absolute; top:5px; right:7px; width:8px; height:8px; background:red; border-radius:50%;"></span></button>
-    <button style="background:#1a73e8; color:white; border:none; padding:8px 14px; border-radius:20px; font-weight:bold;">Install</button>
-    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">⚙️</button>
+    <button onclick="toggleSearch()" style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">🔍</button>
+    <button onclick="toggleNotif()" style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0; position:relative;">🔔<span id="notifDot" style="position:absolute; top:5px; right:7px; width:8px; height:8px; background:red; border-radius:50%;"></span></button>
+    <button onclick="toggleSetting()" style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">⚙️</button>
   </div>
-  <div style="display:flex; gap:8px; overflow-x:auto; margin-top:10px;">
-    <button style="background:black; color:white; border:none; padding:7px 16px; border-radius:20px;">All</button>
-    <button style="background:red; color:white; border:none; padding:7px 16px; border-radius:20px; font-weight:bold;">🔴 LIVE</button>
-    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Music</button>
-    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Comedy</button>
-    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Bhakti</button>
+
+  <!-- SEARCH BAR -->
+  <div id="searchBar" style="display:none; margin-top:8px; display:flex; gap:6px; align-items:center; background:#f0f0f0; border-radius:25px; padding:6px 10px;">
+    <span>🔍</span>
+    <input id="searchInput" oninput="doSearch(this.value)" placeholder="Search..." style="flex:1; border:none; background:transparent; outline:none; font-size:15px;">
+    <button onclick="startVoice()" style="border:none; background:white; width:32px; height:32px; border-radius:50%;">🎙️</button>
+    <button onclick="toggleSearch()" style="border:none; background:transparent; font-size:16px;">✖</button>
+  </div>
+  <div id="voiceStatus" style="display:none; text-align:center; font-size:13px; color:red; margin-top:4px;">🎙️ Listening... बोलिए...</div>
+
+  <!-- NOTIFICATION -->
+  <div id="notifBox" style="display:none; margin-top:8px; background:white; border:1px solid #ddd; border-radius:12px; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+    <b>Notifications</b>
+    <div style="margin-top:8px; padding:8px; background:#f9f9f9; border-radius:8px;">🔴 New LIVE started - Bhakti Special</div>
+    <div style="margin-top:6px; padding:8px; background:#f9f9f9; border-radius:8px;">🎵 New Music Video Added</div>
+    <button onclick="clearNotif()" style="margin-top:8px; width:100%; padding:8px; border:none; background:#f0f0f0; border-radius:8px;">Clear All</button>
+  </div>
+
+  <!-- SETTING -->
+  <div id="settingBox" style="display:none; margin-top:8px; background:white; border:1px solid #ddd; border-radius:12px; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+    <b>Settings</b>
+    <div onclick="alert('Dark Mode Coming Soon')" style="padding:10px; background:#f9f9f9; border-radius:8px; margin-top:8px;">🌙 Dark Mode</div>
+    <div onclick="alert('History Cleared')" style="padding:10px; background:#f9f9f9; border-radius:8px; margin-top:6px;">🗑️ Clear History</div>
+    <div onclick="alert('About Bharat Flix v1.0')" style="padding:10px; background:#f9f9f9; border-radius:8px; margin-top:6px;">ℹ️ About</div>
+  </div>
+
+  <!-- CATEGORY -->
+  <div style="display:flex; gap:6px; overflow-x:auto; margin-top:8px; padding-bottom:2px; white-space:nowrap;">
+    <button onclick="filterCat('all',this)" style="background:black; color:white; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">All</button>
+    <button onclick="filterCat('live',this)" style="background:red; color:white; border:none; padding:5px 12px; border-radius:8px; font-size:13px; font-weight:bold;">🔴 LIVE</button>
+    <button onclick="filterCat('music',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Music</button>
+    <button onclick="filterCat('comedy',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Comedy</button>
+    <button onclick="filterCat('bhakti',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Bhakti</button>
+    <button onclick="filterCat('gaming',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Gaming</button>
+    <button onclick="filterCat('news',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">News</button>
+    <button onclick="filterCat('cricket',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Cricket</button>
+    <button onclick="filterCat('movies',this)" style="background:#f0f0f0; border:none; padding:5px 12px; border-radius:8px; font-size:13px;">Movies</button>
   </div>
 </header>
 
