@@ -1,250 +1,501 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bharat Flix</title>
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
-    body { background:#0f0f0f; color:#fff; }
-    header { position:sticky; top:0; background:#0f0f0f; display:flex; gap:8px; padding:10px; align-items:center; flex-wrap:wrap; }
-    .logo { color:red; font-weight:900; font-size:22px; }
-    input, select, textarea { padding:10px 12px; border-radius:12px; border:1px solid #333; background:#121212; color:#fff; width:100%; margin:6px 0; }
-    button { padding:9px 14px; border-radius:20px; border:0; background:#272727; color:#fff; cursor:pointer; }
-    button.red { background:red; }
-    button.active { background:#fff; color:#000; }
-    .chips { display:flex; gap:8px; padding:10px; overflow:auto; }
-    .feed { padding:10px; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
-    .card { background:#1a1a1a; border-radius:12px; overflow:hidden; cursor:pointer; }
-    .card video { width:100%; height:160px; object-fit:cover; }
-    .card b { display:block; padding:8px; }
-    .card span { display:block; padding:0 8px 8px; color:#aaa; font-size:13px; }
-    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .player { position:fixed; inset:0; background:#000; z-index:99; display:none; flex-direction:column; }
-    .player video { width:100%; flex:1; }
-    .modal { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:100; display:none; align-items:center; justify-content:center; }
-    .box { background:#1a1a1a; padding:18px; border-radius:14px; width:92%; max-width:430px; max-height:88vh; overflow:auto; }
-    .box label { display:block; margin-top:12px; color:#aaa; font-size:13px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bharat Flix</title>
+<style>
+    * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui; background: #0f0f0f; color: #fff; }
+  body.light { background: #fff; color: #000; }
+  header { position: sticky; top: 0; background: #0f0f0f; padding: 10px; display: flex; gap: 8px; align-items: center; }
+  body.light header { background: #fff; }
+  .logo { font-weight: 900; font-size: 22px; letter-spacing: 0.5px; }
+  .logo span { color: red; }
+  input, select { padding: 9px; border-radius: 20px; border: 1px solid #333; background: #121212; color: #fff; flex: 1; }
+  button { padding: 8px 12px; border-radius: 20px; border: 0; cursor: pointer; }
+  .red { background: red; color: #fff; }
+  .chip { padding: 7px 12px; border-radius: 20px; background: #272727; color: #fff; }
+  .chip.on { background: #fff; color: #000; }
+  .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+  .card { background: #1a1a1a; border-radius: 12px; overflow: hidden; padding-bottom: 8px; }
+  .card video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .card b { display: block; padding: 4px 8px; }
+  .card span { display: block; padding: 0 8px; opacity: 0.7; font-size: 12px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 50; }
+  .box { background: #1a1a1a; width: 92%; max-width: 420px; padding: 16px; border-radius: 14px; }
+  .row { display: flex; gap: 8px; margin-top: 10px; }
+  .row > * { flex: 1; }
+</style>
 </head>
 <body>
 
-  <!-- ===== HEADER - YOUTUBE JAISA ===== -->
-  <header>
-    <div class="logo">Bharat Flix</div>
-    <input id="searchBox" style="flex:1; min-width:140px;" placeholder="Search..." oninput="doSearchLive(this.value)">
-    <button onclick="voiceSearch()">🎙️</button>
-    <button onclick="goHome()" data-t="home">Home</button>
-    <button onclick="showShorts()" data-t="shorts">Shorts</button>
-    <button onclick="goLive()" data-t="live">Live</button>
-    <button onclick="openHistory()" data-t="history">History</button>
-    <button onclick="openDashboard()" data-t="dashboard">Dashboard</button>
-    <button onclick="openSetting()">⚙️ <span data-t="settingTitle">Setting</span></button>
-    <button class="red" onclick="openUpload()" data-t="uploadBtn">Upload</button>
-    <button onclick="openProfile()" data-t="you">You</button>
-  </header>
+<header>
+  <div class="logo">Bharat<span>Flix</span></div>
+  <input id="search" placeholder="Search">
+  <button onclick="goHome()" id="tHome">Home</button>
+  <button onclick="goLive()" class="red">Live</button>
+  <button onclick="openModal('settingBox')">Setting</button>
+  <button onclick="openModal('profileBox')">Profile</button>
+  <button onclick="openModal('uploadBox')" class="red" id="tUpload">Upload</button>
+</header>
 
-  <!-- ===== CHIPS ===== -->
-  <div class="chips" id="chips"></div>
+<div id="chips" style="display:flex; gap:8px; padding:10px; overflow:auto;"></div>
 
-  <!-- ===== FEED ===== -->
-  <div class="feed" id="feed"></div>
+<div class="feed" id="feed"></div>
 
-  <!-- ===== PLAYER - LIKE / SUBSCRIBE / SAVE / SHARE / COMMENT ===== -->
-  <div class="player" id="player">
-    <button style="position:absolute; top:10px; right:10px; z-index:2;" onclick="closeLongPlayer()">✕</button>
-    <video id="mainVideo" controls></video>
-    <div style="padding:12px; overflow:auto;">
-      <h3 id="pTitle"></h3>
-      <p id="pDesc" style="color:#aaa; margin:6px 0;"></p>
-      <div class="row">
-        <button onclick="doLike()">👍 <span data-t="like">Like</span> <span id="likeC">0</span></button>
-        <button onclick="doSubscribeCount()" data-t="subscribe">Subscribe</button>
-        <button onclick="doSaveCount()" data-t="save">Save</button>
-        <button onclick="shareShortReal()" data-t="share">Share</button>
-      </div>
-      <div class="row">
-        <input id="cmtInput" placeholder="Write Comment..." style="flex:1;">
-        <button class="red" onclick="addComment()" data-t="commentBtn">Send</button>
-      </div>
-      <div id="cmtList" style="margin-top:10px;"></div>
+<!-- LIVE SECTION -->
+<div id="liveSection" style="display:none; padding:10px;">
+  <h3>Live Now</h3>
+  <div id="liveFeed" class="feed"></div>
+  <button class="red" onclick="goLiveReal()">Go Live</button>
+  <video id="liveCam" autoplay muted playsinline style="width:100%; display:none; margin-top:10px;"></video>
+  <div class="row">
+    <input id="liveChatInput" placeholder="Live Chat...">
+    <button class="red" onclick="sendLiveChat()">Send</button>
+  </div>
+  <div id="liveChatList"></div>
+  <button onclick="stopLive()" style="margin-top:10px;">Stop Live</button>
+</div>
+
+<!-- PLAYER -->
+<div id="player" class="modal">
+  <div class="box">
+    <video id="pVideo" controls style="width:100%; border-radius:10px;"></video>
+    <h3 id="pTitle"></h3>
+    <div class="row">
+      <button class="red" onclick="doLike()">Like <span id="pLike">0</span></button>
+      <button onclick="doSave()">Save</button>
+      <button onclick="doShare()">Share</button>
+      <button onclick="closePlayer()">Close</button>
+    </div>
+    <div class="row">
+      <input id="cInput" placeholder="Comment...">
+      <button class="red" onclick="addComment()">Send</button>
+    </div>
+    <div id="cList"></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profileBox" class="modal">
+  <div class="box">
+    <h3 id="tProfile">Profile</h3>
+    <input id="pfName" placeholder="Full Name">
+    <input id="pfMobile" placeholder="Mobile" style="margin-top:8px;">
+    <input id="pfEmail" placeholder="Email" style="margin-top:8px;">
+    <input id="pfChannel" placeholder="Channel Name" style="margin-top:8px;">
+    <div class="row">
+      <button class="red" onclick="saveProfile()">Save</button>
+      <button onclick="closeModal('profileBox')">Close</button>
     </div>
   </div>
+</div>
 
-  <!-- ===== PROFILE FORM ===== -->
-  <div class="modal" id="profileModal">
-    <div class="box">
-      <h3 data-t="profileTitle">Profile Form</h3>
-      <label data-t="nameLabel">Full Name</label>
-      <input id="pfName">
-      <label data-t="mobileLabel">Mobile Number</label>
-      <input id="pfMobile">
-      <label data-t="emailLabel">Email</label>
-      <input id="pfEmail">
-      <label data-t="channelLabel">Channel Name</label>
-      <input id="pfChannel">
-      <label data-t="bioLabel">Bio / About</label>
-      <textarea id="pfBio"></textarea>
-      <label data-t="langLabel">Language</label>
-      <select id="pfLang" onchange="changeLang(this.value)"></select>
-      <div class="row">
-        <button class="red" onclick="saveProfile()" data-t="saveBtn">Save Profile</button>
-        <button onclick="closeProfile()" data-t="close">Close</button>
-      </div>
+<!-- SETTING -->
+<div id="settingBox" class="modal">
+  <div class="box">
+    <h3 id="tSetting">Setting</h3>
+    <label>Language</label>
+    <select id="langSel" onchange="setLang(this.value)"></select>
+    <label style="margin-top:10px; display:block;">Quality</label>
+    <select id="qSel">
+      <option>Auto</option>
+      <option>1080p</option>
+      <option>720p</option>
+      <option>480p</option>
+    </select>
+    <div class="row">
+      <button onclick="toggleDark()" id="tDark">Dark / Light</button>
+      <button onclick="clearHist()" id="tClear">Clear History</button>
+    </div>
+    <p id="langCount"></p>
+    <button onclick="closeModal('settingBox')">Close</button>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div id="uploadBox" class="modal">
+  <div class="box">
+    <h3 id="tUpload2">Upload</h3>
+    <input id="upTitle" placeholder="Video Title">
+    <input id="upDesc" placeholder="Description" style="margin-top:8px;">
+    <select id="upCat" style="margin-top:8px;">
+      <option>Comedy</option>
+      <option>Bhakti</option>
+      <option>Music</option>
+      <option>News</option>
+      <option>Live</option>
+    </select>
+    <div class="row">
+      <button class="red" onclick="doUploadNow()">Upload Now</button>
+      <button onclick="closeModal('uploadBox')">Close</button>
     </div>
   </div>
-
-  <!-- ===== SETTING ===== -->
-  <div class="modal" id="settingModal">
-    <div class="box">
-      <h3 data-t="settingTitle">Setting</h3>
-      <label data-t="langLabel">Language</label>
-      <select id="langSelect" onchange="changeLang(this.value)"></select>
-      <label data-t="qualityLabel">Quality</label>
-      <select><option>Auto</option><option>1080p</option><option>720p</option><option>480p</option></select>
-      <label data-t="darkLabel">Dark Mode</label>
-      <select onchange="toggleDark(this.value)"><option value="dark">Dark</option><option value="light">Light</option></select>
-      <label data-t="notiLabel">Notification</label>
-      <select><option>On</option><option>Off</option></select>
-      <div class="row">
-        <button class="red" onclick="saveSet()" data-t="saveBtn">Save</button>
-        <button onclick="closeSetting()" data-t="close">Close</button>
-        <button onclick="clearHistory()" data-t="clearHistory">Clear History</button>
-      </div>
-      <p id="langCount" style="color:#aaa; font-size:12px; margin-top:10px;"></p>
-    </div>
-  </div>
-
-  <!-- ===== UPLOAD FORM ===== -->
-  <div class="modal" id="uploadModal">
-    <div class="box">
-      <h3 data-t="uploadTitle">Upload Video</h3>
-      <label data-t="titleLabel">Video Title</label>
-      <input id="upTitle">
-      <label data-t="descLabel">Description</label>
-      <textarea id="upDesc"></textarea>
-      <label data-t="catLabel">Category</label>
-      <select id="upCat"><option>Comedy</option><option>Bhakti</option><option>Music</option><option>News</option></select>
-      <div class="row">
-        <button class="red" onclick="doUploadNow()" data-t="uploadBtn">Upload Now</button>
-        <button onclick="closeUpload()" data-t="close">Close</button>
-      </div>
-    </div>
-  </div>
+</div>
 
 <script>
-  // ===== DICT 107 - 1 भाषा = 1 Line - साफ-साफ =====
-  // [code, All, Home, Shorts, Live, History, Dashboard, Search, Subscribe, Like, Save, Share, You, Setting, Language, Quality, Dark, Noti, Profile, Name, Mobile, Email, Channel, Bio, SaveBtn, Close, UploadTitle, Title, Desc, Category, UploadBtn, CommentBtn, ClearHistory]
-  let RAW = [
-    ["en","All","Home","Shorts","Live","History","Dashboard","Search...","Subscribe","Like","Save","Share","You","Setting","Language","Quality","Dark Mode","Notification","Profile Form","Full Name","Mobile Number","Email","Channel Name","Bio / About","Save Profile","Close","Upload Video","Video Title","Description","Category","Upload Now","Send","Clear History"],
-    ["hi","सभी","होम","Shorts","लाइव","हिस्ट्री","डैशबोर्ड","खोजें...","सब्सक्राइब","लाइक","सेव","शेयर","आप","सेटिंग","भाषा","क्वालिटी","डार्क मोड","नोटिफिकेशन","प्रोफाइल फॉर्म","पूरा नाम","मोबाइल नंबर","ईमेल","चैनल नाम","बायो / परिचय","प्रोफाइल सेव करें","बंद करें","वीडियो अपलोड","वीडियो टाइटल","विवरण","कैटेगरी","अभी अपलोड करें","भेजें","हिस्ट्री साफ करें"],
-    ["ta","அனைத்தும்","முகப்பு","Shorts","லைவ்","வரலாறு","டாஷ்போர்டு","தேடு...","Subscribe","Like","Save","Share","நீங்கள்","அமைப்பு","மொழி","தரம்","டார்க் மோட்","அறிவிப்பு","சுயவிவர படிவம்","முழு பெயர்","மொபைல் எண்","மின்னஞ்சல்","சேனல் பெயர்","பயோ","சுயவிவரத்தை சேமி","மூடு","வீடியோ பதிவேற்றம்","வீடியோ தலைப்பு","விளக்கம்","வகை","இப்போது பதிவேற்று","அனுப்பு","வரலாற்றை அழி"],
-    ["vi","Tất cả","Trang chủ","Shorts","Trực tiếp","Lịch sử","Bảng điều khiển","Tìm kiếm...","Đăng ký","Thích","Lưu","Chia sẻ","Bạn","Cài đặt","Ngôn ngữ","Chất lượng","Chế độ tối","Thông báo","Biểu mẫu hồ sơ","Họ tên","Số điện thoại","Email","Tên kênh","Tiểu sử","Lưu hồ sơ","Đóng","Tải video lên","Tiêu đề video","Mô tả","Danh mục","Tải lên ngay","Gửi","Xóa lịch sử"],
-    ["kui","Ellam","Illu","Shorts","Live","History","Dashboard","Vetuku...","Subscribe","Like","Save","Share","Nivu","Setting","Basa","Quality","Dark Mode","Notification","Profile Form","Pura Naam","Mobile Number","Email","Channel Naam","Bio","Save Profile","Close","Upload Video","Video Title","Description","Category","Upload Now","Send","Clear History"]
-    // ... बाकी 102 भाषा - इसी Pattern में - 1 भाषा = 1 Line - gu, kn, ml, pa, or, as, ur, sa, ne, si, my, th, id, ms, fil, km, lo, zh, ja, ko, ar, fa, tr, ru, uk, pl, de, fr, es, it, pt, nl, sv, no, da, fi, el, he, hu, cs, sk, ro, bg, hr, sr, bs, sl, mk, sq, hy, ka, az, kk, ky, uz, tg, tk, mn, bo, dz, ha, yo, ig, sw, am, so, af, zu, xh, st, sn, ny, rw, mg, mt, ga, cy, eu, ca, gl, eo, la, haw, mi, sm, to, fj, su, jv, ceb, hmn, yi, ps, sd, ug, ku, sat, bho, mai, mag, raj, gom, doi, brx, mni, lus, kok, nys
-  ];
-  let KEYS = ["code","all","home","shorts","live","history","dashboard","search","subscribe","like","save","share","you","settingTitle","langLabel","qualityLabel","darkLabel","notiLabel","profileTitle","nameLabel","mobileLabel","emailLabel","channelLabel","bioLabel","saveBtn","close","uploadTitle","titleLabel","descLabel","catLabel","uploadBtn","commentBtn","clearHistory"];
-  let DICT = {};
-  RAW.forEach(function(r){
-    let o = {};
-    KEYS.forEach(function(k,i){ o[k]=r[i]; });
-    DICT[r[0]] = o;
+// ===== 107 LANGUAGES =====
+// हर भाषा - अलग Line में
+let LANGS = [
+  ["en", "English", "All"],
+  ["hi", "हिन्दी", "सभी"],
+  ["bn", "বাংলা", "সব"],
+  ["te", "తెలుగు", "అన్నీ"],
+  ["mr", "मराठी", "सर्व"],
+  ["ta", "தமிழ்", "அனைத்தும்"],
+  ["ur", "اردو", "سب"],
+  ["gu", "ગુજરાતી", "બધા"],
+  ["kn", "ಕನ್ನಡ", "ಎಲ್ಲಾ"],
+  ["ml", "മലയാളം", "എല്ലാം"],
+  ["pa", "ਪੰਜਾਬੀ", "ਸਭ"],
+  ["or", "ଓଡ଼ିଆ", "ସମସ୍ତ"],
+  ["as", "অসমীয়া", "সকলো"],
+  ["mai", "मैथिली", "सब"],
+  ["sa", "संस्कृतम्", "सर्वे"],
+  ["ks", "کٲشُر", "سٲری"],
+  ["ne", "नेपाली", "सबै"],
+  ["sd", "سنڌي", "سڀ"],
+  ["kok", "कोंकणी", "सगळे"],
+  ["doi", "डोगरी", "सारे"],
+  ["mni", "মণিপুরী", "পুম্নমক"],
+  ["sat", "ᱥᱟᱱᱛᱟᱲᱤ", "ᱡᱷᱚᱛᱚ"],
+  ["bo", "བོད་ཡིག", "ཚང་མ"],
+  ["kui", "କୁଇ", "Ellam"],
+  ["brx", "बड़ो", "गासै"],
+  ["es", "Español", "Todo"],
+  ["fr", "Français", "Tout"],
+  ["de", "Deutsch", "Alle"],
+  ["it", "Italiano", "Tutto"],
+  ["pt", "Português", "Tudo"],
+  ["ru", "Русский", "Все"],
+  ["ja", "日本語", "すべて"],
+  ["ko", "한국어", "전체"],
+  ["zh", "中文", "全部"],
+  ["ar", "العربية", "الكل"],
+  ["fa", "فارسی", "همه"],
+  ["tr", "Türkçe", "Tümü"],
+  ["nl", "Nederlands", "Alles"],
+  ["sv", "Svenska", "Alla"],
+  ["no", "Norsk", "Alle"],
+  ["da", "Dansk", "Alle"],
+  ["fi", "Suomi", "Kaikki"],
+  ["pl", "Polski", "Wszystko"],
+  ["uk", "Українська", "Все"],
+  ["cs", "Čeština", "Vše"],
+  ["sk", "Slovenčina", "Všetko"],
+  ["hu", "Magyar", "Összes"],
+  ["ro", "Română", "Toate"],
+  ["bg", "Български", "Всички"],
+  ["hr", "Hrvatski", "Sve"],
+  ["sr", "Српски", "Све"],
+  ["sl", "Slovenščina", "Vse"],
+  ["et", "Eesti", "Kõik"],
+  ["lv", "Latviešu", "Viss"],
+  ["lt", "Lietuvių", "Visi"],
+  ["el", "Ελληνικά", "Όλα"],
+  ["he", "עברית", "הכל"],
+  ["th", "ไทย", "ทั้งหมด"],
+  ["vi", "Tiếng Việt", "Tất cả"],
+  ["id", "Indonesia", "Semua"],
+  ["ms", "Melayu", "Semua"],
+  ["fil", "Filipino", "Lahat"],
+  ["my", "မြန်မာ", "အားလုံး"],
+  ["km", "ខ្មែរ", "ទាំងអស់"],
+  ["lo", "ລາວ", "ທັງໝົດ"],
+  ["si", "සිංහල", "සියල්ල"],
+  ["am", "አማርኛ", "ሁሉም"],
+  ["sw", "Kiswahili", "Zote"],
+  ["yo", "Yorùbá", "Gbogbo"],
+  ["ig", "Igbo", "Niile"],
+  ["ha", "Hausa", "Duka"],
+  ["af", "Afrikaans", "Alles"],
+  ["zu", "isiZulu", "Konke"],
+  ["xh", "isiXhosa", "Konke"],
+  ["so", "Soomaali", "Dhammaan"],
+  ["eu", "Euskara", "Guztiak"],
+  ["ca", "Català", "Tot"],
+  ["gl", "Galego", "Todo"],
+  ["cy", "Cymraeg", "Pawb"],
+  ["ga", "Gaeilge", "Gach"],
+  ["gd", "Gàidhlig", "Uile"],
+  ["mt", "Malti", "Kollha"],
+  ["is", "Íslenska", "Allt"],
+  ["mk", "Македонски", "Сите"],
+  ["sq", "Shqip", "Të gjitha"],
+  ["hy", "Հայերեն", "Բոլորը"],
+  ["ka", "ქართული", "ყველა"],
+  ["az", "Azərbaycan", "Hamısı"],
+  ["kk", "Қазақша", "Барлығы"],
+  ["ky", "Кыргызча", "Баары"],
+  ["uz", "O'zbek", "Hammasi"],
+  ["tg", "Тоҷикӣ", "Ҳама"],
+  ["mn", "Монгол", "Бүгд"],
+  ["ps", "پښتو", "ټول"],
+  ["ku", "Kurdî", "Hemû"],
+  ["yi", "ייִדיש", "אַלע"],
+  ["la", "Latina", "Omnia"],
+  ["haw", "Hawaiʻi", "A pau"],
+  ["mi", "Māori", "Katoa"],
+  ["sm", "Samoa", "Uma"],
+  ["to", "Tonga", "Kotoa"],
+  ["fj", "Fiji", "Kece"],
+  ["su", "Sunda", "Sadaya"],
+  ["jv", "Jawa", "Kabeh"],
+  ["ceb", "Cebuano", "Tanan"],
+  ["bho", "भोजपुरी", "सब"],
+  ["mag", "मगही", "सब"],
+  ["raj", "राजस्थानी", "सब"],
+  ["hary", "हरियाणवी", "सारे"],
+  ["tulu", "ತುಳು", "ಮಾತಾ"]
+];
+
+// DICT बनाना - हर भाषा के लिए
+let DICT = {};
+LANGS.forEach(function(l) {
+  DICT[l[0]] = {};
+  DICT[l[0]].all = l[2];
+});
+
+// Total दिखाना
+document.getElementById("langCount").innerText = "Total DICT Languages: " + Object.keys(DICT).length;
+
+// ===== DATA =====
+let allVideos = [
+  { id: 1, title: "Bhakti Song - Best Bhajan", channel: "BharatFlix", cat: "Bhakti", src: "https://www.w3schools.com/html/mov_bbb.mp4", poster: "https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg", likes: 120 },
+  { id: 2, title: "Comedy - Haso Hasao", channel: "BharatFlix", cat: "Comedy", src: "https://www.w3schools.com/html/movie.mp4", poster: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", likes: 340 },
+  { id: 3, title: "News Live - Breaking", channel: "BharatFlix", cat: "Live", src: "https://www.w3schools.com/html/mov_bbb.mp4", poster: "https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg", likes: 89 },
+  { id: 4, title: "Music - New Song", channel: "BharatFlix", cat: "Music", src: "https://www.w3schools.com/html/movie.mp4", poster: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", likes: 210 }
+];
+
+let currentCat = "All";
+let currentVideo = null;
+let liveStream = null;
+
+// ===== LANGUAGE SETUP =====
+let langSel = document.getElementById("langSel");
+LANGS.forEach(function(l) {
+  let o = document.createElement("option");
+  o.value = l[0];
+  o.text = l[1] + " - " + l[2];
+  langSel.appendChild(o);
+});
+
+function setLang(c) {
+  localStorage.setItem("bf_lang", c);
+  applyLang(c);
+}
+
+function applyLang(c) {
+  let d = DICT[c] || DICT.en;
+  renderChips();
+}
+
+applyLang(localStorage.getItem("bf_lang") || "hi");
+langSel.value = localStorage.getItem("bf_lang") || "hi";
+
+// ===== UI FUNCTIONS - हर काम अलग Line =====
+function renderChips() {
+  let cats = ["All", "Comedy", "Bhakti", "Music", "News", "Live"];
+  let c = document.getElementById("chips");
+  c.innerHTML = "";
+  cats.forEach(function(cat) {
+    let b = document.createElement("button");
+    b.className = "chip";
+    if (cat == currentCat) {
+      b.className = "chip on";
+    }
+    if (cat == "All") {
+      b.innerText = DICT[langSel.value].all;
+    } else {
+      b.innerText = cat;
+    }
+    b.onclick = function() {
+      currentCat = cat;
+      renderChips();
+      renderFeed();
+    };
+    c.appendChild(b);
   });
+}
 
-  let allVideos = [
-    { title:"Short 1 - Comedy", desc:"Comedy Video", cat:"Comedy", type:"short", src:"https://www.w3schools.com/html/mov_bbb.mp4", poster:"https://picsum.photos/400/600?random=1", dur:"0:15", channel:"BharatFlix" },
-    { title:"Long - Bhakti", desc:"Bhakti Video", cat:"Bhakti", type:"long", src:"https://www.w3schools.com/html/mov_bbb.mp4", poster:"https://picsum.photos/800/450?random=11", dur:"10:15", channel:"BharatFlix" },
-    { title:"Short 2 - Music", desc:"Music Video", cat:"Music", type:"short", src:"https://www.w3schools.com/html/mov_bbb.mp4", poster:"https://picsum.photos/400/600?random=2", dur:"0:28", channel:"BharatFlix" }
-  ];
-  let curLang = localStorage.getItem("bf_lang") || "hi";
-  let likes = 0;
-  let currentCat = "All";
+function renderFeed(list) {
+  let f = document.getElementById("feed");
+  f.innerHTML = "";
+  let data = list || allVideos;
+  data.forEach(function(v) {
+    if (currentCat != "All" && v.cat != currentCat) {
+      return;
+    }
+    let el = document.createElement("div");
+    el.className = "card";
+    let html = "";
+    html += '<video src="' + v.src + '" poster="' + v.poster + '" muted></video>';
+    html += '<b>' + v.title + '</b>';
+    html += '<span>' + v.channel + ' - ' + v.cat + '</span>';
+    el.innerHTML = html;
+    el.onclick = function() {
+      openLongPlayer(v);
+    };
+    f.appendChild(el);
+  });
+}
 
-  function applyLang(){
-    let d = DICT[curLang] || DICT["en"];
-    document.getElementById("searchBox").placeholder = d.search;
-    document.querySelectorAll("[data-t]").forEach(function(el){
-      let k = el.getAttribute("data-t");
-      if(d[k]) el.innerText = d[k];
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function openLongPlayer(v) {
+  currentVideo = v;
+  document.getElementById("player").style.display = "flex";
+  document.getElementById("pVideo").src = v.src;
+  document.getElementById("pTitle").innerText = v.title;
+  document.getElementById("pLike").innerText = v.likes;
+  document.getElementById("pVideo").play();
+}
+
+function closePlayer() {
+  document.getElementById("player").style.display = "none";
+  document.getElementById("pVideo").pause();
+}
+
+function doLike() {
+  if (!currentVideo) {
+    return;
+  }
+  currentVideo.likes = currentVideo.likes + 1;
+  document.getElementById("pLike").innerText = currentVideo.likes;
+  renderFeed();
+}
+
+function doSave() {
+  alert("Saved");
+}
+
+function doShare() {
+  alert("Link Copied");
+}
+
+function addComment() {
+  let i = document.getElementById("cInput");
+  if (!i.value) {
+    return;
+  }
+  let d = document.createElement("div");
+  d.innerText = "You: " + i.value;
+  document.getElementById("cList").appendChild(d);
+  i.value = "";
+}
+
+function saveProfile() {
+  localStorage.setItem("bf_profile", document.getElementById("pfName").value);
+  alert("Profile Saved");
+  closeModal('profileBox');
+}
+
+function toggleDark() {
+  document.body.classList.toggle("light");
+}
+
+function clearHist() {
+  localStorage.removeItem("bf_profile");
+  alert("History Cleared");
+}
+
+function doUploadNow() {
+  let t = document.getElementById("upTitle").value;
+  if (!t) {
+    t = "My Video";
+  }
+  let newVideo = {};
+  newVideo.id = Date.now();
+  newVideo.title = t;
+  newVideo.channel = "You";
+  newVideo.cat = document.getElementById("upCat").value;
+  newVideo.src = "https://www.w3schools.com/html/mov_bbb.mp4";
+  newVideo.poster = "https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg";
+  newVideo.likes = 0;
+  allVideos.unshift(newVideo);
+  closeModal('uploadBox');
+  currentCat = "All";
+  renderChips();
+  renderFeed();
+  alert("Uploaded");
+}
+
+function goHome() {
+  document.getElementById("liveSection").style.display = "none";
+  document.getElementById("feed").style.display = "grid";
+  currentCat = "All";
+  renderChips();
+  renderFeed();
+}
+
+// ===== LIVE - हर काम अलग Line =====
+function goLive() {
+  document.getElementById("feed").style.display = "none";
+  document.getElementById("liveSection").style.display = "block";
+  renderLiveFeed();
+}
+
+function renderLiveFeed() {
+  let f = document.getElementById("liveFeed");
+  f.innerHTML = "";
+  let el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = "<b>Live - Bhakti Live</b><span>BharatFlix</span>";
+  f.appendChild(el);
+}
+
+function goLiveReal() {
+  navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then(function(s) {
+    liveStream = s;
+    let v = document.getElementById("liveCam");
+    v.style.display = "block";
+    v.srcObject = s;
+    alert("You Are LIVE Now");
+  }).catch(function() {
+    alert("Camera Permission नहीं मिला");
+  });
+}
+
+function sendLiveChat() {
+  let i = document.getElementById("liveChatInput");
+  if (!i.value) {
+    return;
+  }
+  let d = document.createElement("div");
+  d.innerText = "You: " + i.value;
+  document.getElementById("liveChatList").appendChild(d);
+  i.value = "";
+}
+
+function stopLive() {
+  if (liveStream) {
+    liveStream.getTracks().forEach(function(t) {
+      t.stop();
     });
-    document.getElementById("pfName").placeholder = d.nameLabel;
-    document.getElementById("pfMobile").placeholder = d.mobileLabel;
-    document.getElementById("pfEmail").placeholder = d.emailLabel;
-    document.getElementById("pfChannel").placeholder = d.channelLabel;
-    document.getElementById("pfBio").placeholder = d.bioLabel;
-    renderChips();
-    renderFeed(allVideos);
   }
+  document.getElementById("liveCam").style.display = "none";
+  document.getElementById("liveSection").style.display = "none";
+  document.getElementById("feed").style.display = "grid";
+}
 
-  function renderChips(){
-    let d = DICT[curLang] || DICT["en"];
-    let cats = ["All","Comedy","Bhakti","Music","News"];
-    document.getElementById("chips").innerHTML = cats.map(function(c){
-      return '<button class="' + (c===currentCat?'active':'') + '" onclick="filterChip(\''+c+'\')">' + (c==="All"?d.all:c) + '</button>';
-    }).join("");
-  }
+// Search
+document.getElementById("search").addEventListener("input", function(e) {
+  let q = e.target.value.toLowerCase();
+  let filtered = allVideos.filter(function(v) {
+    return v.title.toLowerCase().includes(q);
+  });
+  renderFeed(filtered);
+});
 
-  function renderFeed(list){
-    let f = document.getElementById("feed");
-    let d = DICT[curLang] || DICT["en"];
-    f.innerHTML = "";
-    (list || allVideos).forEach(function(v){
-      let el = document.createElement("div");
-      el.className = "card";
-      el.innerHTML =
-        '<video src="'+v.src+'" poster="'+v.poster+'" muted preload="metadata"></video>' +
-        '<b>'+v.title+'</b>' +
-        '<span>'+v.channel+' • '+v.cat+' • '+v.dur+'</span>' +
-        '<div class="row" style="padding:0 8px 10px;">' +
-        '<button onclick="event.stopPropagation(); doLike()">👍 '+d.like+'</button>' +
-        '<button onclick="event.stopPropagation(); doSaveCount()">'+d.save+'</button>' +
-        '<button onclick="event.stopPropagation(); shareShortReal()">'+d.share+'</button>' +
-        '</div>';
-      el.onclick = function(){ openLongPlayer(v); };
-      f.appendChild(el);
-    });
-  }
-
-  function filterChip(c){ currentCat=c; renderChips(); if(c==="All") renderFeed(allVideos); else renderFeed(allVideos.filter(function(v){ return v.cat===c; })); }
-  function doSearchLive(q){ if(!q) return renderFeed(allVideos); renderFeed(allVideos.filter(function(v){ return v.title.toLowerCase().includes(q.toLowerCase()); })); }
-  function voiceSearch(){ alert("Voice Search... 🎙️"); }
-  function goHome(){ currentCat="All"; renderChips(); renderFeed(allVideos); }
-  function showShorts(){ renderFeed(allVideos.filter(function(v){ return v.type==="short"; })); }
-  function goLive(){ alert("Live 🔴"); }
-  function openLongPlayer(v){
-    document.getElementById("player").style.display="flex";
-    let vid=document.getElementById("mainVideo"); vid.src=v.src; vid.play();
-    document.getElementById("pTitle").innerText=v.title;
-    document.getElementById("pDesc").innerText=v.desc;
-  }
-  function closeLongPlayer(){ let vid=document.getElementById("mainVideo"); vid.pause(); vid.src=""; document.getElementById("player").style.display="none"; }
-  function doLike(){ likes++; document.getElementById("likeC").innerText=likes; }
-  function doSubscribeCount(){ alert("Subscribed ✅"); }
-  function doSaveCount(){ alert("Saved ✅"); }
-  function shareShortReal(){ if(navigator.share) navigator.share({title:"Bharat Flix", url:location.href}); else alert("Link Copied ✅"); }
-  function addComment(){ let i=document.getElementById("cmtInput"); if(!i.value) return; let d=document.createElement("div"); d.innerText="You: "+i.value; document.getElementById("cmtList").appendChild(d); i.value=""; }
-  function openHistory(){ alert("History 🕒"); }
-  function openDashboard(){ alert("Dashboard 📊"); }
-  function openProfile(){ document.getElementById("profileModal").style.display="flex"; fillLangSelects(); }
-  function closeProfile(){ document.getElementById("profileModal").style.display="none"; }
-  function openSetting(){ document.getElementById("settingModal").style.display="flex"; fillLangSelects(); }
-  function closeSetting(){ document.getElementById("settingModal").style.display="none"; }
-  function openUpload(){ document.getElementById("uploadModal").style.display="flex"; }
-  function closeUpload(){ document.getElementById("uploadModal").style.display="none"; }
-  function fillLangSelects(){
-    let html = RAW.map(function(r){ return '<option value="'+r[0]+'" '+(r[0]===curLang?'selected':'')+'>'+r[0]+' - '+r[1]+'</option>'; }).join("");
-    document.getElementById("langSelect").innerHTML=html;
-    document.getElementById("pfLang").innerHTML=html;
-    document.getElementById("langCount").innerText="Total DICT Languages: "+RAW.length;
-  }
-  function changeLang(code){ curLang=code; localStorage.setItem("bf_lang",code); applyLang(); }
-  function saveProfile(){ alert("Profile Saved ✅"); closeProfile(); }
-  function saveSet(){ alert("Setting Saved ✅ - Language: "+curLang); closeSetting(); }
-  function doUploadNow(){ let t=document.getElementById("upTitle").value || "New Video"; allVideos.unshift({title:t, desc:"New Upload", cat:document.getElementById("upCat").value, type:"long", src:"https://www.w3schools.com/html/mov_bbb.mp4", poster:"https://picsum.photos/800/450?random=99", dur:"0:00", channel:"You"}); renderFeed(allVideos); alert("Uploaded ✅"); closeUpload(); }
-  function clearHistory(){ localStorage.removeItem("bf_hist"); alert("History Cleared"); }
-  function toggleDark(v){ document.body.style.background=(v==="light"?"#fff":"#0f0f0f"); document.body.style.color=(v==="light"?"#000":"#fff"); }
-
-  applyLang();
+renderChips();
+renderFeed();
 </script>
 </body>
 </html>
