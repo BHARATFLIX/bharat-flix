@@ -565,6 +565,12 @@ document.getElementById("search").addEventListener("input", function(e) {
 
 renderChips();
 renderFeed();
+   function showHome(){ document.getElementById("feed").style.display="block"; renderFeed(allVideos); }
+function showShorts(){ alert("Shorts Coming Soon"); }
+function openUpload(){ document.getElementById("uploadSection").style.display="block"; }
+function showDashboard(){ alert("Dashboard Coming Soon"); }
+function showLive(){ document.getElementById("liveSection").style.display="block"; }
+function showYou(){ alert("You Profile Coming Soon"); }
 </script>
 <div class="bottom-nav">
   <button onclick="showHome()">🏠<br>Home</button>
