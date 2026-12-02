@@ -34,6 +34,24 @@
   .box { background: #1a1a1a; width: 92%; max-width: 420px; padding: 16px; border-radius: 14px; }
   .row { display: flex; gap: 8px; margin-top: 10px; }
   .row > * { flex: 1; }
+   .bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #ccc;
+  padding: 8px 0;
+  z-index: 999;
+}
+.bottom-nav button {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: black;
+}
 </style>
 </head>
 <body>
