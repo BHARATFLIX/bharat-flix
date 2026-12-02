@@ -56,14 +56,28 @@
 </head>
 <body>
 
-<header>
-  <div class="logo">Bharat<span>Flix</span></div>
-  <id id="search" ="Search">
-<header>
-  <div class="logo">Bharat<span>Flix</span></div>
-  <div>🔍 🔔 Install ⚙️</div>
+<header style="background:white; padding:8px; position:sticky; top:0; z-index:100;">
+  <div style="display:flex; align-items:center; gap:8px;">
+    <div style="display:flex; align-items:center; gap:6px; flex:1;">
+      <img src="logo.png" style="width:38px; height:38px; border-radius:50%;">
+      <div style="font-weight:900; font-size:20px; line-height:18px;">
+        <div style="color:#ff8c00;">Bharat</div>
+        <div style="color:#1a9a00;">Flix</div>
+      </div>
+    </div>
+    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">🔍</button>
+    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0; position:relative;">🔔<span style="position:absolute; top:5px; right:7px; width:8px; height:8px; background:red; border-radius:50%;"></span></button>
+    <button style="background:#1a73e8; color:white; border:none; padding:8px 14px; border-radius:20px; font-weight:bold;">Install</button>
+    <button style="width:38px; height:38px; border-radius:50%; border:none; background:#f0f0f0;">⚙️</button>
+  </div>
+  <div style="display:flex; gap:8px; overflow-x:auto; margin-top:10px;">
+    <button style="background:black; color:white; border:none; padding:7px 16px; border-radius:20px;">All</button>
+    <button style="background:red; color:white; border:none; padding:7px 16px; border-radius:20px; font-weight:bold;">🔴 LIVE</button>
+    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Music</button>
+    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Comedy</button>
+    <button style="background:#f0f0f0; border:none; padding:7px 16px; border-radius:20px;">Bhakti</button>
+  </div>
 </header>
-
 
 <div id="chips" style="display:flex; gap:8px; padding:10px; overflow:auto;"></div>
 
