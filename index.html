@@ -553,16 +553,6 @@ function stopLive() {
   document.getElementById("feed").style.display = "grid";
 }
 
-// Search
-document.getElementById("search").addEventListener("input", function(e) {
-  let q = e.target.value.toLowerCase();
-  let filtered = allVideos.filter(function(v) {
-    return v.title.toLowerCase().includes(q);
-  });
-  renderFeed(filtered);
-});
-
-renderChips();
 renderFeed();
    function showHome(){ document.getElementById("feed").style.display="block"; renderFeed(allVideos); }
 function showShorts(){ alert("Shorts Coming Soon"); }
