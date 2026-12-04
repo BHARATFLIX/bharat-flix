@@ -129,7 +129,122 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </div>
 </header>
 
+<!-- ===== FEED - Home की List ===== -->
+<!-- Shorts List - Body में दिखेगी -->
+<h3 style="padding:0 10px;">🔥 Shorts</h3>
+<div id="shortFeed" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px;">
+<div onclick="playShort('short1.mp4','Short 1')" style="background:#1a1a1a;border-radius:12px;overflow:hidden;color:white;">
+<img src="short1.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;"><b style="display:block;padding:6px;">Short 1</b>
+</div>
+<div onclick="playShort('short2.mp4','Short 2')" style="background:#1a1a1a;border-radius:12px;overflow:hidden;color:white;">
+<img src="short2.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;"><b style="display:block;padding:6px;">Short 2</b>
+</div>
+<div onclick="playShort('short3.mp4','Short 3')" style="background:#1a1a1a;border-radius:12px;overflow:hidden;color:white;">
+<img src="short3.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;"><b style="display:block;padding:6px;">Short 3</b>
+</div>
+<div onclick="playShort('short4.mp4','Short 4')" style="background:#1a1a1a;border-radius:12px;overflow:hidden;color:white;">
+<img src="short4.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;"><b style="display:block;padding:6px;">Short 4</b>
+</div>
+</div>
 
+<!-- Long List - Body में दिखेगी -->
+<h3 style="padding:0 10px;margin-top:20px;">🎬 Long Videos</h3>
+<div class="feed" id="feed">
+<div style="background:#1a1a1a;border-radius:12px;overflow:hidden;color:white;margin-bottom:16px;">
+<img src="long1.jpg" onclick="playLong('long1.mp4','Long Video 1 - Deshbhakti')" style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+<div style="padding:10px;">
+<b>Long Video 1 - Deshbhakti</b>
+<p style="font-size:12px;opacity:0.7;">Bharat Flix • 1M Views</p>
+<div style="display:flex;gap:6px;overflow-x:auto;white-space:nowrap;margin-top:8px;">
+<button onclick="likeBtn(this)" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">👍 <span>0</span></button>
+<button style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">👎 Dislike</button>
+<button onclick="shareVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">↗️ Share</button>
+<button onclick="downloadVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">⬇️ Download</button>
+<button onclick="clipVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">✂️ Clip</button>
+<button onclick="saveVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">💾 Save</button>
+<button onclick="thanksVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">💖 Thanks</button>
+<button onclick="reportVideo()" style="background:#272727;color:white;border:none;padding:7px 12px;border-radius:20px;">🚩 Report</button>
+<button onclick="subscribeBtn(this)" style="background:white;color:black;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;">Subscribe</button>
+<button onclick="bellBtn(this)" style="background:#272727;color:white;border:none;padding:7px 10px;border-radius:50%;">🔔</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- LIVE SECTION -->
+<div id="liveSection" style="display:none; padding:10px;">
+  <h3>Live Now</h3>
+  <div id="liveFeed" class="feed"></div>
+  <button class="red" onclick="goLiveReal()">Go Live</button>
+  <video id="liveCam" autoplay muted playsinline style="width:100%; display:none; margin-top:10px;"></video>
+  <div class="row">
+    <input id="liveChatInput" placeholder="Live Chat...">
+    <button class="red" onclick="sendLiveChat()">Send</button>
+  </div>
+  <div id="liveChatList"></div>
+  <button onclick="stopLive()" style="margin-top:10px;">Stop Live</button>
+</div>
+
+<!-- LONG PLAYER - Long Video के लिए - सारे Button -->
+<div id="longPlayer" style="display:none;position:fixed;inset:0;background:black;z-index:1000;overflow-y:auto;color:white;">
+<button onclick="closeLong()" style="position:absolute;top:10px;left:10px;z-index:10;background:white;border:none;padding:8px 12px;border-radius:20px;">✖ Back</button>
+<video id="longVideo" src="" style="width:100%;aspect-ratio:16/9;" controls playsinline></video>
+<div style="padding:12px;">
+<b id="longTitle">Long Video Title</b>
+<div style="display:flex;gap:8px;margin-top:12px;overflow-x:auto;white-space:nowrap;">
+<button onclick="likeBtn(this)" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">👍 <span>0</span> | 👎</button>
+<button onclick="shareVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">↗️ Share</button>
+<button onclick="downloadVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⬇️ Download</button>
+<button onclick="clipVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">✂️ Clip</button>
+<button onclick="saveVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">💾 Save</button>
+<button onclick="thanksVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">💖 Thanks</button>
+<button onclick="reportVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">🚩 Report</button>
+<button onclick="changeSpeedLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⚙️ Speed / Quality</button>
+<button onclick="toggleCaption()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">CC</button>
+<button onclick="togglePipLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">🖼️ PiP</button>
+<button onclick="toggleFullLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⛶ Full</button>
+</div>
+<div style="display:flex;gap:6px;margin-top:12px;">
+<input id="longComment" placeholder="Add a comment..." style="flex:1;padding:8px;border-radius:20px;border:none;">
+<button onclick="addLongComment()" style="background:white;border:none;padding:8px 12px;border-radius:20px;">Post</button>
+</div>
+<div id="longComments"></div>
+</div>
+</div>
+
+<!-- SHORT PLAYER - Short Video के लिए -->
+<div id="shortPlayer" style="display:none;position:fixed;inset:0;background:black;z-index:1000;">
+<button onclick="closeShort()" style="position:absolute;top:10px;left:10px;z-index:10;background:white;border:none;padding:8px 12px;border-radius:20px;">✖</button>
+<video id="shortVideo" src="" style="width:100%;height:100%;object-fit:cover;" controls autoplay loop playsinline></video>
+<div style="position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:14px;align-items:center;color:white;">
+<button onclick="likeBtn(this)" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">👍<br><span style="font-size:11px;">0</span></button>
+<button onclick="openShortComment()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">💬<br><span style="font-size:11px;">120</span></button>
+<button onclick="shareVideo()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">↗️<br><span style="font-size:11px;">Share</span></button>
+<button onclick="saveVideo()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">💾<br><span style="font-size:11px;">Save</span></button>
+</div>
+<div style="position:absolute;left:10px;bottom:20px;right:70px;color:white;"><b id="shortTitle">Short Title</b></div>
+</div>
+
+<!-- PROFILE -->
+<div id="profileBox" class="modal">
+  <div class="box">
+    <h3 id="tProfile">Profile</h3>
+    <input id="pfName" placeholder="Full Name">
+    <input id="pfMobile" placeholder="Mobile" style="margin-top:8px;">
+    <input id="pfEmail" placeholder="Email" style="margin-top:8px;">
+    <input id="pfChannel" placeholder="Channel Name" style="margin-top:8px;">
+    <div class="row">
+      <button class="red" onclick="saveProfile()">Save</button>
+      <button onclick="closeModal('profileBox')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTING -->
+<div id="settingBox" class="modal">
+  <div class="box">
+    <h3 id="tSetting">Setting</h3>
+    <label>Language</label>
     <select id="langSel" onchange="setLang(this.value)"></select>
     <label style="margin-top:10px; display:block;">Quality</label>
     <select id="qSel">
@@ -140,7 +255,14 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
     </select>
     <div class="row">
       <button onclick="toggleDark()" id="tDark">Dark / Light</button>
-  -UPLOAD -->
+      <button onclick="clearHist()" id="tClear">Clear History</button>
+    </div>
+    <p id="langCount"></p>
+    <button onclick="closeModal('settingBox')">Close</button>
+  </div>
+</div>
+
+<!-- UPLOAD -->
 <div id="uploadBox" class="modal">
   <div class="box">
     <h3 id="tUpload2">Upload</h3>
