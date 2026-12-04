@@ -129,61 +129,7 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </div>
 </header>
 
-<div class="feed" id="feed"></div>
 
-<!-- LIVE SECTION -->
-<div id="liveSection" style="display:none; padding:10px;">
-  <h3>Live Now</h3>
-  <div id="liveFeed" class="feed"></div>
-  <button class="red" onclick="goLiveReal()">Go Live</button>
-  <video id="liveCam" autoplay muted playsinline style="width:100%; display:none; margin-top:10px;"></video>
-  <div class="row">
-    <input id="liveChatInput" placeholder="Live Chat...">
-    <button class="red" onclick="sendLiveChat()">Send</button>
-  </div>
-  <div id="liveChatList"></div>
-  <button onclick="stopLive()" style="margin-top:10px;">Stop Live</button>
-</div>
-
-<!-- PLAYER -->
-<div id="player" class="modal">
-  <div class="box">
-    <video id="pVideo" controls style="width:100%; border-radius:10px;"></video>
-    <h3 id="pTitle"></h3>
-    <div class="row">
-button<button class="red" onclick="doLike()">Like <span id="pLike">0</span></button>
-      <button onclick="doSave()">Save</button>
-      <button onclick="doShare()">Share</button>
-      ivclick="closePlayer()">Close</button>
-    </div>
-    <div class="row">
-      <input id="cInput" placeholder="Comment...">
-      <button class="red" onclick="addComment()">Send</button>
-    </div>
-    <div id="cList"></div>
-  </div>
-</div>
-
-<!-- PROFILE -->
-<div id="profileBox" class="modal">
-  <div class="box">
-    <h3 id="tProfile">Profile</h3>
-    <input id="pfName" placeholder="Full Name">
-    <input id="pfMobile" placeholder="Mobile" style="margin-top:8px;">
-    <input id="pfEmail" placeholder="Email" style="margin-top:8px;">
-    <input id="pfChannel" placeholder="Channel Name" style="margin-top:8px;">
-    <div class="row">
-      <button class="red" onclick="saveProfile()">Save</button>
-      <button onclick="closeModal('profileBox')">Close</button>
-    </div>
-  </div>
-</div>
-
-<!-- SETTING -->
-<div id="settingBox" class="modal">
-  <div class="box">
-    <h3 id="tSetting">Setting</h3>
-    <label>Language</label>
     <select id="langSel" onchange="setLang(this.value)"></select>
     <label style="margin-top:10px; display:block;">Quality</label>
     <select id="qSel">
@@ -194,14 +140,7 @@ button<button class="red" onclick="doLike()">Like <span id="pLike">0</span></but
     </select>
     <div class="row">
       <button onclick="toggleDark()" id="tDark">Dark / Light</button>
-      <button onclick="clearHist()" id="tClear">Clear History</button>
-    </div>
-    <p id="langCount"></p>
-    <button onclick="closeModal('settingBox')">Close</button>
-  </div>
-</div>
-
-<!-- UPLOAD -->
+  -UPLOAD -->
 <div id="uploadBox" class="modal">
   <div class="box">
     <h3 id="tUpload2">Upload</h3>
