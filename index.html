@@ -266,17 +266,50 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </div>
 </div>
 
-<!-- SHORT PLAYER - Short Video के लिए -->
-<div id="shortPlayer" style="display:none;position:fixed;inset:0;background:black;z-index:1000;">
-<button onclick="closeShort()" style="position:absolute;top:10px;left:10px;z-index:10;background:white;border:none;padding:8px 12px;border-radius:20px;">✖</button>
-<video id="shortVideo" src="" style="width:100%;height:100%;object-fit:cover;" controls autoplay loop playsinline></video>
-<div style="position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:14px;align-items:center;color:white;">
-<button onclick="likeBtn(this)" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">👍<br><span style="font-size:11px;">0</span></button>
-<button onclick="openShortComment()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">💬<br><span style="font-size:11px;">120</span></button>
-<button onclick="shareVideo()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">↗️<br><span style="font-size:11px;">Share</span></button>
-<button onclick="saveVideo()" style="background:rgba(0,0,0,0.4);border:none;color:white;font-size:22px;width:48px;height:48px;border-radius:50%;">💾<br><span style="font-size:11px;">Save</span></button>
+<!-- ===== SHORT PLAYER - Bottom Nav नहीं - बाकी सब Button हैं ===== -->
+<div id="shortPlayer" style="position:fixed;top:0;left:0;width:100%;height:100%;background:black;z-index:999;">
+
+<video src="short1.mp4" style="width:100%;height:100%;object-fit:cover;" autoplay loop playsinline></video>
+
+<!-- ऊपर - Back + Search + 3 Dot -->
+<div style="position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;color:white;">
+<div onclick="closeShort()" style="font-size:26px;">←</div>
+<div style="display:flex;gap:18px;align-items:center;">
+<div onclick="searchShort()" style="font-size:24px;">🔍</div>
+<div onclick="moreShort()" style="font-size:24px;">⋮</div>
 </div>
-<div style="position:absolute;left:10px;bottom:20px;right:70px;color:white;"><b id="shortTitle">Short Title</b></div>
+</div>
+
+<!-- दाईं तरफ - Screenshot वाले Button -->
+<div style="position:absolute;right:10px;bottom:130px;text-align:center;color:white;">
+<div onclick="likeShort()" style="font-size:28px;">♡</div>
+<p style="font-size:13px;margin:2px 0 12px;font-weight:bold;">487K</p>
+<div onclick="commentShort()" style="font-size:28px;">💬</div>
+<p style="font-size:13px;margin:2px 0 12px;font-weight:bold;">31K</p>
+<div onclick="saveShort()" style="font-size:26px;">🔖</div>
+<p style="font-size:13px;margin:2px 0 12px;font-weight:bold;">Save</p>
+<div onclick="shareShort()" style="font-size:26px;">↗️</div>
+<p style="font-size:13px;margin:2px 0 12px;font-weight:bold;">Share</p>
+<div onclick="remixShort()" style="font-size:26px;">🔁</div>
+<p style="font-size:13px;margin:2px 0 12px;font-weight:bold;">2.6M</p>
+<img src="channel.jpg" onclick="channelShort()" style="width:42px;height:42px;border-radius:8px;border:2px solid white;object-fit:cover;margin-top:6px;">
+</div>
+
+<!-- नीचे - Channel + Title + Music - Bottom Nav के ऊपर नहीं, अब सबसे नीचे -->
+<div style="position:absolute;bottom:30px;left:10px;right:70px;color:white;">
+<div style="background:rgba(0,0,0,0.4);display:inline-block;padding:4px 12px;border-radius:8px;font-size:13px;">Use Beauty Color</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+<img src="channel.jpg" style="width:34px;height:34px;border-radius:50%;object-fit:cover;">
+<b style="font-size:15px;">@100gamingsk</b>
+<span onclick="subscribeShort()" style="background:white;color:black;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-left:6px;">Subscribe</span>
+</div>
+<p style="font-size:14px;margin:10px 0 0;">#animatedcarto</p>
+<div style="background:rgba(0,0,0,0.4);display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;margin-top:10px;">♫ BAILA LENTO · sma$her & MC DA$ILVA</div>
+</div>
+
+<!-- लाल Progress Bar - सबसे नीचे -->
+<div style="position:absolute;bottom:0;left:0;width:100%;height:3px;background:rgba(255,255,255,0.3);"><div style="width:40%;height:3px;background:red;"></div></div>
+
 </div>
 
 <!-- PROFILE -->
