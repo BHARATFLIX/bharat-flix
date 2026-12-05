@@ -239,30 +239,70 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
   <button onclick="stopLive()" style="margin-top:10px;">Stop Live</button>
 </div>
 
-<!-- LONG PLAYER - Long Video के लिए - सारे Button -->
-<div id="longPlayer" style="display:none;position:fixed;inset:0;background:black;z-index:1000;overflow-y:auto;color:white;">
-<button onclick="closeLong()" style="position:absolute;top:10px;left:10px;z-index:10;background:white;border:none;padding:8px 12px;border-radius:20px;">✖ Back</button>
-<video id="longVideo" src="" style="width:100%;aspect-ratio:16/9;" controls playsinline></video>
-<div style="padding:12px;">
-<b id="longTitle">Long Video Title</b>
-<div style="display:flex;gap:8px;margin-top:12px;overflow-x:auto;white-space:nowrap;">
-<button onclick="likeBtn(this)" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">👍 <span>0</span> | 👎</button>
-<button onclick="shareVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">↗️ Share</button>
-<button onclick="downloadVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⬇️ Download</button>
-<button onclick="clipVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">✂️ Clip</button>
-<button onclick="saveVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">💾 Save</button>
-<button onclick="thanksVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">💖 Thanks</button>
-<button onclick="reportVideo()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">🚩 Report</button>
-<button onclick="changeSpeedLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⚙️ Speed / Quality</button>
-<button onclick="toggleCaption()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">CC</button>
-<button onclick="togglePipLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">🖼️ PiP</button>
-<button onclick="toggleFullLong()" style="background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;">⛶ Full</button>
+<!-- ===== LONG PLAYER - 200px - No Black Bar ===== -->
+<div style="width:100%;background:white;">
+
+<!-- PLAYER - अंदर वाले Button -->
+<div style="position:relative;width:100%;height:200px;background:black;overflow:hidden;">
+<video src="long-video.mp4" style="width:100%;height:100%;object-fit:cover;" autoplay controlsList="nodownload"></video>
+
+<!-- बीच में Play -->
+<div onclick="playPause()" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px;color:white;">▶</div>
+
+<!-- नीचे - अंदर वाले Button -->
+<div style="position:absolute;bottom:0;left:0;right:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.8));color:white;">
+
+<!-- Progress Bar - लाल -->
+<div style="width:100%;height:4px;background:rgba(255,255,255,0.4);border-radius:2px;margin-bottom:8px;"><div style="width:35%;height:4px;background:red;border-radius:2px;"></div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<div style="display:flex;gap:14px;align-items:center;font-size:18px;">
+<span onclick="playPause()">▶</span>
+<span onclick="nextVideo()">⏭</span>
+<span onclick="muteVideo()">🔊</span>
+<span style="font-size:12px;">2:15 / 10:00</span>
 </div>
-<div style="display:flex;gap:6px;margin-top:12px;">
-<input id="longComment" placeholder="Add a comment..." style="flex:1;padding:8px;border-radius:20px;border:none;">
-<button onclick="addLongComment()" style="background:white;border:none;padding:8px 12px;border-radius:20px;">Post</button>
+<div style="display:flex;gap:14px;align-items:center;font-size:18px;">
+<span onclick="settingOpen()">⚙️</span>
+<span onclick="fullScreen()">⛶</span>
 </div>
-<div id="longComments"></div>
+</div>
+</div>
+</div>
+
+<!-- PLAYER के बाहर - नीचे वाले Button -->
+<div style="padding:10px 12px;">
+
+<b style="font-size:16px;">Mera Long Video Title - BharatFlix</b>
+
+<!-- Views - 2 दिन पहले नहीं - आज / कल अलग -->
+<p style="font-size:13px;color:#555;margin:6px 0 0;">👁️ Total - <b id="totalViews">1,25,480</b> - Live बढ़ रहा है</p>
+<p style="font-size:13px;color:#555;margin:2px 0 0;">आज - <b>12,340</b> चला &nbsp;|&nbsp; कल - <b>18,560</b> चला</p>
+
+<!-- Like Dislike Share Download Save Clip Thanks Report -->
+<div style="display:flex;gap:8px;overflow-x:auto;padding:12px 0;white-space:nowrap;">
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">👍 12K | 👎</span>
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">↗️ Share</span>
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">⬇️ Download</span>
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">🔖 Save</span>
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">✂️ Clip</span>
+<span style="background:#FFD700;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">🙏 Thanks</span>
+<span style="background:#f2f2f2;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;">🚩 Report</span>
+</div>
+
+<!-- Channel + Subscribe -->
+<div style="display:flex;align-items:center;gap:10px;">
+<img src="channel.jpg" style="width:38px;height:38px;border-radius:50%;object-fit:cover;">
+<div style="flex:1;"><b style="font-size:14px;">@BharatFlix</b><p style="font-size:12px;color:#555;margin:0;">1.2M Subscribers</p></div>
+<span onclick="subscribe()" style="background:black;color:white;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold;">Subscribe</span>
+</div>
+
+<!-- Description -->
+<div style="background:#f2f2f2;padding:10px;border-radius:10px;margin-top:12px;font-size:13px;">Video के बारे में - यहाँ Description आएगा...</div>
+
+<!-- Comments -->
+<p style="font-size:15px;font-weight:bold;margin-top:14px;">💬 Comments - 1,240</p>
+
 </div>
 </div>
 
