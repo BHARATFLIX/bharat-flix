@@ -657,25 +657,75 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
   </div>
 </div>
 
-<!-- UPLOAD -->
-<div id="uploadBox" class="modal">
-  <div class="box">
-    <h3 id="tUpload2">Upload</h3>
-    <input id="upTitle" placeholder="Video Title">
-    <input id="upDesc" placeholder="Description" style="margin-top:8px;">
-    <select id="upCat" style="margin-top:8px;">
-      <option>Comedy</option>
-      <option>Bhakti</option>
-      <option>Music</option>
-      <option>News</option>
-      <option>Live</option>
-    </select>
-    <div class="row">
-      <button class="red" onclick="doUploadNow()">Upload Now</button>
-      <button onclick="closeModal('uploadBox')">Close</button>
-    </div>
-  </div>
+<!-- UPLOAD START -->
+
+<div class="upload-box">
+
+  <h2>Upload Video</h2>
+
+  <!-- Select File - First Line -->
+  <label>Select File</label>
+  <input type="file" accept="video/*">
+
+  <!-- Video Upload - Second Line -->
+  <button>Video Upload</button>
+
+  <br><br>
+
+  <!-- Long / Short -->
+  <label>Video Type</label><br>
+  <input type="radio" name="video-type"> Long Video
+  <input type="radio" name="video-type"> Short Video
+
+  <br><br>
+
+  <!-- Title -->
+  <label>Title</label><br>
+  <input type="text" placeholder="Add Title">
+
+  <br><br>
+
+  <!-- Description -->
+  <label>Description</label><br>
+  <textarea placeholder="Add Description"></textarea>
+
+  <br><br>
+
+  <!-- Thumbnail -->
+  <label>Thumbnail</label><br>
+  <input type="file" accept="image/*">
+
+  <br><br>
+
+  <!-- Audience -->
+  <label>Audience</label><br>
+  <input type="radio" name="audience"> Made For Kids - Yes
+  <input type="radio" name="audience"> Made For Kids - No
+
+  <br><br>
+
+  <!-- Tags -->
+  <label>Tags</label><br>
+  <input type="text" placeholder="Add Tags">
+
+  <br><br>
+
+  <!-- Visibility -->
+  <label>Visibility</label><br>
+  <select>
+    <option>Private</option>
+    <option>Unlisted</option>
+    <option>Public</option>
+    <option>Schedule</option>
+  </select>
+
+  <br><br>
+
+  <button>Publish</button>
+
 </div>
+
+<!-- UPLOAD END -->
 
 <script>
 // ===== 107 LANGUAGES =====
