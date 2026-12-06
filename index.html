@@ -515,20 +515,125 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </div>
 <!-- ===== BOTTOM END ===== -->
   
-<!-- PROFILE -->
-<div id="profileBox" class="modal">
-  <div class="box">
-    <h3 id="tProfile">Profile</h3>
-    <input id="pfName" placeholder="Full Name">
-    <input id="pfMobile" placeholder="Mobile" style="margin-top:8px;">
-    <input id="pfEmail" placeholder="Email" style="margin-top:8px;">
-    <input id="pfChannel" placeholder="Channel Name" style="margin-top:8px;">
-    <div class="row">
-      <button class="red" onclick="saveProfile()">Save</button>
-      <button onclick="closeModal('profileBox')">Close</button>
-    </div>
-  </div>
+<!-- ===== PROFILE START ===== -->
+<div style="font-family:Arial;background:#f9f9f9;min-height:100vh;padding-bottom:80px;">
+
+<!-- ===== HEADER - MERA APP JAISA ===== -->
+<div style="position:fixed;top:0;left:0;right:0;background:white;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);z-index:1001;">
+<div style="display:flex;align-items:center;gap:8px;"><div style="font-size:20px;">☰</div><div style="font-weight:bold;font-size:16px;">▶️ <span style="color:red;">My</span>Tube</div></div>
+<div style="display:flex;gap:10px;align-items:center;">
+<div style="background:#f0f0f0;border-radius:20px;padding:6px 10px;font-size:12px;">🔍 Search</div>
+<div style="font-size:18px;">🔔</div>
+<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#fff,#c9c9c9);box-shadow:2px 2px 5px #aaa;display:flex;align-items:center;justify-content:center;overflow:hidden;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#333"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div>
 </div>
+</div>
+<div style="height:55px;"></div>
+
+<!-- ===== 1. CHANNEL FORM - ALAG ===== -->
+<div style="padding:12px;">
+<div style="background:white;border-radius:16px;padding:16px;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+<div style="font-weight:bold;font-size:16px;">Channel Form</div>
+<div style="font-size:12px;color:#666;">Channel banane ke liye - Photo Login wala Auto aayega</div>
+<div style="margin-top:12px;font-size:12px;">Banner Photo <input type="file"></div>
+<input placeholder="Channel Name" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="Handle - @satyaveer" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<textarea placeholder="Channel Description" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;"></textarea>
+<input placeholder="Category - Vlog / Music / Gaming / News / Comedy" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input type="date" placeholder="Date of Birth" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<div style="margin-top:8px;font-size:13px;">Gender - <label><input type="radio" name="gender"> Gents</label> <label><input type="radio" name="gender"> Ladies</label> <label><input type="radio" name="gender"> Other</label></div>
+<input placeholder="Country - India" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="State - Uttar Pradesh" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="City / District - Agra" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<button style="width:100%;margin-top:12px;background:red;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold;">DONE</button>
+</div>
+</div>
+
+<!-- ===== 2. CHANNEL SETTING - ALAG ===== -->
+<div style="padding:0 12px;">
+<div style="background:white;border-radius:16px;padding:16px;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+<div style="font-weight:bold;font-size:16px;">Channel Setting</div>
+<div style="font-size:12px;color:#666;">Baad me badalne ke liye</div>
+<div style="margin-top:12px;font-size:12px;">Banner Photo <input type="file"></div>
+<input placeholder="Channel Name" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="Handle - @satyaveer" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<textarea placeholder="Channel Description" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;"></textarea>
+<input placeholder="Category" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input type="date" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<div style="margin-top:8px;font-size:13px;">Gender - <label><input type="radio" name="gender2"> Gents</label> <label><input type="radio" name="gender2"> Ladies</label> <label><input type="radio" name="gender2"> Other</label></div>
+<input placeholder="Country" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="State" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="City / District" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="Email" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input placeholder="Mobile" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<input type="password" placeholder="New Password" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+<button style="width:100%;margin-top:12px;background:#000;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold;">Save Setting</button>
+<button style="width:100%;margin-top:8px;background:#f0f0f0;border:none;padding:11px;border-radius:10px;font-weight:bold;">Logout</button>
+</div>
+</div>
+
+<!-- ===== 3. DASHBOARD - ALAG - YOUTUBE STUDIO JAISA ===== -->
+<div style="padding:12px;">
+<div style="background:white;border-radius:14px;padding:12px;box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+<div style="font-size:18px;font-weight:bold;">Channel Dashboard</div>
+<div style="font-size:12px;color:#666;">YouTube Studio jaisa</div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px;">
+<div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#fff,#c9c9c9);box-shadow:3px 3px 6px #aaa;display:flex;align-items:center;justify-content:center;overflow:hidden;"><svg width="28" height="28" viewBox="0 0 24 24" fill="#333"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div>
+<div><div style="font-weight:bold;">Channel Name</div><div style="font-size:12px;color:#666;">@handle • 0 Subscribers</div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px;">
+<div style="flex:1;background:#f9f9f9;border-radius:12px;padding:10px;text-align:center;"><div style="font-weight:bold;">0</div><div style="font-size:11px;">Views</div></div>
+<div style="flex:1;background:#f9f9f9;border-radius:12px;padding:10px;text-align:center;"><div style="font-weight:bold;">0</div><div style="font-size:11px;">Subscribers</div></div>
+<div style="flex:1;background:#f9f9f9;border-radius:12px;padding:10px;text-align:center;"><div style="font-weight:bold;">0</div><div style="font-size:11px;">Videos</div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px;">
+<button style="flex:1;background:#f0f0f0;border:none;padding:9px;border-radius:10px;font-weight:bold;">My Videos</button>
+<button style="flex:1;background:#f0f0f0;border:none;padding:9px;border-radius:10px;font-weight:bold;">Analytics</button>
+<button style="flex:1;background:#f0f0f0;border:none;padding:9px;border-radius:10px;font-weight:bold;">Comments</button>
+</div>
+</div>
+</div>
+
+<!-- ===== 4. MONETIZATION - DASHBOARD KE ANDAR ===== -->
+<div style="padding:0 12px 12px;">
+<div style="background:white;border-radius:14px;padding:12px;box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+<div style="display:flex;justify-content:space-between;"><b>💰 Monetization / Earn</b><span style="background:#ffeaea;color:red;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;">Not Eligible</span></div>
+<div style="font-size:12px;margin-top:8px;">Subscribers - 0 / 1000</div>
+<div style="background:#eee;border-radius:10px;height:8px;margin-top:4px;overflow:hidden;"><div style="width:0%;height:100%;background:red;"></div></div>
+<div style="font-size:12px;margin-top:8px;">Watch Hours - 0 / 4000</div>
+<div style="background:#eee;border-radius:10px;height:8px;margin-top:4px;overflow:hidden;"><div style="width:0%;height:100%;background:red;"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;background:#f8f8f8;padding:10px;border-radius:10px;"><div><div style="font-size:11px;">Total Earning</div><b>₹ 0</b></div><div><div style="font-size:11px;">This Month</div><b>₹ 0</b></div><div><div style="font-size:11px;">Ads</div><b style="color:red;">OFF</b></div></div>
+<button style="width:100%;margin-top:10px;background:#000;color:white;border:none;padding:10px;border-radius:10px;font-weight:bold;">Apply for Monetization</button>
+</div>
+</div>
+
+<!-- ===== 5. USKA CHANNEL - MERE APP JAISA HI ===== -->
+<div style="padding:0 12px 12px;">
+<div style="background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+<div style="background:linear-gradient(90deg,#000,#ff0000);height:80px;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:16px;">▶️ MyTube • Uska Channel</div>
+<div style="padding:12px;display:flex;gap:12px;align-items:center;">
+<div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#fff,#c9c9c9);box-shadow:3px 3px 6px #aaa;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid white;margin-top:-30px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="#333"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div>
+<div><div style="font-weight:bold;font-size:15px;">Uska Channel Name</div><div style="font-size:12px;color:#666;">@uska_handle • 0 Subscribers • 0 Videos</div></div>
+</div>
+<div style="padding:0 12px 12px;display:flex;gap:8px;">
+<button style="flex:1;background:#000;color:white;border:none;padding:9px;border-radius:20px;font-weight:bold;">Subscribe</button>
+<button style="flex:1;background:#f0f0f0;border:none;padding:9px;border-radius:20px;font-weight:bold;">⬆️ Upload Video</button>
+</div>
+<div style="padding:0 12px 12px;"><div style="font-weight:bold;font-size:13px;">Uske Videos</div><div style="background:#f9f9f9;border-radius:10px;padding:10px;margin-top:8px;">▶️ Video 1</div><div style="background:#f9f9f9;border-radius:10px;padding:10px;margin-top:8px;">▶️ Video 2</div></div>
+</div>
+</div>
+
+</div>
+<!-- ===== PROFILE END ===== -->
+
+<!-- ===== BOTTOM START ===== -->
+<div style="position:fixed;bottom:6px;left:10px;right:10px;background:white;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;justify-content:space-around;align-items:center;padding:6px 0 5px;z-index:1000;">
+<div style="text-align:center;"><div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#ffffff,#c9c9c9);box-shadow:3px 3px 6px #a8a8a8,-3px -3px 6px #ffffff,inset 1px 1px 2px #fff,inset -1px -1px 2px #aaa;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #e0e0e0;">🏠</div><div style="font-size:10px;font-weight:bold;margin-top:2px;">Home</div></div>
+<div style="text-align:center;"><div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#ffffff,#c9c9c9);box-shadow:3px 3px 6px #a8a8a8,-3px -3px 6px #ffffff,inset 1px 1px 2px #fff,inset -1px -1px 2px #aaa;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #e0e0e0;">🎬</div><div style="font-size:10px;font-weight:bold;margin-top:2px;">Shorts</div></div>
+<div style="text-align:center;margin-top:-14px;"><div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#555,#000);box-shadow:3px 3px 7px #888,-1px -1px 4px #fff,inset 1px 1px 3px #777,inset -1px -1px 3px #000;color:white;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid white;">+</div><div style="font-size:10px;font-weight:bold;margin-top:2px;">Upload</div></div>
+<div style="text-align:center;"><div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#ffffff,#c9c9c9);box-shadow:3px 3px 6px #a8a8a8,-3px -3px 6px #ffffff,inset 1px 1px 2px #fff,inset -1px -1px 2px #aaa;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #e0e0e0;">📺</div><div style="font-size:10px;font-weight:bold;margin-top:2px;">Subscription</div></div>
+<div style="text-align:center;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#ffffff,#c9c9c9);box-shadow:3px 3px 6px #a8a8a8,-3px -3px 6px #ffffff,inset 1px 1px 2px #fff,inset -1px -1px 2px #aaa;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e0e0e0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#333"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div><div style="font-size:10px;font-weight:bold;margin-top:2px;">You</div></div>
+</div>
+<!-- ===== BOTTOM END ===== -->
 
 <!-- SETTING -->
 <div id="settingBox" class="modal">
