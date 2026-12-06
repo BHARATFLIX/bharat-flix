@@ -843,25 +843,83 @@ header{
 </div>
 <div style="height:55px;"></div>
 
-<!-- ===== 1. CHANNEL FORM - ALAG ===== -->
-<div style="padding:12px;">
-<div style="background:white;border-radius:16px;padding:16px;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
-<div style="font-weight:bold;font-size:16px;">Channel Form</div>
-<div style="font-size:12px;color:#666;">Channel banane ke liye - Photo Login wala Auto aayega</div>
-<div style="margin-top:12px;font-size:12px;">Banner Photo <input type="file"></div>
-<input placeholder="Channel Name" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<input placeholder="Handle - @satyaveer" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<textarea placeholder="Channel Description" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;"></textarea>
-<input placeholder="Category - Vlog / Music / Gaming / News / Comedy" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<input type="date" placeholder="Date of Birth" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<div style="margin-top:8px;font-size:13px;">Gender - <label><input type="radio" name="gender"> Gents</label> <label><input type="radio" name="gender"> Ladies</label> <label><input type="radio" name="gender"> Other</label></div>
-<input placeholder="Country - India" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<input placeholder="State - Uttar Pradesh" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<input placeholder="City / District - Agra" style="width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
-<button style="width:100%;margin-top:12px;background:red;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold;">DONE</button>
+<!-- ===== CHANNEL FORM START - BINA SCRIPT KE - BODY ME CHHIPA HUA ===== -->
+<div style="display:none;">
+
+<div style="font-family:Arial;background:#f9f9f9;padding:12px;box-sizing:border-box;">
+<div style="background:white;border-radius:16px;padding:16px;">
+
+<div style="font-weight:bold;font-size:18px;">Channel Form - Pura - Bina Script Ke</div>
+<div style="font-size:12px;color:#666;">Photo Login wala Auto - Password Login wala - Aadhar Nahi - Language Nahi - Script Abhi Nahi Lagega</div>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">1. Banner Photo</div>
+<div style="margin-top:4px;background:#f0f0f0;border-radius:10px;height:80px;display:flex;align-items:center;justify-content:center;">Banner Yahan Dikhega</div>
+<input type="file" style="margin-top:6px;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">2. Profile Photo - Login Wala Auto</div>
+<div style="margin-top:4px;"><div style="width:60px;height:60px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:28px;">👤</div><input type="file"></div>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">3. Channel Name</div>
+<input placeholder="Channel Name Likho" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">4. Handle</div>
+<input placeholder="Handle - @satyaveer" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">5. Channel Description</div>
+<textarea placeholder="Apne Channel Ke Bare Me Likho" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;height:70px;"></textarea>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">6. Category</div>
+<select style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;"><option>Category Chuno</option><option>Vlog</option><option>Music</option><option>Gaming</option><option>News</option><option>Comedy</option><option>Bhakti</option><option>Cricket</option><option>Movies</option><option>Education</option><option>Cooking</option><option>Travel</option></select>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">7. Channel Type - Public Hai</div>
+<div style="margin-top:6px;"><label><input type="radio" name="ctype" checked> Public - Sab Dekh Sake</label><br><label><input type="radio" name="ctype"> Private</label><br><label><input type="radio" name="ctype"> Unlisted</label></div>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">8. Channel Link / Website</div>
+<input placeholder="Channel Link / Website" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">9. Email - Login Wala</div>
+<input placeholder="Email - Login Wala" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">10. Mobile - Login Wala</div>
+<input placeholder="Mobile Number - Login Wala" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">11. Date of Birth - Din / Mahina / Saal</div>
+<div style="display:flex;gap:8px;margin-top:4px;">
+<select style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px;"><option>Din</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option selected>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>
+<select style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px;"><option>Mahina</option><option selected>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+<select style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px;"><option>Saal</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option selected>2000</option><option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option></select>
+</div>
+<input type="date" value="2000-01-15" style="width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">12. Gender</div>
+<div><label><input type="radio" name="gender" checked> Gents</label> <label><input type="radio" name="gender"> Ladies</label> <label><input type="radio" name="gender"> Other</label></div>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">13. Country - 65 Country - Pura - Bina Script Ke - Sab Dikh Raha Hai</div>
+<select style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;"><option selected>1. India - भारत</option><option>2. Pakistan</option><option>3. Bangladesh</option><option>4. Nepal</option><option>5. Sri Lanka</option><option>6. Bhutan</option><option>7. Afghanistan</option><option>8. Myanmar</option><option>9. Thailand</option><option>10. Vietnam</option><option>11. Indonesia</option><option>12. Malaysia</option><option>13. Singapore</option><option>14. Philippines</option><option>15. China</option><option>16. Japan</option><option>17. South Korea</option><option>18. North Korea</option><option>19. Mongolia</option><option>20. Russia</option><option>21. Ukraine</option><option>22. USA</option><option>23. Canada</option><option>24. Mexico</option><option>25. Brazil</option><option>26. Argentina</option><option>27. Chile</option><option>28. Peru</option><option>29. Colombia</option><option>30. UK</option><option>31. France</option><option>32. Germany</option><option>33. Italy</option><option>34. Spain</option><option>35. Portugal</option><option>36. Netherlands</option><option>37. Belgium</option><option>38. Switzerland</option><option>39. Austria</option><option>40. Sweden</option><option>41. Norway</option><option>42. Denmark</option><option>43. Finland</option><option>44. Poland</option><option>45. Greece</option><option>46. Turkey</option><option>47. Iran</option><option>48. Iraq</option><option>49. Saudi Arabia</option><option>50. UAE</option><option>51. Qatar</option><option>52. Kuwait</option><option>53. Oman</option><option>54. Yemen</option><option>55. Jordan</option><option>56. Lebanon</option><option>57. Israel</option><option>58. Egypt</option><option>59. South Africa</option><option>60. Nigeria</option><option>61. Kenya</option><option>62. Ethiopia</option><option>63. Australia</option><option>64. New Zealand</option><option>65. Fiji</option></select>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">14. State - Har Country Ka State - Pura - Bina Script Ke</div>
+<select style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;"><option>State Chuno</option><optgroup label="INDIA - 36"><option>1. Uttar Pradesh</option><option>2. Bihar</option><option>3. Madhya Pradesh</option><option>4. Rajasthan</option><option>5. Maharashtra</option><option>6. West Bengal</option><option>7. Tamil Nadu</option><option>8. Karnataka</option><option>9. Gujarat</option><option>10. Andhra Pradesh</option><option>11. Telangana</option><option>12. Kerala</option><option>13. Punjab</option><option>14. Haryana</option><option>15. Assam</option><option>16. Odisha</option><option>17. Jharkhand</option><option>18. Chhattisgarh</option><option>19. Himachal Pradesh</option><option>20. Uttarakhand</option><option>21. Jammu and Kashmir</option><option>22. Goa</option><option>23. Manipur</option><option>24. Meghalaya</option><option>25. Mizoram</option><option>26. Nagaland</option><option>27. Tripura</option><option>28. Sikkim</option><option>29. Arunachal Pradesh</option><option>30. Delhi</option><option>31. Puducherry</option><option>32. Chandigarh</option><option>33. Andaman and Nicobar</option><option>34. Ladakh</option><option>35. Dadra and Nagar Haveli and Daman and Diu</option><option>36. Lakshadweep</option></optgroup><optgroup label="PAKISTAN - 7"><option>1. Punjab - Pakistan</option><option>2. Sindh</option><option>3. Khyber Pakhtunkhwa</option><option>4. Balochistan</option><option>5. Gilgit-Baltistan</option><option>6. Azad Kashmir</option><option>7. Islamabad</option></optgroup><optgroup label="BANGLADESH - 8"><option>1. Dhaka</option><option>2. Chattogram</option><option>3. Khulna</option><option>4. Rajshahi</option><option>5. Sylhet</option><option>6. Barisal</option><option>7. Rangpur</option><option>8. Mymensingh</option></optgroup><optgroup label="NEPAL - 7"><option>1. Koshi</option><option>2. Madhesh</option><option>3. Bagmati</option><option>4. Gandaki</option><option>5. Lumbini</option><option>6. Karnali</option><option>7. Sudurpashchim</option></optgroup><optgroup label="USA - 50"><option>1. California</option><option>2. Texas</option><option>3. Florida</option><option>4. New York</option><option>5. Pennsylvania</option><option>6. Illinois</option><option>7. Ohio</option><option>8. Georgia</option><option>9. North Carolina</option><option>10. Michigan</option><option>11. New Jersey</option><option>12. Virginia</option><option>13. Washington</option><option>14. Arizona</option><option>15. Massachusetts</option><option>16. Tennessee</option><option>17. Indiana</option><option>18. Missouri</option><option>19. Maryland</option><option>20. Wisconsin</option><option>21. Colorado</option><option>22. Minnesota</option><option>23. South Carolina</option><option>24. Alabama</option><option>25. Louisiana</option><option>26. Kentucky</option><option>27. Oregon</option><option>28. Oklahoma</option><option>29. Connecticut</option><option>30. Utah</option><option>31. Iowa</option><option>32. Nevada</option><option>33. Arkansas</option><option>34. Mississippi</option><option>35. Kansas</option><option>36. New Mexico</option><option>37. Nebraska</option><option>38. Idaho</option><option>39. West Virginia</option><option>40. Hawaii</option><option>41. New Hampshire</option><option>42. Maine</option><option>43. Montana</option><option>44. Rhode Island</option><option>45. Delaware</option><option>46. South Dakota</option><option>47. North Dakota</option><option>48. Alaska</option><option>49. Vermont</option><option>50. Wyoming</option></optgroup><optgroup label="OTHER"><option>Other - Apna State</option></optgroup></select>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">15. District / Jila - Har State Ka Jila - Pura - Bina Script Ke</div>
+<select style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;"><option>Jila Chuno</option><optgroup label="UTTAR PRADESH - 75"><option>1. Agra</option><option>2. Aligarh</option><option>3. Ambedkar Nagar</option><option>4. Amethi</option><option>5. Amroha</option><option>6. Auraiya</option><option>7. Ayodhya</option><option>8. Azamgarh</option><option>9. Baghpat</option><option>10. Bahraich</option><option>11. Ballia</option><option>12. Balrampur</option><option>13. Banda</option><option>14. Barabanki</option><option>15. Bareilly</option><option>16. Basti</option><option>17. Bhadohi</option><option>18. Bijnor</option><option>19. Budaun</option><option>20. Bulandshahr</option><option>21. Chandauli</option><option>22. Chitrakoot</option><option>23. Deoria</option><option>24. Etah</option><option>25. Etawah</option><option>26. Farrukhabad</option><option>27. Fatehpur</option><option>28. Firozabad</option><option>29. Gautam Buddha Nagar</option><option>30. Ghaziabad</option><option>31. Ghazipur</option><option>32. Gonda</option><option>33. Gorakhpur</option><option>34. Hamirpur</option><option>35. Hapur</option><option>36. Hardoi</option><option>37. Hathras</option><option>38. Jalaun</option><option>39. Jaunpur</option><option>40. Jhansi</option><option>41. Kannauj</option><option>42. Kanpur Dehat</option><option>43. Kanpur Nagar</option><option>44. Kasganj</option><option>45. Kaushambi</option><option>46. Kushinagar</option><option>47. Lakhimpur Kheri</option><option>48. Lalitpur</option><option>49. Lucknow</option><option>50. Maharajganj</option><option>51. Mahoba</option><option>52. Mainpuri</option><option>53. Mathura</option><option>54. Mau</option><option>55. Meerut</option><option>56. Mirzapur</option><option>57. Moradabad</option><option>58. Muzaffarnagar</option><option>59. Pilibhit</option><option>60. Pratapgarh</option><option>61. Prayagraj</option><option>62. Raebareli</option><option>63. Rampur</option><option>64. Saharanpur</option><option>65. Sambhal</option><option>66. Sant Kabir Nagar</option><option>67. Shahjahanpur</option><option>68. Shamli</option><option>69. Shravasti</option><option>70. Siddharthnagar</option><option>71. Sitapur</option><option>72. Sonbhadra</option><option>73. Sultanpur</option><option>74. Unnao</option><option>75. Varanasi</option></optgroup><optgroup label="BIHAR - 38"><option>1. Patna</option><option>2. Gaya</option><option>3. Muzaffarpur</option><option>4. Bhagalpur</option><option>5. Darbhanga</option><option>6. Purnia</option><option>7. Araria</option><option>8. Arwal</option><option>9. Aurangabad</option><option>10. Banka</option><option>11. Begusarai</option><option>12. Buxar</option><option>13. Bhojpur</option><option>14. Saran - Chhapra</option><option>15. Jamui</option><option>16. Jehanabad</option><option>17. Kaimur</option><option>18. Katihar</option><option>19. Khagaria</option><option>20. Kishanganj</option><option>21. Lakhisarai</option><option>22. Madhepura</option><option>23. Madhubani</option><option>24. Munger</option><option>25. Nalanda</option><option>26. Nawada</option><option>27. Rohtas</option><option>28. Saharsa</option><option>29. Samastipur</option><option>30. Sheikhpura</option><option>31. Sheohar</option><option>32. Sitamarhi</option><option>33. Siwan</option><option>34. Supaul</option><option>35. Vaishali</option><option>36. West Champaran</option><option>37. East Champaran</option><option>38. Gopalganj</option></optgroup><optgroup label="OTHER"><option>Other - Apna Jila</option></optgroup></select>
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">16. City / Village - Khud Bharenge</div>
+<input placeholder="City / Village Khud Likho" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;font-weight:bold;font-size:13px;">17. Pincode - Khud Bharenge</div>
+<input placeholder="Pincode Khud Likho - Jaise 244601" style="width:100%;padding:11px;margin-top:4px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+
+<div style="margin-top:14px;"><label><input type="checkbox" checked> 18. I Agree - Terms & Privacy</label></div>
+
+<button style="width:100%;margin-top:14px;background:red;color:white;border:none;padding:13px;border-radius:10px;font-weight:bold;">19. DONE - Channel Banao</button>
+<button style="width:100%;margin-top:8px;background:#f0f0f0;border:none;padding:11px;border-radius:10px;font-weight:bold;">✏️ EDIT - Baad Me Badalna Ho To</button>
+
 </div>
 </div>
 
+</div>
+<!-- ===== CHANNEL FORM END - BINA SCRIPT KE ===== -->
+  
 <!-- ===== 2. CHANNEL SETTING - ALAG ===== -->
 <div style="padding:0 12px;">
 <div style="background:white;border-radius:16px;padding:16px;box-shadow:0 3px 10px rgba(0,0,0,0.1);">
