@@ -218,24 +218,17 @@ header{
 </head>
 <body>
 
-  <!-- ================= HEADER START - ONLY BODY CODE ================= -->
-
+<!-- ================= HEADER START - FINAL BODY ================= -->
 <header class="header">
 
-<!-- ===== 1. TOP ROW ===== -->
+<!-- ===== 1. TOP ROW - YE DIKHEGA - LOGO + BUTTON ===== -->
 <div class="top-row">
-
-  <!-- LOGO + BHARATFLIX -->
   <div class="logo-box">
-    <!-- Logo PNG - Size 46px -->
     <img src="logo.png" alt="BharatFlix Logo" class="logo-img" width="46" height="46">
-
-    <!-- BharatFlix Text - 3D Tricolor Stylish - Tirange Wale Colour Me -->
     <div class="logo-text-box">
       <b class="bharatflix-text">
         <span class="bharat-text">Bharat</span><span class="flix-text">Flix</span>
       </b>
-      <!-- Tricolor Line - Kesar, Safed, Hara -->
       <div class="tricolor-line">
         <div class="color-kesar"></div>
         <div class="color-safed"></div>
@@ -244,35 +237,26 @@ header{
     </div>
   </div>
 
-  <!-- TOP BUTTONS -->
+  <!-- TOP BUTTONS - SIRF BUTTON DIKHENGE -->
   <div class="top-buttons">
-    <!-- 1. Search Button -->
     <button class="icon-btn" id="searchBtn">🔍</button>
-
-    <!-- 2. Notification Bell -->
     <button class="icon-btn" id="notifBtn">🔔<span class="notif-dot" id="notifDot"></span></button>
-
-    <!-- 3. Install Button - Neela Colour - APK Icon PNG - Sirf Naye Mobile Me Dikhega -->
     <button class="install-btn" id="installBtn">Install</button>
-
-    <!-- 4. Setting Button -->
     <button class="icon-btn" id="settingBtn">⚙️</button>
   </div>
-
 </div>
 
-<!-- ===== 2. SEARCH BAR + VOICE RECORDER - Search Wale Ke Andar ===== -->
-<div class="search-bar" id="searchBar">
+<!-- ===== 2. SEARCH BAR - AB CHHIPA RAHEGA, SEARCH BUTTON DABANE PAR HI KHULEGA ===== -->
+<div class="search-bar" id="searchBar" style="display:none;">
   <span class="search-icon">🔍</span>
   <input class="search-input" id="searchInput" placeholder="Search...">
-  <!-- Voice Recorder - Search Ke Andar -->
   <button class="voice-btn" id="voiceBtn">🎙️</button>
   <button class="close-btn" id="closeSearchBtn">✖</button>
 </div>
-<div class="voice-status" id="voiceStatus">🎙️ Listening...</div>
+<div class="voice-status" id="voiceStatus" style="display:none;">🎙️ Listening...</div>
 
-<!-- ===== 3. NOTIFICATION BOX - YouTube Jaisi Sab Notification ===== -->
-<div class="notif-box" id="notifBox">
+<!-- ===== 3. NOTIFICATION BOX - CHHIPA RAHEGA, BELL DABANE PAR HI KHULEGA ===== -->
+<div class="notif-box" id="notifBox" style="display:none;">
   <b class="box-title">Notifications</b>
   <div class="notif-item">👤 New Subscriber - Ram subscribed your channel</div>
   <div class="notif-item">❤️ New Like - Someone liked your video</div>
@@ -289,8 +273,8 @@ header{
   <button class="clear-btn" id="clearNotifBtn">Clear All</button>
 </div>
 
-<!-- ===== 4. INSTALL BOX ===== -->
-<div class="install-box" id="installBox">
+<!-- ===== 4. INSTALL BOX - CHHIPA RAHEGA, INSTALL BUTTON DABANE PAR HI KHULEGA ===== -->
+<div class="install-box" id="installBox" style="display:none;">
   <b class="box-title">Install BharatFlix</b>
   <div class="install-item">📱 Install App - APK Icon PNG - Add to Home Screen</div>
   <div class="install-item">⚡ Fast App - Watch Offline</div>
@@ -298,8 +282,8 @@ header{
   <button class="install-now-btn" id="installNowBtn">Install Now</button>
 </div>
 
-<!-- ===== 5. LOGIN BOX - Home Screen Par Aane Ke Baad Login Hoga, Bina Login Ke App Nahi Chalega ===== -->
-<div class="login-box" id="loginBox">
+<!-- ===== 5. LOGIN BOX - CHHIPA RAHEGA, LOGIN BUTTON DABANE PAR HI KHULEGA ===== -->
+<div class="login-box" id="loginBox" style="display:none;">
   <b class="box-title">Login to BharatFlix</b>
   <input class="login-input" placeholder="Mobile Number / Email">
   <input class="login-input" type="password" placeholder="Password">
@@ -308,17 +292,13 @@ header{
   <div class="login-note">Bina Login Ke Koi Bhi Video Nahi Chalegi</div>
 </div>
 
-<!-- ===== 6. SETTING BOX - Puri YouTube Wali Setting + 107 Languages ===== -->
-<div class="setting-box" id="settingBox">
+<!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
+<div class="setting-box" id="settingBox" style="display:none;">
   <b class="box-title">Settings</b>
-
-  <!-- Profile -->
   <div class="setting-item profile-item">
     <img src="logo.png" class="profile-img" width="36" height="36">
     <div><b>Satyaveer Singh</b><br><span class="small-text">View Profile</span></div>
   </div>
-
-  <!-- Language - 107 Puri Languages - Ek Setting Se Pura App Change Hoga A to Z -->
   <div class="setting-item">
     <b>🌐 Language - भाषा</b>
     <select class="lang-select" id="langSelect">
@@ -432,8 +412,6 @@ header{
     </select>
     <div class="small-text">Total 107 Languages - Koi Kat-Peet Nahi - Ek Chuno, Pura App Usi Bhasha Me</div>
   </div>
-
-  <!-- YouTube Wali Baki Setting -->
   <div class="setting-item">🌙 Dark Mode</div>
   <div class="setting-item">📺 Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p</div>
   <div class="setting-item">▶️ Autoplay On / Off</div>
@@ -447,10 +425,9 @@ header{
   <div class="setting-item">ℹ️ About BharatFlix v1.0</div>
   <div class="setting-item">❓ Help / Feedback</div>
   <div class="setting-item logout-item">🚪 Logout</div>
-
 </div>
 
-<!-- ===== 7. CATEGORY - Sabse Neeche, Sabse Last ===== -->
+<!-- ===== 7. CATEGORY - YE DIKHEGA ===== -->
 <div class="category-bar">
   <button class="cat-btn cat-active">All</button>
   <button class="cat-btn cat-live">🔴 LIVE</button>
@@ -464,8 +441,8 @@ header{
 </div>
 
 </header>
-<!-- ================= HEADER END - ONLY BODY CODE ================= -->
-
+<!-- ================= HEADER END ================= -->
+  
 <!-- ===== AD COLUMN - सिर्फ Frame - Ad बाद में ===== -->
 <div style="padding:0 10px;">
 <div style="background:white;border-radius:10px;overflow:hidden;margin-bottom:16px;padding:10px;text-align:center;border:1px solid #eee;">
