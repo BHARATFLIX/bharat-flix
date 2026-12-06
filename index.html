@@ -50,68 +50,121 @@
 <style>
 *{box-sizing:border-box;}
 
-body{margin:0;font-family:system-ui;background:white;color:black;}
+body{margin:0;font-family:system-ui;background:white;color:black;padding-top:115px;padding-bottom:60px;}
 
-body.light{background:#fff;color:#000;}
+/* ===== HEADER - UPAR CHIPKA RAHEGA, HILEGA NAHI ===== */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  background:white;
+  z-index:999;
+  padding:6px;
+}
 
-/* Header - Upar Fix Rahega, Clear Dikhega */
-header{position:fixed;top:0;left:0;right:0;background:white;z-index:999;}
-body{padding-top:110px;}
+/* ===== 1. UPAR WALI 1 LINE - LOGO + SEARCH + BELL + INSTALL + SETTING ===== */
+.top-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+}
 
-body.light header{background:#fff;}
-
-/* ===== 1. BHARATFLIX TEXT - LOGO KE BAAD WALA ===== */
-.logo{
-  font-weight:900;
+/* ===== LOGO PNG + BHARATFLIX - 1 LINE ME, 3D TIRANGA ===== */
+.logo-box{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.logo-img{width:46px;height:46px;object-fit:cover;flex-shrink:0;}
+.logo-text{
   font-size:22px;
   font-family:Impact, Arial Black, sans-serif;
   font-style:italic;
-  letter-spacing:0.5px;
+  white-space:nowrap;
   text-shadow:0px 2px 0 #FF9933, 0px 4px 0 #138808, 0px 6px 8px rgba(0,0,0,0.45);
 }
+.logo-text .bharat{color:#FF9933;}
+.logo-text .flix{color:#138808;}
+.tiranga-line{display:flex;height:3px;}
+.tiranga-line div{flex:1;}
+.tiranga-line .kesar{background:#FF9933;}
+.tiranga-line .safed{background:#fff;border:1px solid #ccc;}
+.tiranga-line .hara{background:#138808;}
 
-/* Ye Colour - Bharat Wale Hisse Ka Hai - Kesar / Orange Colour */
-.logo .bharat{
-  color:#FF9933;
+/* ===== SEARCH BAR - ISI LINE ME, VOICE RECORDER SEARCH KE ANDAR ===== */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:1;
+  min-width:0;
+  background:#f0f0f0;
+  border-radius:20px;
+  padding:4px 8px;
+  white-space:nowrap;
+}
+.search-bar input{
+  border:none;background:none;outline:none;
+  flex:1;min-width:0;
+  padding:6px;
+}
+.search-bar button{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
+
+/* ===== BUTTON - SIRF BUTTON DIKHEGA ===== */
+.top-row .icon-btn{
+  flex-shrink:0;
+  border:none;background:none;
+  font-size:18px;cursor:pointer;
+}
+.install-btn{
+  flex-shrink:0;
+  background:#2196F3;color:#fff;
+  border:none;border-radius:20px;
+  padding:6px 10px;
+  white-space:nowrap;font-weight:700;
 }
 
-/* Ye Colour - Beech Wale Hisse Ka Hai - Safed / White Colour */
-.logo .safed{
-  color:#FFFFFF;
+/* ===== 2. NEECHE WALI CHHOTI LINE - CATEGORY - 1 LINE ME, SCROLL HOGA ===== */
+.category-bar{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  padding:6px 0 2px 0;
+}
+.category-bar button{
+  flex-shrink:0;
+  padding:7px 12px;
+  border-radius:20px;
+  border:1px solid #ddd;
+  background:#f0f0f0;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.category-bar button.on{background:#000;color:#fff;}
+
+/* ===== ADSONS WALA COLUMN - DIKHEGA ===== */
+.adsons-box{
+  display:block !important;
+  background:#fff3cd;
+  padding:10px;
+  border-radius:10px;
+  margin:10px;
 }
 
-/* Ye Colour - Flix Wale Hisse Ka Hai - Hara / Green Colour */
-.logo .flix{
-  color:#138808;
+/* ===== FEED - VIDEO LIST 6, LIVE 4, LONG 6 - SAB DIKHENGE, 2-2 KARKE ===== */
+.feed, .live-feed, .long-feed{
+  display:grid !important;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:10px;
 }
 
-/* ===== 2. LOGO PNG - GOL WALA - VAISA KA VAISA ===== */
-.logo-img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
-
-/* ===== 3. INPUT AUR SELECT WALA BAKSA ===== */
-/* Ye Colour - Input Wale Bakse Ke Background Ka Hai - Safed Colour */
-/* Ye Colour - Input Ke Andar Ke Text Ka Hai - Kaala Colour */
-input,select{padding:9px;border-radius:20px;border:1px solid #333;background:#fff;color:#000;flex:1;}
-
-/* ===== 4. BUTTON ===== */
-button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
-
-/* ===== 5. RED BUTTON - LAAL COLOUR ===== */
-.red{background:red;color:#fff;}
-
-/* ===== 6. INSTALL BUTTON - NEELA COLOUR ===== */
-.install-btn{background:#2196F3;color:#fff;padding:8px 14px;border-radius:20px;font-weight:700;}
-
-/* ===== 7. CHIP - CATEGORY WALA ===== */
-.chip{padding:7px 12px;border-radius:20px;background:#272727;color:#fff;}
-
-/* ===== 8. CHIP ON HONE PAR ===== */
-.chip.on{background:#fff;color:#000;}
-
-/* ===== 9. FEED - VIDEO 2-2 KARKE ===== */
-.feed{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;}
-
-/* ===== 10. CARD - VIDEO KA DABBA - AB TIRANGA HOGA, KALA NAHI - FINAL ===== */
+/* ===== CARD - VIDEO KA DABBA - TIRANGA, KALA NAHI ===== */
 .card{
   background:linear-gradient(to bottom, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%);
   border-radius:12px;
@@ -119,48 +172,48 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
   padding-bottom:8px;
   color:#000;
 }
-
 .card video{width:100%;aspect-ratio:16/9;object-fit:cover;}
-
 .card b{display:block;padding:4px 8px;}
-
 .card span{display:block;padding:0 8px;opacity:0.7;font-size:12px;}
 
-/* ===== 11. MODAL - POPUP WALA PARDA ===== */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:50;}
+/* ===== FORM / MODAL / POPUP - YE SAB CHHIPE RAHENGE, BUTTON DABANE PAR HI KHULENGE ===== */
+.modal, .upload-form, .login-form, .notif-box, .install-box, .setting-box, .voice-status{
+  display:none !important;
+}
+.modal.show, .upload-form.show, .login-form.show, .notif-box.show, .install-box.show, .setting-box.show{
+  display:block !important;
+}
+.modal.show{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:50;
+}
 
-/* ===== 12. BOX - POPUP KE ANDAR WALA DABBA - SAFED - FINAL ===== */
+/* ===== BOX - POPUP KE ANDAR WALA DABBA - SAFED ===== */
 .box{background:#fff;color:#000;width:92%;max-width:420px;padding:16px;border-radius:14px;}
-
-/* ===== 13. ROW ===== */
+.box input, .box select{
+  width:100%;
+  padding:9px;border-radius:20px;
+  border:1px solid #333;
+  background:#fff;color:#000;
+  margin-top:8px;
+}
 .row{display:flex;gap:8px;margin-top:10px;}
-
 .row>*{flex:1;}
+.red{background:red;color:#fff;padding:8px 12px;border-radius:20px;border:0;}
 
-/* ===== 14. BOTTOM NAV - NEECHE WALA ===== */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;border-top:1px solid #ccc;padding:8px 0;z-index:999;}
-
-/* ===== 15. BOTTOM NAV BUTTON ===== */
+/* ===== BOTTOM NAV - NEECHE WALA - DIKHEGA ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:white;display:flex;
+  justify-content:space-around;
+  border-top:1px solid #ccc;
+  padding:8px 0;z-index:999;
+}
 .bottom-nav button{background:none;border:none;font-size:13px;color:black;}
-
-/* ===== 16. VOICE BUTTON - MIC WALA ===== */
-.voice-btn{width:36px;height:36px;border-radius:50%;border:none;background:#fff;color:#000;font-size:16px;flex:none;}
-
-/* ===== 17. VOICE BUTTON RECORD HONE PAR ===== */
-.voice-btn.rec{background:red;color:#fff;}
-
-/* ===== 18. SEARCH BAR ===== */
-#searchBar{display:none;gap:6px;align-items:center;}
-
-#searchBar.show{display:flex;}
-
-/* ===== YE DABBE NAHI DIKHENGE, CHHIPE RAHENGE ===== */
-.notif-box, .install-box, .login-box, .setting-box, .voice-status{
-  display:none;
-}
-.notif-box.show, .install-box.show, .login-box.show, .setting-box.show, .voice-status.show{
-  display:block;
-}
 </style>
 </head>
 <body>
