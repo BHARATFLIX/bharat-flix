@@ -83,52 +83,109 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </style>
 </head>
 <body>
-<header style="background:white;padding:8px;position:sticky;top:0;z-index:100;">
-<div style="display:flex;align-items:center;gap:8px;">
-<div style="display:flex;align-items:center;gap:6px;flex:1;">
-<img src="logo.png" style="width:38px;height:38px;border-radius:50%;">
-<div style="font-weight:900;font-size:22px;line-height:20px;">
-<div style="background:linear-gradient(180deg,#ff9933,#ff6a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0px 2px 0px #b35400,0px 3px 2px rgba(0,0,0,0.3);">Bharat</div>
-<div style="background:linear-gradient(180deg,#2ecc71,#006400);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0px 2px 0px #004d00,0px 3px 2px rgba(0,0,0,0.3);">Flix</div>
-</div>
-</div>
-<button onclick="toggleSearch()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">🔍</button>
-<button onclick="toggleNotif()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;position:relative;">🔔<span id="notifDot" style="position:absolute;top:5px;right:7px;width:8px;height:8px;background:red;border-radius:50%;"></span></button>
-<button id="installBtn" style="height:38px;padding:0 12px;border-radius:20px;border:none;background:#2196F3;color:#fff;font-weight:bold;font-size:14px;">Install</button>
-<button onclick="toggleSetting()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">⚙️</button>
-</div>
-<div id="searchBar" style="display:none;margin-top:8px;gap:6px;align-items:center;background:#f0f0f0;border-radius:25px;padding:6px 10px;">
-<span>🔍</span>
-<input id="searchInput" oninput="doSearch(this.value)" placeholder="Search..." style="flex:1;border:none;background:transparent;outline:none;font-size:15px;">
-<button id="voiceBtn" onclick="startVoice()" style="border:none;background:white;width:32px;height:32px;border-radius:50%;">🎙️</button>
-<button onclick="toggleSearch()" style="border:none;background:transparent;font-size:16px;">✖</button>
-</div>
-<div id="voiceStatus" style="display:none;text-align:center;font-size:13px;color:red;margin-top:4px;">🎙️ Listening... बोलिए...</div>
-<div id="notifBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-<b>Notifications</b>
-<div style="margin-top:8px;padding:8px;background:#f9f9f9;border-radius:8px;">🔴 New LIVE started - Bhakti Special</div>
-<div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">🎵 New Music Video Added</div>
-<button onclick="clearNotif()" style="margin-top:8px;width:100%;padding:8px;border:none;background:#f0f0f0;border-radius:8px;">Clear All</button>
-</div>
-<div id="settingBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-<b>Settings</b>
-<div onclick="alert('Dark Mode Coming Soon')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:8px;">🌙 Dark Mode</div>
-<div onclick="alert('History Cleared')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">🗑️ Clear History</div>
-<div onclick="alert('About Bharat Flix v1.0')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">ℹ️ About</div>
-</div>
-<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;white-space:nowrap;">
-<button onclick="filterCat('all',this)" style="background:black;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">All</button>
-<button onclick="filterCat('live',this)" style="background:red;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:bold;">🔴 LIVE</button>
-<button onclick="filterCat('music',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Music</button>
-<button onclick="filterCat('comedy',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Comedy</button>
-<button onclick="filterCat('bhakti',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Bhakti</button>
-<button onclick="filterCat('gaming',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Gaming</button>
-<button onclick="filterCat('news',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">News</button>
-<button onclick="filterCat('cricket',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Cricket</button>
-<button onclick="filterCat('movies',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Movies</button>
-</div>
-</header>
 
+<!-- ================= HEADER START ================= -->
+
+<header style="padding:10px;background:white;">
+
+<!-- ===== 1. TOP ROW - LOGO + BUTTONS ===== -->
+<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+
+  <!-- ===== LOGO - Stylish 3D Tricolor ===== -->
+  <div>
+    <div style="display:flex;align-items:center;gap:6px;">
+
+      <!-- Logo PNG -->
+      <img src="logo.png" alt="BharatFlix Logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #FF9933;box-shadow:0 3px 8px rgba(0,0,0,0.3);">
+
+      <!-- BharatFlix - Stylish 3D Text -->
+      <b style="font-size:26px;font-weight:900;font-family:Arial Black, Arial, sans-serif;font-style:italic;letter-spacing:-0.5px;line-height:1;text-shadow:0px 1px 0 #fff,0px 2px 0 #FF9933,0px 3px 0 #e67e00,0px 4px 0 #138808,0px 5px 0 #0d5c05,0px 6px 8px rgba(0,0,0,0.45);">
+        <span style="background:linear-gradient(to bottom, #FFB347, #FF9933, #FF7B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#FF9933;">Bharat</span><span style="color:#138808;">Flix</span>
+      </b>
+
+    </div>
+
+    <!-- Tricolor Shine Line -->
+    <div style="display:flex;height:4px;width:140px;border-radius:10px;overflow:hidden;margin-top:3px;box-shadow:0 2px 4px rgba(0,0,0,0.2);">
+      <div style="flex:1;background:linear-gradient(to bottom, #FFB347, #FF9933);"></div>
+      <div style="flex:1;background:#FFFFFF;"></div>
+      <div style="flex:1;background:linear-gradient(to bottom, #2ecc71, #138808);"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOP BUTTONS ===== -->
+  <div style="display:flex;gap:8px;align-items:center;">
+
+    <!-- 1. Search Button -->
+    <button onclick="toggleSearch()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">🔍</button>
+
+    <!-- 2. Notification Button -->
+    <button onclick="toggleNotif()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;position:relative;">🔔<span id="notifDot" style="position:absolute;top:5px;right:7px;width:8px;height:8px;background:red;border-radius:50%;"></span></button>
+
+    <!-- 3. Install Button -->
+    <button id="installBtn" onclick="toggleInstall()" style="height:38px;padding:0 12px;border-radius:20px;border:none;background:#2196F3;color:#fff;font-weight:bold;font-size:14px;">Install</button>
+
+    <!-- 4. Setting Button -->
+    <button onclick="toggleSetting()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">⚙️</button>
+
+  </div>
+
+</div>
+
+<!-- ===== 2. SEARCH BAR + VOICE ===== -->
+<div id="searchBar" style="display:none;margin-top:8px;gap:6px;align-items:center;background:#f0f0f0;border-radius:25px;padding:6px 10px;">
+  <span>🔍</span>
+  <input id="searchInput" oninput="doSearch(this.value)" placeholder="Search..." style="flex:1;border:none;background:transparent;outline:none;font-size:15px;">
+  <button id="voiceBtn" onclick="startVoice()" style="border:none;background:white;width:32px;height:32px;border-radius:50%;">🎙️</button>
+  <button onclick="toggleSearch()" style="border:none;background:transparent;font-size:16px;">✖</button>
+</div>
+
+<div id="voiceStatus" style="display:none;text-align:center;font-size:13px;color:red;margin-top:4px;">🎙️ Listening...</div>
+
+<!-- ===== 3. CATEGORY BAR - Search Bar Ke Neeche ===== -->
+<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;white-space:nowrap;">
+  <button onclick="filterCat('all',this)" style="background:black;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">All</button>
+  <button onclick="filterCat('live',this)" style="background:red;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:bold;">🔴 LIVE</button>
+  <button onclick="filterCat('music',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Music</button>
+  <button onclick="filterCat('comedy',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Comedy</button>
+  <button onclick="filterCat('bhakti',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Bhakti</button>
+  <button onclick="filterCat('gaming',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Gaming</button>
+  <button onclick="filterCat('news',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">News</button>
+  <button onclick="filterCat('cricket',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Cricket</button>
+  <button onclick="filterCat('movies',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Movies</button>
+</div>
+
+<!-- ===== 4. NOTIFICATION BOX - Original Notification ===== -->
+<div id="notifBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+  <b>Notifications</b>
+  <div style="margin-top:8px;padding:8px;background:#f9f9f9;border-radius:8px;">👤 New Subscriber - Ram subscribed your channel</div>
+  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">❤️ New Like - Someone liked your video</div>
+  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">💬 New Comment - Nice video</div>
+  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">🎵 New Video Added - New Music Video</div>
+  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">🔴 New LIVE started - Bhakti Special</div>
+  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">📣 Mention - Someone mentioned you</div>
+  <button onclick="clearNotif()" style="margin-top:8px;width:100%;padding:8px;border:none;background:#f0f0f0;border-radius:8px;">Clear All</button>
+</div>
+
+<!-- ===== 5. INSTALL BOX - 3rd Number, Beech Me ===== -->
+<div id="installBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+  <b>Install BharatFlix</b>
+  <div style="margin-top:8px;padding:10px;background:#f9f9f9;border-radius:8px;">📱 Install App - Add to Home Screen</div>
+  <div style="margin-top:6px;padding:10px;background:#f9f9f9;border-radius:8px;">⚡ Fast App - Watch Offline</div>
+  <button style="margin-top:8px;width:100%;padding:10px;border:none;background:#2196F3;color:white;border-radius:8px;font-weight:bold;">Install Now</button>
+</div>
+
+<!-- ===== 6. SETTING BOX - Sabse Last Me ===== -->
+<div id="settingBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+  <b>Settings</b>
+  <div onclick="alert('Dark Mode Coming Soon')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:8px;">🌙 Dark Mode</div>
+  <div onclick="alert('History Cleared')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">🗑️ Clear History</div>
+  <div onclick="alert('About Bharat Flix v1.0')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">ℹ️ About</div>
+</div>
+
+</header>
+<!-- ================= HEADER END ================= -->
+  
 <!-- ===== AD COLUMN - सिर्फ Frame - Ad बाद में ===== -->
 <div style="padding:0 10px;">
 <div style="background:white;border-radius:10px;overflow:hidden;margin-bottom:16px;padding:10px;text-align:center;border:1px solid #eee;">
