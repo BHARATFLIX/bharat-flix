@@ -635,28 +635,6 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </div>
 <!-- ===== BOTTOM END ===== -->
 
-<!-- SETTING -->
-<div id="settingBox" class="modal">
-  <div class="box">
-    <h3 id="tSetting">Setting</h3>
-    <label>Language</label>
-    <select id="langSel" onchange="setLang(this.value)"></select>
-    <label style="margin-top:10px; display:block;">Quality</label>
-    <select id="qSel">
-      <option>Auto</option>
-      <option>1080p</option>
-      <option>720p</option>
-      <option>480p</option>
-    </select>
-    <div class="row">
-      <button onclick="toggleDark()" id="tDark">Dark / Light</button>
-      <button onclick="clearHist()" id="tClear">Clear History</button>
-    </div>
-    <p id="langCount"></p>
-    <button onclick="closeModal('settingBox')">Close</button>
-  </div>
-</div>
-
 <!-- UPLOAD START -->
 
 <div class="upload-box">
