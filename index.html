@@ -84,108 +84,254 @@ button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
 </head>
 <body>
 
-<!-- ================= HEADER START ================= -->
+  <!-- ================= HEADER START - ONLY BODY CODE ================= -->
 
-<header style="padding:10px;background:white;">
+<header class="header">
 
-<!-- ===== 1. TOP ROW - LOGO + BUTTONS ===== -->
-<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+<!-- ===== 1. TOP ROW ===== -->
+<div class="top-row">
 
-  <!-- ===== LOGO - Stylish 3D Tricolor ===== -->
-  <div>
-    <div style="display:flex;align-items:center;gap:6px;">
+  <!-- LOGO + BHARATFLIX -->
+  <div class="logo-box">
+    <!-- Logo PNG - Size 46px -->
+    <img src="logo.png" alt="BharatFlix Logo" class="logo-img" width="46" height="46">
 
-      <!-- Logo PNG -->
-      <img src="logo.png" alt="BharatFlix Logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #FF9933;box-shadow:0 3px 8px rgba(0,0,0,0.3);">
-
-      <!-- BharatFlix - Stylish 3D Text -->
-      <b style="font-size:26px;font-weight:900;font-family:Arial Black, Arial, sans-serif;font-style:italic;letter-spacing:-0.5px;line-height:1;text-shadow:0px 1px 0 #fff,0px 2px 0 #FF9933,0px 3px 0 #e67e00,0px 4px 0 #138808,0px 5px 0 #0d5c05,0px 6px 8px rgba(0,0,0,0.45);">
-        <span style="background:linear-gradient(to bottom, #FFB347, #FF9933, #FF7B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#FF9933;">Bharat</span><span style="color:#138808;">Flix</span>
+    <!-- BharatFlix Text - 3D Tricolor Stylish - Tirange Wale Colour Me -->
+    <div class="logo-text-box">
+      <b class="bharatflix-text">
+        <span class="bharat-text">Bharat</span><span class="flix-text">Flix</span>
       </b>
-
-    </div>
-
-    <!-- Tricolor Shine Line -->
-    <div style="display:flex;height:4px;width:140px;border-radius:10px;overflow:hidden;margin-top:3px;box-shadow:0 2px 4px rgba(0,0,0,0.2);">
-      <div style="flex:1;background:linear-gradient(to bottom, #FFB347, #FF9933);"></div>
-      <div style="flex:1;background:#FFFFFF;"></div>
-      <div style="flex:1;background:linear-gradient(to bottom, #2ecc71, #138808);"></div>
+      <!-- Tricolor Line - Kesar, Safed, Hara -->
+      <div class="tricolor-line">
+        <div class="color-kesar"></div>
+        <div class="color-safed"></div>
+        <div class="color-hara"></div>
+      </div>
     </div>
   </div>
 
-  <!-- ===== TOP BUTTONS ===== -->
-  <div style="display:flex;gap:8px;align-items:center;">
-
+  <!-- TOP BUTTONS -->
+  <div class="top-buttons">
     <!-- 1. Search Button -->
-    <button onclick="toggleSearch()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">🔍</button>
+    <button class="icon-btn" id="searchBtn">🔍</button>
 
-    <!-- 2. Notification Button -->
-    <button onclick="toggleNotif()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;position:relative;">🔔<span id="notifDot" style="position:absolute;top:5px;right:7px;width:8px;height:8px;background:red;border-radius:50%;"></span></button>
+    <!-- 2. Notification Bell -->
+    <button class="icon-btn" id="notifBtn">🔔<span class="notif-dot" id="notifDot"></span></button>
 
-    <!-- 3. Install Button -->
-    <button id="installBtn" onclick="toggleInstall()" style="height:38px;padding:0 12px;border-radius:20px;border:none;background:#2196F3;color:#fff;font-weight:bold;font-size:14px;">Install</button>
+    <!-- 3. Install Button - Neela Colour - APK Icon PNG - Sirf Naye Mobile Me Dikhega -->
+    <button class="install-btn" id="installBtn">Install</button>
 
     <!-- 4. Setting Button -->
-    <button onclick="toggleSetting()" style="width:38px;height:38px;border-radius:50%;border:none;background:#f0f0f0;">⚙️</button>
-
+    <button class="icon-btn" id="settingBtn">⚙️</button>
   </div>
 
 </div>
 
-<!-- ===== 2. SEARCH BAR + VOICE ===== -->
-<div id="searchBar" style="display:none;margin-top:8px;gap:6px;align-items:center;background:#f0f0f0;border-radius:25px;padding:6px 10px;">
-  <span>🔍</span>
-  <input id="searchInput" oninput="doSearch(this.value)" placeholder="Search..." style="flex:1;border:none;background:transparent;outline:none;font-size:15px;">
-  <button id="voiceBtn" onclick="startVoice()" style="border:none;background:white;width:32px;height:32px;border-radius:50%;">🎙️</button>
-  <button onclick="toggleSearch()" style="border:none;background:transparent;font-size:16px;">✖</button>
+<!-- ===== 2. SEARCH BAR + VOICE RECORDER - Search Wale Ke Andar ===== -->
+<div class="search-bar" id="searchBar">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" id="searchInput" placeholder="Search...">
+  <!-- Voice Recorder - Search Ke Andar -->
+  <button class="voice-btn" id="voiceBtn">🎙️</button>
+  <button class="close-btn" id="closeSearchBtn">✖</button>
+</div>
+<div class="voice-status" id="voiceStatus">🎙️ Listening...</div>
+
+<!-- ===== 3. NOTIFICATION BOX - YouTube Jaisi Sab Notification ===== -->
+<div class="notif-box" id="notifBox">
+  <b class="box-title">Notifications</b>
+  <div class="notif-item">👤 New Subscriber - Ram subscribed your channel</div>
+  <div class="notif-item">❤️ New Like - Someone liked your video</div>
+  <div class="notif-item">💬 New Comment - Nice video bhai</div>
+  <div class="notif-item">💬 Reply - Someone replied to your comment</div>
+  <div class="notif-item">📣 Mention - Someone mentioned you</div>
+  <div class="notif-item">🎵 New Video - New Music Video Uploaded</div>
+  <div class="notif-item">🔴 LIVE - Bhakti Special LIVE Started</div>
+  <div class="notif-item">📢 Community Post - New Post from your channel</div>
+  <div class="notif-item">🏆 Milestone - 1000 Subscribers Completed</div>
+  <div class="notif-item">⚠️ Copyright - Your video got copyright claim</div>
+  <div class="notif-item">💰 Monetization - Your channel is monetized</div>
+  <div class="notif-item">🎉 Congratulations - Your video is trending</div>
+  <button class="clear-btn" id="clearNotifBtn">Clear All</button>
 </div>
 
-<div id="voiceStatus" style="display:none;text-align:center;font-size:13px;color:red;margin-top:4px;">🎙️ Listening...</div>
-
-<!-- ===== 3. CATEGORY BAR - Search Bar Ke Neeche ===== -->
-<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;white-space:nowrap;">
-  <button onclick="filterCat('all',this)" style="background:black;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">All</button>
-  <button onclick="filterCat('live',this)" style="background:red;color:white;border:none;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:bold;">🔴 LIVE</button>
-  <button onclick="filterCat('music',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Music</button>
-  <button onclick="filterCat('comedy',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Comedy</button>
-  <button onclick="filterCat('bhakti',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Bhakti</button>
-  <button onclick="filterCat('gaming',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Gaming</button>
-  <button onclick="filterCat('news',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">News</button>
-  <button onclick="filterCat('cricket',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Cricket</button>
-  <button onclick="filterCat('movies',this)" style="background:#f0f0f0;border:none;padding:5px 12px;border-radius:8px;font-size:13px;">Movies</button>
+<!-- ===== 4. INSTALL BOX ===== -->
+<div class="install-box" id="installBox">
+  <b class="box-title">Install BharatFlix</b>
+  <div class="install-item">📱 Install App - APK Icon PNG - Add to Home Screen</div>
+  <div class="install-item">⚡ Fast App - Watch Offline</div>
+  <div class="install-item">🔐 After Install - Login Required</div>
+  <button class="install-now-btn" id="installNowBtn">Install Now</button>
 </div>
 
-<!-- ===== 4. NOTIFICATION BOX - Original Notification ===== -->
-<div id="notifBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-  <b>Notifications</b>
-  <div style="margin-top:8px;padding:8px;background:#f9f9f9;border-radius:8px;">👤 New Subscriber - Ram subscribed your channel</div>
-  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">❤️ New Like - Someone liked your video</div>
-  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">💬 New Comment - Nice video</div>
-  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">🎵 New Video Added - New Music Video</div>
-  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">🔴 New LIVE started - Bhakti Special</div>
-  <div style="margin-top:6px;padding:8px;background:#f9f9f9;border-radius:8px;">📣 Mention - Someone mentioned you</div>
-  <button onclick="clearNotif()" style="margin-top:8px;width:100%;padding:8px;border:none;background:#f0f0f0;border-radius:8px;">Clear All</button>
+<!-- ===== 5. LOGIN BOX - Home Screen Par Aane Ke Baad Login Hoga, Bina Login Ke App Nahi Chalega ===== -->
+<div class="login-box" id="loginBox">
+  <b class="box-title">Login to BharatFlix</b>
+  <input class="login-input" placeholder="Mobile Number / Email">
+  <input class="login-input" type="password" placeholder="Password">
+  <button class="login-btn" id="loginBtn">Login</button>
+  <div class="login-link">New User? Sign Up</div>
+  <div class="login-note">Bina Login Ke Koi Bhi Video Nahi Chalegi</div>
 </div>
 
-<!-- ===== 5. INSTALL BOX - 3rd Number, Beech Me ===== -->
-<div id="installBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-  <b>Install BharatFlix</b>
-  <div style="margin-top:8px;padding:10px;background:#f9f9f9;border-radius:8px;">📱 Install App - Add to Home Screen</div>
-  <div style="margin-top:6px;padding:10px;background:#f9f9f9;border-radius:8px;">⚡ Fast App - Watch Offline</div>
-  <button style="margin-top:8px;width:100%;padding:10px;border:none;background:#2196F3;color:white;border-radius:8px;font-weight:bold;">Install Now</button>
+<!-- ===== 6. SETTING BOX - Puri YouTube Wali Setting + 107 Languages ===== -->
+<div class="setting-box" id="settingBox">
+  <b class="box-title">Settings</b>
+
+  <!-- Profile -->
+  <div class="setting-item profile-item">
+    <img src="logo.png" class="profile-img" width="36" height="36">
+    <div><b>Satyaveer Singh</b><br><span class="small-text">View Profile</span></div>
+  </div>
+
+  <!-- Language - 107 Puri Languages - Ek Setting Se Pura App Change Hoga A to Z -->
+  <div class="setting-item">
+    <b>🌐 Language - भाषा</b>
+    <select class="lang-select" id="langSelect">
+      <option value="hi">1. Hindi - हिन्दी</option>
+      <option value="en">2. English</option>
+      <option value="bn">3. Bengali - বাংলা</option>
+      <option value="te">4. Telugu - తెలుగు</option>
+      <option value="mr">5. Marathi - मराठी</option>
+      <option value="ta">6. Tamil - தமிழ்</option>
+      <option value="ur">7. Urdu - اردو</option>
+      <option value="gu">8. Gujarati - ગુજરાતી</option>
+      <option value="kn">9. Kannada - ಕನ್ನಡ</option>
+      <option value="ml">10. Malayalam - മലയാളം</option>
+      <option value="pa">11. Punjabi - ਪੰਜਾਬੀ</option>
+      <option value="as">12. Assamese - অসমীয়া</option>
+      <option value="or">13. Odia - ଓଡ଼ିଆ</option>
+      <option value="ne">14. Nepali - नेपाली</option>
+      <option value="sa">15. Sanskrit - संस्कृत</option>
+      <option value="bho">16. Bhojpuri - भोजपुरी</option>
+      <option value="mai">17. Maithili - मैथिली</option>
+      <option value="mag">18. Magahi - मगही</option>
+      <option value="raj">19. Rajasthani - राजस्थानी</option>
+      <option value="hary">20. Haryanvi - हरियाणवी</option>
+      <option value="chh">21. Chhattisgarhi - छत्तीसगढ़ी</option>
+      <option value="dog">22. Dogri - डोगरी</option>
+      <option value="kok">23. Konkani - कोंकणी</option>
+      <option value="man">24. Manipuri - মণিপুরী</option>
+      <option value="bodo">25. Bodo - बोड़ो</option>
+      <option value="san">26. Santhali - संताली</option>
+      <option value="kas">27. Kashmiri - कश्मीरी</option>
+      <option value="sin">28. Sindhi - सिंधी</option>
+      <option value="marw">29. Marwari - मारवाड़ी</option>
+      <option value="awad">30. Awadhi - अवधी</option>
+      <option value="braj">31. Braj - ब्रज</option>
+      <option value="bund">32. Bundeli - बुंदेली</option>
+      <option value="bag">33. Bagheli - बघेली</option>
+      <option value="tulu">34. Tulu - ತುಳು</option>
+      <option value="khasi">35. Khasi - খাসি</option>
+      <option value="mizo">36. Mizo - Mizo</option>
+      <option value="garo">37. Garo - Garo</option>
+      <option value="nag">38. Nagamese - নাগামিজ</option>
+      <option value="lep">39. Lepcha - Lepcha</option>
+      <option value="bhutia">40. Bhutia - Bhutia</option>
+      <option value="lad">41. Ladakhi - Ladakhi</option>
+      <option value="es">42. Spanish - Español</option>
+      <option value="fr">43. French - Français</option>
+      <option value="de">44. German - Deutsch</option>
+      <option value="it">45. Italian - Italiano</option>
+      <option value="pt">46. Portuguese - Português</option>
+      <option value="ru">47. Russian - Русский</option>
+      <option value="ja">48. Japanese - 日本語</option>
+      <option value="ko">49. Korean - 한국어</option>
+      <option value="zh">50. Chinese - 中文</option>
+      <option value="ar">51. Arabic - العربية</option>
+      <option value="fa">52. Persian - فارسی</option>
+      <option value="tr">53. Turkish - Türkçe</option>
+      <option value="nl">54. Dutch - Nederlands</option>
+      <option value="sv">55. Swedish - Svenska</option>
+      <option value="pl">56. Polish - Polski</option>
+      <option value="th">57. Thai - ไทย</option>
+      <option value="vi">58. Vietnamese - Tiếng Việt</option>
+      <option value="id">59. Indonesian - Bahasa Indonesia</option>
+      <option value="ms">60. Malay - Bahasa Melayu</option>
+      <option value="fil">61. Filipino - Filipino</option>
+      <option value="uk">62. Ukrainian - Українська</option>
+      <option value="cs">63. Czech - Čeština</option>
+      <option value="da">64. Danish - Dansk</option>
+      <option value="fi">65. Finnish - Suomi</option>
+      <option value="no">66. Norwegian - Norsk</option>
+      <option value="el">67. Greek - Ελληνικά</option>
+      <option value="he">68. Hebrew - עברית</option>
+      <option value="hu">69. Hungarian - Magyar</option>
+      <option value="ro">70. Romanian - Română</option>
+      <option value="bg">71. Bulgarian - Български</option>
+      <option value="hr">72. Croatian - Hrvatski</option>
+      <option value="sr">73. Serbian - Српски</option>
+      <option value="sk">74. Slovak - Slovenčina</option>
+      <option value="sl">75. Slovenian - Slovenščina</option>
+      <option value="et">76. Estonian - Eesti</option>
+      <option value="lv">77. Latvian - Latviešu</option>
+      <option value="lt">78. Lithuanian - Lietuvių</option>
+      <option value="am">79. Amharic - አማርኛ</option>
+      <option value="sw">80. Swahili - Kiswahili</option>
+      <option value="ha">81. Hausa - Hausa</option>
+      <option value="yo">82. Yoruba - Yorùbá</option>
+      <option value="ig">83. Igbo - Igbo</option>
+      <option value="zu">84. Zulu - isiZulu</option>
+      <option value="xh">85. Xhosa - isiXhosa</option>
+      <option value="so">86. Somali - Soomaali</option>
+      <option value="my">87. Burmese - မြန်မာ</option>
+      <option value="km">88. Khmer - ខ្មែរ</option>
+      <option value="lo">89. Lao - ລາວ</option>
+      <option value="si">90. Sinhala - සිංහල</option>
+      <option value="ka">91. Georgian - ქართული</option>
+      <option value="hy">92. Armenian - Հայերեն</option>
+      <option value="az">93. Azerbaijani - Azərbaycan</option>
+      <option value="kk">94. Kazakh - Қазақша</option>
+      <option value="uz">95. Uzbek - O'zbek</option>
+      <option value="ky">96. Kyrgyz - Кыргызча</option>
+      <option value="tg">97. Tajik - Тоҷикӣ</option>
+      <option value="tk">98. Turkmen - Türkmen</option>
+      <option value="mn">99. Mongolian - Монгол</option>
+      <option value="ps">100. Pashto - پښتو</option>
+      <option value="sd">101. Sindhi Pakistan - سنڌي</option>
+      <option value="bal">102. Balochi - بلوچی</option>
+      <option value="kur">103. Kurdish - Kurdî</option>
+      <option value="alb">104. Albanian - Shqip</option>
+      <option value="mac">105. Macedonian - Македонски</option>
+      <option value="bel">106. Belarusian - Беларуская</option>
+      <option value="ice">107. Icelandic - Íslenska</option>
+    </select>
+    <div class="small-text">Total 107 Languages - Koi Kat-Peet Nahi - Ek Chuno, Pura App Usi Bhasha Me</div>
+  </div>
+
+  <!-- YouTube Wali Baki Setting -->
+  <div class="setting-item">🌙 Dark Mode</div>
+  <div class="setting-item">📺 Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p</div>
+  <div class="setting-item">▶️ Autoplay On / Off</div>
+  <div class="setting-item">🔔 Notification Setting - All / Personalized / None</div>
+  <div class="setting-item">⬇️ Downloads / Offline Videos</div>
+  <div class="setting-item">📜 Watch History</div>
+  <div class="setting-item">🔒 Privacy - Private / Public</div>
+  <div class="setting-item">👨‍👩‍👧 Parental Control / Restricted Mode</div>
+  <div class="setting-item">📊 Your Data - Storage / Clear Cache</div>
+  <div class="setting-item">🗑️ Clear History</div>
+  <div class="setting-item">ℹ️ About BharatFlix v1.0</div>
+  <div class="setting-item">❓ Help / Feedback</div>
+  <div class="setting-item logout-item">🚪 Logout</div>
+
 </div>
 
-<!-- ===== 6. SETTING BOX - Sabse Last Me ===== -->
-<div id="settingBox" style="display:none;margin-top:8px;background:white;border:1px solid #ddd;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-  <b>Settings</b>
-  <div onclick="alert('Dark Mode Coming Soon')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:8px;">🌙 Dark Mode</div>
-  <div onclick="alert('History Cleared')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">🗑️ Clear History</div>
-  <div onclick="alert('About Bharat Flix v1.0')" style="padding:10px;background:#f9f9f9;border-radius:8px;margin-top:6px;">ℹ️ About</div>
+<!-- ===== 7. CATEGORY - Sabse Neeche, Sabse Last ===== -->
+<div class="category-bar">
+  <button class="cat-btn cat-active">All</button>
+  <button class="cat-btn cat-live">🔴 LIVE</button>
+  <button class="cat-btn">Music</button>
+  <button class="cat-btn">Comedy</button>
+  <button class="cat-btn">Bhakti</button>
+  <button class="cat-btn">Gaming</button>
+  <button class="cat-btn">News</button>
+  <button class="cat-btn">Cricket</button>
+  <button class="cat-btn">Movies</button>
 </div>
 
 </header>
-<!-- ================= HEADER END ================= -->
-  
+<!-- ================= HEADER END - ONLY BODY CODE ================= -->
+
 <!-- ===== AD COLUMN - सिर्फ Frame - Ad बाद में ===== -->
 <div style="padding:0 10px;">
 <div style="background:white;border-radius:10px;overflow:hidden;margin-bottom:16px;padding:10px;text-align:center;border:1px solid #eee;">
