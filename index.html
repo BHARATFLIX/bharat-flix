@@ -50,36 +50,241 @@
 <!-- ===== TUMHARA PURANA STYLE - JAISA THA WAISA HI - KUCH NAHI BADLA ===== -->
 
 <style>
-*{box-sizing:border-box;}
-body{margin:0;font-family:system-ui;background:white;color:black;}
-body.light{background:#fff;color:#000;}
-header{position:sticky;top:0;background:white;}
-body.light header{background:#fff;}
-.logo{font-weight:900;font-size:22px;}
-.logo .bharat{color:green;}
-.logo .flix{color:orange;}
-.logo-img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
-input,select{padding:9px;border-radius:20px;border:1px solid #333;background:#121212;color:#fff;flex:1;}
-button{padding:8px 12px;border-radius:20px;border:0;cursor:pointer;}
-.red{background:red;color:#fff;}
-.install-btn{background:#2196F3;color:#fff;padding:8px 14px;border-radius:20px;font-weight:700;}
-.chip{padding:7px 12px;border-radius:20px;background:#272727;color:#fff;}
-.chip.on{background:#fff;color:#000;}
-.feed{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;}
-.card{background:#1a1a1a;border-radius:12px;overflow:hidden;padding-bottom:8px;}
-.card video{width:100%;aspect-ratio:16/9;object-fit:cover;}
-.card b{display:block;padding:4px 8px;}
-.card span{display:block;padding:0 8px;opacity:0.7;font-size:12px;}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:50;}
-.box{background:#1a1a1a;width:92%;max-width:420px;padding:16px;border-radius:14px;}
-.row{display:flex;gap:8px;margin-top:10px;}
-.row>*{flex:1;}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;border-top:1px solid #ccc;padding:8px 0;z-index:999;}
-.bottom-nav button{background:none;border:none;font-size:13px;color:black;}
-.voice-btn{width:36px;height:36px;border-radius:50%;border:none;background:#fff;color:#000;font-size:16px;flex:none;}
-.voice-btn.rec{background:red;color:#fff;}
-#searchBar{display:none;gap:6px;align-items:center;}
-#searchBar.show{display:flex;}
+
+/* ================= 1. SAB KA BOX ================= */
+*{
+  box-sizing:border-box;
+}
+
+/* ================= 2. BODY ================= */
+body{
+  margin:0;
+  font-family:system-ui;
+  background:white;
+  color:black;
+}
+
+body.light{
+  background:#fff;
+  color:#000;
+}
+
+/* ================= 3. HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  background:white;
+}
+
+body.light header{
+  background:#fff;
+}
+
+/* ================= 4. BHARATFLIX TEXT - LOGO PNG JAISE - 3 COLOUR + 3D + STYLISH ================= */
+.logo{
+  font-weight:900;
+  font-size:26px;
+  font-family:Impact, Arial Black, sans-serif;
+  font-style:italic;
+  letter-spacing:0.5px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  text-shadow:
+    0px 1px 0 #FFF3B0,
+    0px 2px 0 #FFD700,
+    0px 3px 0 #FF9933,
+    0px 4px 0 #138808,
+    0px 5px 0 #0D5C05,
+    0px 6px 9px rgba(0,0,0,0.45);
+}
+
+/* Bharat - Kesar / Orange - Logo Ke Upar Wale Hisse Jaisa */
+.logo .bharat{
+  background:linear-gradient(to bottom, #FFF3B0, #FFD700, #FF9933);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#FF9933;
+}
+
+/* Flix - Hara / Green - Logo Ke Neeche Wale Hisse Jaisa */
+.logo .flix{
+  background:linear-gradient(to bottom, #FFFFFF, #A5D6A7, #138808);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#138808;
+}
+
+/* 3 Colour Ka Matlab - Kesar + Safed + Hara - Teenon Isi Me Aa Gaye */
+/* Safed Colour - Text Ke Beech Ke Shadow Aur Gradient Me Hai */
+
+/* ================= 5. LOGO IMAGE - PNG WALA - APKA WALA LOGO - KOI CHANGE NAHI ================= */
+.logo-img{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+/* ================= 6. INPUT AUR SELECT ================= */
+input, select{
+  padding:9px;
+  border-radius:20px;
+  border:1px solid #333;
+  background:#121212;
+  color:#fff;
+  flex:1;
+}
+
+/* ================= 7. BUTTON ================= */
+button{
+  padding:8px 12px;
+  border-radius:20px;
+  border:0;
+  cursor:pointer;
+}
+
+/* ================= 8. RED BUTTON ================= */
+.red{
+  background:red;
+  color:#fff;
+}
+
+/* ================= 9. INSTALL BUTTON - NEELA ================= */
+.install-btn{
+  background:#2196F3;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:20px;
+  font-weight:700;
+}
+
+/* ================= 10. CATEGORY CHIP ================= */
+.chip{
+  padding:7px 12px;
+  border-radius:20px;
+  background:#272727;
+  color:#fff;
+}
+
+.chip.on{
+  background:#fff;
+  color:#000;
+}
+
+/* ================= 11. FEED ================= */
+.feed{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:10px;
+}
+
+/* ================= 12. VIDEO CARD ================= */
+.card{
+  background:#1a1a1a;
+  border-radius:12px;
+  overflow:hidden;
+  padding-bottom:8px;
+}
+
+.card video{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+}
+
+.card b{
+  display:block;
+  padding:4px 8px;
+}
+
+.card span{
+  display:block;
+  padding:0 8px;
+  opacity:0.7;
+  font-size:12px;
+}
+
+/* ================= 13. MODAL - POPUP BOX ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+
+.box{
+  background:#1a1a1a;
+  width:92%;
+  max-width:420px;
+  padding:16px;
+  border-radius:14px;
+}
+
+/* ================= 14. ROW ================= */
+.row{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.row > *{
+  flex:1;
+}
+
+/* ================= 15. BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  border-top:1px solid #ccc;
+  padding:8px 0;
+  z-index:999;
+}
+
+.bottom-nav button{
+  background:none;
+  border:none;
+  font-size:13px;
+  color:black;
+}
+
+/* ================= 16. VOICE BUTTON ================= */
+.voice-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:none;
+  background:#fff;
+  color:#000;
+  font-size:16px;
+  flex:none;
+}
+
+.voice-btn.rec{
+  background:red;
+  color:#fff;
+}
+
+/* ================= 17. SEARCH BAR ================= */
+#searchBar{
+  display:none;
+  gap:6px;
+  align-items:center;
+}
+
+#searchBar.show{
+  display:flex;
+}
+
 </style>
 </head>
 <body>
