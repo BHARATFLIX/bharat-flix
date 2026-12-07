@@ -1401,13 +1401,10 @@ voiceBtn.addEventListener('click', ()=>{
   }
   updateCount();
 
-  function openNotif(){
-    if(notifBox.style.display === 'block'){
-      notifBox.style.display = 'none';
-    } else {
-      notifBox.style.display = 'block';
-    }
-  }
+function openNotif(){
+  var box = document.getElementById('notifBox');
+  box.classList.toggle('show');
+}
 
   if(clearBtn){
     clearBtn.addEventListener('click', function(){
