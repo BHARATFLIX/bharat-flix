@@ -169,7 +169,103 @@ header{
   text-align:center;
   flex-shrink:1;
 }
+/* ===== NOTIFICATION - 100% YOUTUBE JAISE - IS SCRIPT KE HISAB SE ===== */
 
+/* 1. BELL BUTTON - BADGE KE LIYE */
+#bellBtn{
+  position:relative;
+  flex-shrink:0;
+  border:none;
+  background:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* 2. LAL GINTI - BELL PAR */
+#notifCount{
+  position:absolute;
+  top:-4px; right:-6px;
+  background:red;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  min-width:18px;
+  height:18px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+  line-height:1;
+}
+
+/* 3. NOTIFICATION BOX - BELL KE NEECHE */
+#notifBox{
+  position:fixed;
+  top:62px;
+  right:10px;
+  width:320px;
+  max-width:92vw;
+  max-height:70vh;
+  overflow-y:auto;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  z-index:1000;
+  padding:10px;
+}
+
+/* 4. TITLE */
+#notifBox .box-title{
+  display:block;
+  padding:6px 10px 10px 10px;
+  font-size:16px;
+  font-weight:700;
+}
+
+/* 5. HAR NOTIFICATION - EK LINE */
+#notifBox .notif-item{
+  padding:12px 32px 12px 10px;
+  border-bottom:1px solid #eee;
+  cursor:pointer;
+  font-size:14px;
+  position:relative;
+}
+
+/* 6. UNREAD - YOUTUBE JAISA - MOTA + NEELA + BLUE DOT */
+/* Script isi class ko lagata hai - .unread */
+#notifBox .notif-item.unread{
+  font-weight:700;
+  background:#eef4ff;
+}
+
+#notifBox .notif-item.unread::after{
+  content:'';
+  width:8px;
+  height:8px;
+  background:#065fd4;
+  border-radius:50%;
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+/* 7. CLEAR ALL BUTTON */
+#clearNotifBtn{
+  width:100%;
+  border:none;
+  background:#f0f0f0;
+  padding:10px;
+  border-radius:20px;
+  margin-top:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+#clearNotifBtn:active{
+  background:#e0e0e0;
+}
+  
 /* ===== ADSONS WALA COLUMN - DIKHEGA ===== */
 .adsons-box{
   display:block !important;
