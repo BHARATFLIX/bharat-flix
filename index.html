@@ -1281,3 +1281,81 @@ voiceBtn.addEventListener('click', ()=>{
   rec.onend = ()=>{ setTimeout(()=>{ if(voiceStatus.textContent.includes('Listening')) voiceStatus.style.display='none'; }, 500); };
 });
 </script>
+
+<!-- ===== NOTIFICATION - 100% YOUTUBE JAISE ===== -->
+<script>
+  const bellBtn = document.getElementById('bellBtn');
+  const notifBox = document.getElementById('notifBox');
+  const clearBtn = document.getElementById('clearNotifBtn');
+  const notifCount = document.getElementById('notifCount');
+
+  // 1. START MEIN - SABKO UNREAD BANAO - YOUTUBE JAISA BLUE DOT
+  let allNotif = document.querySelectorAll('.notif-item');
+  allNotif.forEach(function(item){
+    item.classList.add('unread');
+  });
+
+  // Count update karo
+  function updateCount(){
+    let unread = document.querySelectorAll('.notif-item.unread').length;
+    if(notifCount){
+      if(unread > 0){
+        notifCount.style.display = 'flex';
+        notifCount.textContent = unread > 9 ? '9+' : unread;
+      } else {
+        notifCount.style.display = 'none';
+      }
+    }
+  }
+  updateCount();
+
+  // 2. BELL DABAO - BOX KHULE / BAND HO
+  if(bellBtn){
+    bellBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(notifBox.style.display === 'none' || notifBox.style.display === ''){
+        notifBox.style.display = 'block';
+      } else {
+        notifBox.style.display = 'none';
+      }
+    });
+  }
+
+  // 3. BOX KE ANDAR CLICK - BAND NA HO
+  if(notifBox){
+    notifBox.addEventListener('click', function(e){
+      e.stopPropagation();
+    });
+  }
+
+  // 4. BAHAR CLICK - BOX BAND
+  document.addEventListener('click', function(){
+    if(notifBox) notifBox.style.display = 'none';
+  });
+
+  // 5. NOTIFICATION PAR CLICK - PADHA HUA MANO - YOUTUBE JAISA
+  // Dobara click karne ke liye - isko ek baar chalao
+  document.querySelectorAll('.notif-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      this.classList.remove('unread');
+      this.style.opacity = '0.6';
+      updateCount();
+    });
+  });
+
+  // 6. CLEAR ALL - YOUTUBE JAISA - SAB DELETE
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      let items = notifBox.querySelectorAll('.notif-item');
+      items.forEach(function(item){ item.remove(); });
+      clearBtn.style.display = 'none';
+      let empty = document.createElement('div');
+      empty.className = 'notif-item';
+      empty.textContent = '🔔 No new notifications';
+      empty.style.opacity = '0.6';
+      notifBox.appendChild(empty);
+      updateCount();
+    });
+  }
+</script>
+  
