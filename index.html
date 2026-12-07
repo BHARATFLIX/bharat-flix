@@ -1408,7 +1408,14 @@ function openNotif(){
   var box = document.getElementById('notifBox');
   box.classList.toggle('show');
 }
-
+document.addEventListener('click', function(e){
+  var box = document.getElementById('notifBox');
+  var bell = document.getElementById('bellBtn');
+  if(box.classList.contains('show') && !box.contains(e.target) && !bell.contains(e.target)){
+    box.classList.remove('show');
+  }
+});
+  
   if(clearBtn){
     clearBtn.addEventListener('click', function(){
       let items = notifBox.querySelectorAll('.notif-item');
