@@ -1215,3 +1215,88 @@ header{
     </div>
   </details>
 </div>
+
+  <script>
+// ========== SEARCH 100% - YOUTUBE JESA ==========
+const searchBtn = document.getElementById('searchBtn');
+const searchBar = document.getElementById('searchBar');
+const searchInput = document.getElementById('searchInput');
+const closeSearchBtn = document.getElementById('closeSearchBtn');
+const voiceBtn = document.getElementById('voiceBtn');
+const voiceStatus = document.getElementById('voiceStatus');
+
+searchBtn.addEventListener('click', ()=>{
+  searchBar.style.display='flex';
+  searchInput.focus();
+});
+closeSearchBtn.addEventListener('click', ()=>{
+  searchBar.style.display='none';
+  searchInput.value='';
+  doSearch('');
+});
+
+// Hindi + English dono saaf karne ke liye
+function cleanText(t){
+  return (t||'').toLowerCase()
+    .replace(/[।,._-]/g,' ')
+    .replace(/video|videos|dikhao|dikhaye|batao|chahiye|wala|wali|wale|ka|ki|ke/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+
+function doSearch(q){
+  let query = cleanText(q);
+  let words = query.split(' ').filter(w=>w.length>1);
+  document.querySelectorAll('.video-card').forEach(card=>{
+    if(!query){ card.style.display=''; return; }
+    let full = cleanText(
+      (card.innerText||'') + ' ' +
+      (card.dataset.title||'') + ' ' +
+      (card.dataset.category||'') + ' ' +
+      (card.dataset.tags||'') + ' ' +
+      (card.dataset.search||'')
+    );
+    // Har word alag se check - 1 word mile to bhi video aayegi
+    let matched = words.some(w=> full.includes(w));
+    card.style.display = matched ? '' : 'none';
+  });
+  // Koi result nahi mila to batayega
+  let visible = [...document.querySelectorAll('.video-card')].filter(c=>c.style.display!=='none').length;
+  let noBox = document.getElementById('noResultBox');
+  if(!noBox){
+    noBox = document.createElement('div');
+    noBox.id='noResultBox';
+    noBox.style.cssText='display:none;text-align:center;padding:20px;font-size:16px;';
+    noBox.textContent='❌ Koi Video Nahi Mili - Dusra Naam Try Karo';
+    document.body.appendChild(noBox);
+  }
+  noBox.style.display = (query && visible===0) ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', e=> doSearch(e.target.value));
+searchInput.addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(e.target.value); });
+
+// ========== VOICE 100% - BOLKE SEARCH ==========
+voiceBtn.addEventListener('click', ()=>{
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert('Is phone me Voice nahi chalega - Chrome me kholo'); return; }
+  let rec = new SR();
+  rec.lang = 'hi-IN';
+  rec.interimResults = false;
+  rec.continuous = false;
+  voiceStatus.style.display='block';
+  voiceStatus.textContent = '🎙️ Listening... Bolo - Comedy / Bhajan / Kapil...';
+  rec.start();
+  rec.onresult = e=>{
+    let text = e.results[0][0].transcript;
+    searchInput.value = text;
+    voiceStatus.textContent = '✅ Mila: ' + text;
+    setTimeout(()=> voiceStatus.style.display='none', 1000);
+    doSearch(text);
+  };
+  rec.onerror = ()=>{
+    voiceStatus.textContent = '❌ Awaz nahi aayi - Dobara bolo';
+    setTimeout(()=> voiceStatus.style.display='none', 1500);
+  };
+  rec.onend = ()=>{ setTimeout(()=>{ if(voiceStatus.textContent.includes('Listening')) voiceStatus.style.display='none'; }, 500); };
+});
+</script>
