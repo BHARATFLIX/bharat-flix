@@ -1601,4 +1601,111 @@ document.addEventListener('click', function(e){
     });
   }
 </script>
-  
+  <!-- ===== BHARATFLIX INSTALLING CODE START ===== -->
+<script>
+// ===== BHARATFLIX - INSTALL + LOCK + LOGIN SYSTEM =====
+let deferredPrompt = null;
+
+const installBtn = document.getElementById('installBtn');
+const installBox = document.getElementById('installBox');
+const installNowBtn = document.getElementById('installNowBtn');
+const appLock = document.getElementById('appLock');
+
+function isAppInstalled(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem('bharatflix_installed') === 'yes';
+}
+
+function isLoggedIn(){
+  return localStorage.getItem('bharatflix_login') === 'yes';
+}
+
+window.addEventListener('load', function(){
+  if(isAppInstalled()){
+    if(installBtn) installBtn.style.display = 'none';
+    if(!isLoggedIn()){
+      if(appLock) appLock.style.display = 'block';
+    }
+  } else {
+    if(installBtn) installBtn.style.display = 'block';
+  }
+});
+
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  if(!isAppInstalled() && installBtn){
+    installBtn.style.display = 'block';
+  }
+});
+
+if(installBtn){
+  installBtn.addEventListener('click', function(){
+    if(isAppInstalled()){
+      alert('App Pehle Se Install Hai');
+      return;
+    }
+    if(installBox) installBox.style.display = 'block';
+  });
+}
+
+if(installNowBtn){
+  installNowBtn.addEventListener('click', async function(){
+    if(installBox) installBox.style.display = 'none';
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if(choice.outcome === 'accepted'){
+        localStorage.setItem('bharatflix_installed','yes');
+        if(installBtn) installBtn.style.display = 'none';
+        if(appLock) appLock.style.display = 'block';
+        alert('Installing... Home Screen Par Icon Aa Jayega');
+      }
+      deferredPrompt = null;
+    } else {
+      alert('Browser Menu > Add to Home Screen Dabao - Icon Home Screen Par Aa Jayega');
+      localStorage.setItem('bharatflix_installed','yes');
+      if(installBtn) installBtn.style.display = 'none';
+    }
+  });
+}
+
+window.addEventListener('appinstalled', function(){
+  localStorage.setItem('bharatflix_installed','yes');
+  if(installBtn) installBtn.style.display = 'none';
+  if(appLock) appLock.style.display = 'block';
+});
+
+document.addEventListener('click', function(e){
+  let target = e.target.closest('button, a, video, .video-card');
+  if(!target) return;
+  if(target.id === 'installBtn' || target.id === 'installNowBtn' || target.id === 'loginBtn') return;
+  if(!isAppInstalled()){
+    e.preventDefault();
+    e.stopPropagation();
+    alert('Pehle Install Karein');
+    if(installBox) installBox.style.display = 'block';
+    return;
+  }
+  if(!isLoggedIn()){
+    e.preventDefault();
+    e.stopPropagation();
+    alert('App Use Karne Ke Liye Login Karo');
+    let loginBox = document.getElementById('loginBox');
+    if(loginBox) loginBox.style.display = 'block';
+    return;
+  }
+}, true);
+
+const loginBtn = document.getElementById('loginBtn');
+if(loginBtn){
+  loginBtn.addEventListener('click', function(){
+    localStorage.setItem('bharatflix_login','yes');
+    let loginBox = document.getElementById('loginBox');
+    if(loginBox) loginBox.style.display = 'none';
+    if(appLock) appLock.style.display = 'none';
+    alert('Login Done - App Unlock Ho Gaya');
+    location.reload();
+  });
+}
+</script>
+<!-- ===== BHARATFLIX INSTALLING CODE END ===== -->
