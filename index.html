@@ -52,42 +52,54 @@
 </script>
 
 <style>
-/* 1. HEADER - ऊपर चिपका रहेगा */
+/* HEADER - ऊपर चिपका रहेगा */
 .header{position:fixed;top:0;left:0;right:0;background:#fff;z-index:999;padding:6px;}
-
-/* 2. TOP ROW - Logo + Button - 1 Line में */
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;white-space:nowrap;}
 
-/* 3. LOGO BOX - Photo + Text साथ में */
+/* LOGO */
 .logo-box{display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;}
-
-/* 4. LOGO PHOTO - Size */
 .logo-img{width:46px;height:46px;object-fit:cover;flex-shrink:0;}
-
-/* 5. LOGO TEXT BOX - BharatFlix + Line */
 .logo-text-box{display:flex;flex-direction:column;line-height:1;}
-
-/* 6. TIRANGA LINE - 3 रंग - 1 Line में */
 .tricolor-line{display:flex;height:3px;margin-top:2px;}
 .tricolor-line div{flex:1;}
-
-/* 7-8-9. TIRANGA COLOR */
 .color-kesar{background:#FF9933;}
 .color-safed{background:#fff;border-top:1px solid #ccc;border-bottom:1px solid #ccc;}
 .color-hara{background:#138808;}
 
-/* 10. TOP BUTTONS - दाईं तरफ - 4 Button - दूरी के साथ */
+/* TOP BUTTONS */
 .top-buttons{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:10px;}
-
-/* 11. ICON BUTTON - Search + Bell + Setting - एक जैसी Size */
 .icon-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;border:none;background:none;font-size:18px;cursor:pointer;flex-shrink:0;}
-
-/* 12. BELL के ऊपर - लाल 12 */
 #bellBtn{position:relative;}
 .notif-count{position:absolute;top:-4px;right:-6px;background:red;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1;}
-
-/* 13. INSTALL BUTTON - नीला */
 .install-btn{flex:0 0 auto;width:72px;background:#2196F3;color:#fff;border:none;border-radius:20px;padding:6px 10px;white-space:nowrap;font-weight:700;cursor:pointer;flex-shrink:0;}
+
+/* CATEGORY - All LIVE Music ... */
+.category-bar{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:6px 0 2px 0;}
+.category-bar button{flex-shrink:0;padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#f0f0f0;white-space:nowrap;cursor:pointer;}
+.category-bar button.on{background:#000;color:#fff;}
+
+/* SEARCH BAR - सफेद */
+.search-bar{display:flex;align-items:center;gap:4px;flex:1;min-width:0;background:#f0f0f0;border-radius:20px;padding:4px 8px;white-space:nowrap;}
+.search-bar input{border:none;background:none;outline:none;flex:1;min-width:0;padding:6px;}
+.search-bar button{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
+.voice-status{background:#fff;color:#000;border:1px solid #ddd;box-shadow:0 4px 20px rgba(0,0,0,0.2);position:fixed;top:60px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;font-size:13px;z-index:1001;white-space:nowrap;}
+
+/* NOTIFICATION BOX */
+.notif-box{position:fixed;top:62px;right:10px;width:320px;max-width:92vw;max-height:70vh;overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.25);z-index:1000;padding:10px;}
+.notif-box.show{display:block !important;}
+#notifBox{position:fixed;top:62px;right:10px;width:320px;max-width:92vw;max-height:70vh;overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.25);z-index:1000;padding:10px;}
+.clear-btn{width:100%;border:none;background:#f0f0f0;padding:10px;border-radius:20px;margin-top:8px;cursor:pointer;font-weight:700;}
+
+/* SETTING BOX */
+.setting-box{position:fixed;top:62px;right:10px;width:280px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.25);z-index:1000;padding:10px;}
+
+/* BOTTOM NAV - नीचे वाला - दिखेगा */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ddd;z-index:999;}
+.bottom-nav button{border:none;background:none;font-size:14px;cursor:pointer;}
+
+/* ABOUT - नीचे वाला हिस्सा */
+.about-wrap{padding:10px;}
+.about-wrap p{font-size:14px;line-height:1.6;}
 </style>
 
 /* ===== ADSONS WALA COLUMN - DIKHEGA ===== */
