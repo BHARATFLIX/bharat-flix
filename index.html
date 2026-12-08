@@ -78,12 +78,15 @@
 .category-bar button{flex-shrink:0;padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#f0f0f0;white-space:nowrap;cursor:pointer;}
 .category-bar button.on{background:#000;color:#fff;}
 
-/* SEARCH BAR - सफेद */
-.search-bar{display:flex;align-items:center;gap:4px;flex:1;min-width:0;background:#f0f0f0;border-radius:20px;padding:4px 8px;white-space:nowrap;}
-.search-bar input{border:none;background:none;outline:none;flex:1;min-width:0;padding:6px;}
-.search-bar button{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
-.voice-status{background:#fff;color:#000;border:1px solid #ddd;box-shadow:0 4px 20px rgba(0,0,0,0.2);position:fixed;top:60px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;font-size:13px;z-index:1001;white-space:nowrap;}
-
+/* SEARCH BAR - सफेद - आपकी Script से मिला हुआ */
+.search-bar{display:none;align-items:center;gap:4px;flex:1;min-width:0;background:#f0f0f0;border:1px solid #ddd;border-radius:20px;padding:4px 8px;white-space:nowrap;}
+.search-bar:focus-within{background:#fff;border-color:#1a73e8;}
+.search-icon{font-size:16px;flex-shrink:0;}
+.search-input{border:none;background:none;outline:none;flex:1;min-width:0;padding:6px;font-size:15px;color:#000;}
+.voice-btn{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
+.close-btn{border:none;background:none;font-size:14px;cursor:pointer;flex-shrink:0;}
+.voice-status{display:none;background:#fff;color:#000;border:1px solid #ddd;box-shadow:0 4px 20px rgba(0,0,0,0.2);position:fixed;top:60px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;font-size:13px;z-index:1001;white-space:nowrap;}
+  
 /* NOTIFICATION BOX */
 .notif-box{position:fixed;top:62px;right:10px;width:320px;max-width:92vw;max-height:70vh;overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.25);z-index:1000;padding:10px;}
 .notif-box.show{display:block !important;}
