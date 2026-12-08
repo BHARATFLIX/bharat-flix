@@ -309,6 +309,40 @@ header{
   margin-top:10px;
   cursor:pointer;
 }
+
+<!-- ===== LOGIN BOX - profiles Table के हिसाब से ===== -->
+<div class="login-box" id="loginBox" style="display:none;">
+  <b class="box-title">Login to BharatFlix</b>
+  <input class="login-input" id="fullName" placeholder="Full Name">
+  <input class="login-input" id="userName" placeholder="Username">
+  <input class="login-input" id="loginMobile" placeholder="Mobile Number">
+  <input class="login-input" id="loginEmail" placeholder="Email">
+  <input class="login-input" id="loginPassword" type="password" placeholder="Password">
+  <select class="login-input" id="loginGender">
+    <option value="">Gender चुनें</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <input class="login-input" id="loginDOB" type="date">
+  <button class="login-btn" id="loginBtn">Login / Sign Up</button>
+  <div class="login-note">Bina Login Ke Video Nahi Chalegi</div>
+</div>
+/* ===== LOGIN INPUT KA STYLE - Mobile / Password wali jagah ===== */
+.login-input{
+  width:100%;padding:12px;border:1px solid #ddd;
+  border-radius:10px;margin:6px 0;font-size:15px;
+}
+
+/* ===== LOGIN BUTTON KA STYLE ===== */
+.login-btn{
+  width:100%;background:#0a1a3f;color:#fff;border:none;
+  padding:12px;border-radius:10px;font-size:16px;font-weight:700;margin-top:10px;
+}
+
+/* ===== BOX TITLE KA STYLE - Install BharatFlix likha hua ===== */
+.box-title{
+  font-size:19px;display:block;margin-bottom:12px;color:#0a1a3f;
+}
   
 /* ===== ADSONS WALA COLUMN - DIKHEGA ===== */
 .adsons-box{
