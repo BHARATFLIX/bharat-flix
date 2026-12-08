@@ -1587,9 +1587,9 @@ document.addEventListener('click', function(e){
     });
   }
 </script>
-  <!-- ===== BHARATFLIX INSTALLING CODE START ===== -->
+
+<!-- ===== BHARATFLIX INSTALLING CODE START - 100% WALA ===== -->
 <script>
-// ===== BHARATFLIX - INSTALL + LOCK + LOGIN SYSTEM =====
 let deferredPrompt = null;
 
 const installBtn = document.getElementById('installBtn');
@@ -1598,30 +1598,29 @@ const installNowBtn = document.getElementById('installNowBtn');
 const appLock = document.getElementById('appLock');
 
 function isAppInstalled(){
-  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem('bharatflix_installed') === 'yes';
+  // Sirf sach me install hone par hi true - localStorage se nahi
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
 
 function isLoggedIn(){
   return localStorage.getItem('bharatflix_login') === 'yes';
 }
 
+// Load par - Button HAMESHA dikhega - kabhi hide nahi hoga
 window.addEventListener('load', function(){
-  if(isAppInstalled()){
-    if(installBtn) installBtn.style.display = 'none';
-    if(!isLoggedIn()){
-      if(appLock) appLock.style.display = 'block';
-    }
-  } else {
-    if(installBtn) installBtn.style.display = 'block';
+  if(installBtn) installBtn.style.display = 'block';
+  if(!isAppInstalled() && !isLoggedIn()){
+    // Install se pehle - Lock nahi
+  }
+  if(isAppInstalled() && !isLoggedIn()){
+    if(appLock) appLock.style.display = 'block';
   }
 });
 
 window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault();
   deferredPrompt = e;
-  if(!isAppInstalled() && installBtn){
-    installBtn.style.display = 'block';
-  }
+  if(installBtn) installBtn.style.display = 'block';
 });
 
 if(installBtn){
@@ -1641,22 +1640,20 @@ if(installNowBtn){
       deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       if(choice.outcome === 'accepted'){
-        localStorage.setItem('bharatflix_installed','yes');
-        if(installBtn) installBtn.style.display = 'none';
-        if(appLock) appLock.style.display = 'block';
         alert('Installing... Home Screen Par Icon Aa Jayega');
+      } else {
+        alert('Install Cancel Ho Gaya - Dobara Install Dabao');
       }
       deferredPrompt = null;
     } else {
       alert('Browser Menu > Add to Home Screen Dabao - Icon Home Screen Par Aa Jayega');
-      localStorage.setItem('bharatflix_installed','yes');
-      if(installBtn) installBtn.style.display = 'none';
+      // Yahan localStorage me yes NAHI dala - isliye Button gayab nahi hoga
     }
   });
 }
 
+// Sach me Install hone par hi Button gayab hoga
 window.addEventListener('appinstalled', function(){
-  localStorage.setItem('bharatflix_installed','yes');
   if(installBtn) installBtn.style.display = 'none';
   if(appLock) appLock.style.display = 'block';
 });
