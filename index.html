@@ -396,14 +396,23 @@ header{
   padding:12px;border-radius:10px;font-size:16px;font-weight:700;margin-top:10px;
 }
 
-/* ===== LOGIN BOX KA STYLE ===== */
-.login-box{
-  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:92%;max-width:360px;background:#fff;border-radius:16px;
-  padding:18px;z-index:9999;text-align:center;
-  box-shadow:0 10px 40px rgba(0,0,0,.45);
-}
-
+<!-- ===== LOGIN BOX - profiles Table के हिसाब से ===== -->
+<div class="login-box" id="loginBox" style="display:none;">
+  <b class="box-title">Login to BharatFlix</b>
+  <input class="login-input" id="fullName" placeholder="Full Name">
+  <input class="login-input" id="userName" placeholder="Username">
+  <input class="login-input" id="loginMobile" placeholder="Mobile Number">
+  <input class="login-input" id="loginEmail" placeholder="Email">
+  <input class="login-input" id="loginPassword" type="password" placeholder="Password">
+  <select class="login-input" id="loginGender">
+    <option value="">Gender चुनें</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <input class="login-input" id="loginDOB" type="date">
+  <button class="login-btn" id="loginBtn">Login / Sign Up</button>
+  <div class="login-note">Bina Login Ke Video Nahi Chalegi</div>
+</div>
 /* ===== LOGIN INPUT KA STYLE - Mobile / Password wali jagah ===== */
 .login-input{
   width:100%;padding:12px;border:1px solid #ddd;
