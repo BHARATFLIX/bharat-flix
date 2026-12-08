@@ -52,52 +52,43 @@
 </script>
 
 <style>
-*{box-sizing:border-box;}
-body{margin:0;font-family:system-ui;background:white;color:black;padding-top:115px;padding-bottom:60px;}
-
 /* 1. HEADER - ऊपर चिपका रहेगा */
-header{position:fixed;top:0;left:0;right:0;background:white;z-index:999;padding:6px;}
+.header{position:fixed;top:0;left:0;right:0;background:#fff;z-index:999;padding:6px;}
 
-/* 2. TOP ROW - 1 Line */
-.top-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;}
+/* 2. TOP ROW - Logo + Button - 1 Line में */
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;white-space:nowrap;}
 
-/* 3. LOGO - BharatFlix + Tiranga */
+/* 3. LOGO BOX - Photo + Text साथ में */
 .logo-box{display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;}
+
+/* 4. LOGO PHOTO - Size */
 .logo-img{width:46px;height:46px;object-fit:cover;flex-shrink:0;}
-.logo-text{font-size:22px;font-family:Impact, Arial Black, sans-serif;font-style:italic;white-space:nowrap;text-shadow:0px 2px 0 #FF9933, 0px 4px 0 #138808, 0px 6px 8px rgba(0,0,0,0.45);}
-.logo-text .bharat{color:#FF9933;}
-.logo-text .flix{color:#138808;}
-.tiranga-line{display:flex;height:3px;}
-.tiranga-line div{flex:1;}
-.tiranga-line .kesar{background:#FF9933;}
-.tiranga-line .safed{background:#fff;border:1px solid #ccc;}
-.tiranga-line .hara{background:#138808;}
 
-/* 4. SEARCH BAR - तुम्हारे Body वाला - Search Icon + Input + Voice + Close */
-.search-bar{display:flex;align-items:center;gap:4px;flex:1;min-width:0;background:#f0f0f0;border-radius:20px;padding:4px 8px;white-space:nowrap;}
-.search-bar .search-icon{font-size:16px;flex-shrink:0;}
-.search-bar .search-input{border:none;background:none;outline:none;flex:1;min-width:0;padding:6px;font-size:14px;}
-.search-bar .voice-btn{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
-.search-bar .close-btn{border:none;background:none;font-size:14px;cursor:pointer;flex-shrink:0;}
-.search-bar button{border:none;background:none;font-size:16px;cursor:pointer;flex-shrink:0;}
+/* 5. LOGO TEXT BOX - BharatFlix + Line */
+.logo-text-box{display:flex;flex-direction:column;line-height:1;}
 
-/* 5. VOICE STATUS - Listening वाला */
-.voice-status{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;z-index:1001;white-space:nowrap;}
+/* 6. TIRANGA LINE - 3 रंग - 1 Line में */
+.tricolor-line{display:flex;height:3px;margin-top:2px;}
+.tricolor-line div{flex:1;}
 
-/* 6. BUTTON - Bell + Setting - 100% YouTube जैसा दिखेगा */
-.top-row .icon-btn{flex-shrink:0;border:none;background:none;font-size:18px;cursor:pointer;}
-#bellBtn{position:relative;flex-shrink:0;border:none;background:none;font-size:22px;cursor:pointer;}
-#notifCount{position:absolute;top:-4px;right:-6px;background:red;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1;}
+/* 7-8-9. TIRANGA COLOR */
+.color-kesar{background:#FF9933;}
+.color-safed{background:#fff;border-top:1px solid #ccc;border-bottom:1px solid #ccc;}
+.color-hara{background:#138808;}
 
-/* 7. INSTALL - Bell और Setting के बीच में */
-.install-btn{flex-shrink:0;background:#2196F3;color:#fff;border:none;border-radius:20px;padding:6px 10px;white-space:nowrap;font-weight:700;}
+/* 10. TOP BUTTONS - दाईं तरफ - 4 Button - दूरी के साथ */
+.top-buttons{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:10px;}
 
-/* 8. CATEGORY - All / Videos / Shorts */
-.category-bar{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:6px 0 2px 0;}
-.category-bar button{flex-shrink:0;padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#f0f0f0;white-space:nowrap;cursor:pointer;}
-.category-bar button.on{background:#000;color:#fff;}
-  }
-  </style>
+/* 11. ICON BUTTON - Search + Bell + Setting - एक जैसी Size */
+.icon-btn{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;border:none;background:none;font-size:18px;cursor:pointer;flex-shrink:0;}
+
+/* 12. BELL के ऊपर - लाल 12 */
+#bellBtn{position:relative;}
+.notif-count{position:absolute;top:-4px;right:-6px;background:red;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1;}
+
+/* 13. INSTALL BUTTON - नीला */
+.install-btn{flex:0 0 auto;width:72px;background:#2196F3;color:#fff;border:none;border-radius:20px;padding:6px 10px;white-space:nowrap;font-weight:700;cursor:pointer;flex-shrink:0;}
+</style>
 
 /* ===== ADSONS WALA COLUMN - DIKHEGA ===== */
 .adsons-box{
@@ -146,7 +137,7 @@ header{position:fixed;top:0;left:0;right:0;background:white;z-index:999;padding:
 
 /* ===== BOX - POPUP KE ANDAR WALA DABBA - SAFED ===== */
 .box{background:#fff;color:#000;width:92%;max-width:420px;padding:16px;border-radius:14px;}
-.box input, .box select{
+.bboxinput, .box select{
   width:100%;
   padding:9px;border-radius:20px;
   border:1px solid #333;
