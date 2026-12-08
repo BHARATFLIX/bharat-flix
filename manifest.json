@@ -9,8 +9,9 @@
   "icons": [
     {
       "src": "https://bharatflix.github.io/bharat-flix/apk-icon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
