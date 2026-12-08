@@ -50,8 +50,8 @@
   "image": "https://bharatflix.github.io/bharat-flix/thumbnail.jpg"
 }
 </script>
-  
-<style>
+
+  <style>
 *{box-sizing:border-box;}
 
 body{margin:0;font-family:system-ui;background:white;color:black;padding-top:115px;padding-bottom:60px;}
@@ -151,37 +151,40 @@ header{
 }
 .category-bar button.on{background:#000;color:#fff;}
 
-/* ===== FINAL JADU - 4 HO YA 3 HO - DURI HAMESHA BARABAR - FIX LAGEGI ===== */
+/* ===== FINAL JADU - DURI FIX - TAKRANA BAND - GAYAB HONE PAR BHI NAHI HILEGA ===== */
 .header-icons{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:0;
+  justify-content:flex-end;
+  gap:8px;
   flex:1;
   min-width:0;
-  margin-left:12px;
+  margin-left:10px;
 }
-/* Teenon Button - Barabar-Barabar Bhaag - Bilkul FIX */
+/* Search Bar - Thoda Aage Khiska - Flex:1 - Install gayab hone par ye fail jayega, gap nahi lagega */
 .header-icons .search-bar{
-  flex:1 1 0;
+  flex:1 1 auto;
   min-width:0;
-  text-align:center;
-  justify-content:center;
-  margin:0 3px;
+  margin:0;
 }
+/* Notification + Setting - Dono FIX - 36px Box - Hamesha Daye Kone Me */
 .header-icons .icon-btn{
-  flex:1 1 0;
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   text-align:center;
-  flex-shrink:1;
-  min-width:0;
+  flex-shrink:0;
 }
-/* Install Button - Beech Me - Notification aur Setting ke Beech Me */
+/* Install Button - Notification aur Setting ke Beech Me - FIX Width */
 .header-icons .install-btn{
-  flex:1 1 0;
+  flex:0 0 auto;
+  width:72px;
   text-align:center;
-  flex-shrink:1;
-  min-width:0;
-  margin:0 3px;
+  flex-shrink:0;
+  margin:0;
 }
 </style>
 
