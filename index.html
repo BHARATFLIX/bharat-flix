@@ -1284,10 +1284,11 @@ document.addEventListener('click', function(e) {
 
 <!-- ===== SCRIPT CODE START - POPUP WALA ===== -->
 <style>
-.login-popup{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;display:none;align-items:center;justify-content:center;}
+.login-popup{position:fixed;top:0;left:0;width:100%;height:100dvh;background:#fff;z-index:999999;display:none;align-items:center;justify-content:center;}
 .login-popup-box{width:90%;max-width:360px;background:#fff;padding:20px;text-align:center;}
 .login-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;}
 .login-btn{width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px;margin-top:10px;}
+.login-link{margin-top:12px;color:#000;font-size:14px;}
 </style>
 <script>
 const SUPABASE_URL = "https://noujvlvcddquyubwzsjm.supabase.co";
@@ -1319,6 +1320,7 @@ async function saveUser(){
     avatar_url: document.getElementById('avatar_url').value,
     mobile_number: document.getElementById('mobile_number').value,
     email: document.getElementById('email').value,
+    password: document.getElementById('password').value,
     date_of_birth: document.getElementById('date_of_birth').value,
     gender: document.getElementById('gender').value
   };
@@ -1330,16 +1332,36 @@ async function saveUser(){
   if(res.ok){
     alert("Sign Up Ho Gaya - Godam Me Save Ho Gaya");
     localStorage.setItem('bharatflix_logged_in','yes');
+    localStorage.setItem('bharatflix_profile', JSON.stringify(data));
     document.getElementById('signupBox').style.display='none';
+    location.reload();
   } else {
     alert("Save Nahi Hua - RLS Policy Check Karo");
   }
 }
 
-// Login Button - Dabate hi Form Hatega, Tab App Dikhega
-document.getElementById('loginBtn')?.addEventListener('click', () => {
-  localStorage.setItem('bharatflix_logged_in','yes');
-  document.getElementById('loginBox').style.display='none';
+// Login Button - Godam me Check karke Profile Kholega
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('loginBtn')?.addEventListener('click', async () => {
+    let loginVal = document.getElementById('login_email').value.trim();
+    let passVal = document.getElementById('login_password').value.trim();
+    if(!loginVal || !passVal){ alert('Mobile / Email aur Password Dalo'); return; }
+    let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?or=(mobile_number.eq."+loginVal+",email.eq."+loginVal+")&password=eq."+passVal+"&select=*", {
+      headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}
+    });
+    let arr = await res.json();
+    if(arr && arr.length > 0){
+      localStorage.setItem('bharatflix_logged_in','yes');
+      localStorage.setItem('bharatflix_profile', JSON.stringify(arr[0]));
+      document.getElementById('loginBox').style.display='none';
+      alert('Login Ho Gaya - Welcome ' + arr[0].full_name);
+      location.reload();
+    } else {
+      alert('Profile Nahi Mili - Pehle Sign Up Karo');
+      showSignup();
+    }
+  });
 });
 </script>
 <!-- ===== SCRIPT CODE END ===== -->
+  
