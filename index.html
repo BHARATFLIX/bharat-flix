@@ -211,8 +211,13 @@
   <div class="login-popup-box" style="width:100%;max-width:360px;box-sizing:border-box;background:#fff;padding:20px;padding-top:30px;text-align:center;">
     <b class="box-title">Sign Up - BharatFlix</b>
     <img id="avatarPreview" src="" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin:10px auto;border:2px solid #000;">
-    <input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="previewAvatar(this)">
-    <button type="button" class="login-btn" style="background:#fff;color:#000;border:1px solid #ddd;" onclick="document.getElementById('avatarFile').click()">📷 Photo</button>
+    <input type="file" id="avatarFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewAvatar(this)">
+    <input type="file" id="avatarCamera" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewAvatar(this)">
+    <label for="avatarFile" style="display:block;width:100%;padding:12px;background:#fff;color:#000;border:1px solid #ddd;border-radius:8px;font-size:16px;margin-top:10px;text-align:center;">📷 Photo</label>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <label for="avatarCamera" style="flex:1;padding:12px;background:#f5f5f5;color:#000;border:1px solid #ddd;border-radius:8px;font-size:15px;text-align:center;">📷 Camera</label>
+      <label for="avatarFile" style="flex:1;padding:12px;background:#f5f5f5;color:#000;border:1px solid #ddd;border-radius:8px;font-size:15px;text-align:center;">🖼️ Gallery</label>
+    </div>
     <input type="hidden" id="avatar_url">
     <input class="login-input" id="full_name" placeholder="Full Name">
     <input class="login-input" id="username" placeholder="Username">
@@ -251,8 +256,13 @@
   <div class="login-popup-box" style="width:100%;max-width:360px;box-sizing:border-box;background:#fff;padding:20px;padding-top:30px;text-align:center;">
     <b class="box-title">Edit Profile</b>
     <img id="editAvatarPreview" src="" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin:10px auto;border:2px solid #000;">
-    <input type="file" id="editAvatarFile" accept="image/*" style="display:none;" onchange="previewEditAvatar(this)">
-    <button type="button" class="login-btn" style="background:#fff;color:#000;border:1px solid #ddd;" onclick="document.getElementById('editAvatarFile').click()">📷 Photo</button>
+    <input type="file" id="editAvatarFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewEditAvatar(this)">
+    <input type="file" id="editAvatarCamera" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewEditAvatar(this)">
+    <label for="editAvatarFile" style="display:block;width:100%;padding:12px;background:#fff;color:#000;border:1px solid #ddd;border-radius:8px;font-size:16px;margin-top:10px;text-align:center;">📷 Photo</label>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <label for="editAvatarCamera" style="flex:1;padding:12px;background:#f5f5f5;color:#000;border:1px solid #ddd;border-radius:8px;font-size:15px;text-align:center;">📷 Camera</label>
+      <label for="editAvatarFile" style="flex:1;padding:12px;background:#f5f5f5;color:#000;border:1px solid #ddd;border-radius:8px;font-size:15px;text-align:center;">🖼️ Gallery</label>
+    </div>
     <input type="hidden" id="edit_avatar_url">
     <input class="login-input" id="edit_full_name" placeholder="Full Name">
     <input class="login-input" id="edit_username" placeholder="Username">
@@ -264,7 +274,10 @@
   </div>
 </div>
 <!-- ===== BODY END - PROFILE WALA - FINAL ===== -->
-      
+
+<!-- ===== EDIT KHOLNE WALA BUTTON - You / Profile Wali Jagah Par Lagao ===== -->
+<button onclick="openEditProfile()" style="padding:10px 18px;background:#000;color:#fff;border:none;border-radius:20px;">Edit Profile</button>
+   
 <!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
 <div class="setting-box" id="settingBox" style="display:none;">
   <b class="box-title">Settings</b>
