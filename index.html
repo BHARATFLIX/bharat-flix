@@ -204,33 +204,37 @@
   <p>App Use Karne Ke Liye Login Karo</p>
 </div>
 
-<!-- ===== BODY CODE START ===== -->
-<div class="login-box" id="loginBox" style="display:none;">
-  <b class="box-title">Login to BharatFlix</b>
-  <input class="login-input" id="login_email" placeholder="Mobile Number / Email">
-  <input class="login-input" id="login_password" type="password" placeholder="Password">
-  <button class="login-btn" id="loginBtn">Login</button>
-  <div class="login-link" onclick="showSignup()">New User? Sign Up</div>
-  <div class="login-note">Bina Login Ke Koi Bhi Video Nahi Chalegi</div>
+<!-- ===== BODY CODE START - POPUP WALA ===== -->
+<div class="login-popup" id="loginBox" style="display:none;">
+  <div class="login-popup-box">
+    <b class="box-title">Login to BharatFlix</b>
+    <input class="login-input" id="login_email" placeholder="Mobile Number / Email">
+    <input class="login-input" id="login_password" type="password" placeholder="Password">
+    <button class="login-btn" id="loginBtn">Login</button>
+    <div class="login-link" onclick="showSignup()">New User? Sign Up</div>
+    <div class="login-note">Bina Login Ke Koi Bhi Video Nahi Chalegi</div>
+  </div>
 </div>
 
-<div class="login-box" id="signupBox" style="display:none;">
-  <b class="box-title">Sign Up - BharatFlix</b>
-  <input class="login-input" id="full_name" placeholder="Full Name">
-  <input class="login-input" id="username" placeholder="Username">
-  <input class="login-input" id="avatar_url" placeholder="Avatar Photo URL">
-  <input class="login-input" id="mobile_number" placeholder="Mobile Number">
-  <input class="login-input" id="email" placeholder="Email">
-  <input class="login-input" id="password" type="password" placeholder="Password">
-  <input class="login-input" id="date_of_birth" type="date">
-  <select class="login-input" id="gender">
-    <option value="">Gender Select Karo</option>
-    <option value="Male">Male</option>
-    <option value="Female">Female</option>
-    <option value="Other">Other</option>
-  </select>
-  <button class="login-btn" onclick="saveUser()">Sign Up</button>
-  <div class="login-link" onclick="showLogin()">Already Have Account? Login</div>
+<div class="login-popup" id="signupBox" style="display:none;">
+  <div class="login-popup-box">
+    <b class="box-title">Sign Up - BharatFlix</b>
+    <input class="login-input" id="full_name" placeholder="Full Name">
+    <input class="login-input" id="username" placeholder="Username">
+    <input class="login-input" id="avatar_url" placeholder="Avatar Photo URL">
+    <input class="login-input" id="mobile_number" placeholder="Mobile Number">
+    <input class="login-input" id="email" placeholder="Email">
+    <input class="login-input" id="password" type="password" placeholder="Password">
+    <input class="login-input" id="date_of_birth" type="date">
+    <select class="login-input" id="gender">
+      <option value="">Gender Select Karo</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <button class="login-btn" onclick="saveUser()">Sign Up</button>
+    <div class="login-link" onclick="showLogin()">Already Have Account? Login</div>
+  </div>
 </div>
 <!-- ===== BODY CODE END ===== -->
 
