@@ -1278,3 +1278,59 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
+
+<!-- ===== SCRIPT CODE START ===== -->
+<script>
+const SUPABASE_URL = "https://noujvlvcddquyubwzsjm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37";
+
+function showSignup(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('signupBox').style.display='block';
+}
+function showLogin(){
+  document.getElementById('signupBox').style.display='none';
+  document.getElementById('loginBox').style.display='block';
+}
+
+// LOCK - App se khulega to pehle Login, Link se khulega to khula rahega
+window.addEventListener('load', () => {
+  let isApp = window.matchMedia('(display-mode: standalone)').matches;
+  let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
+  if(isApp && !loggedIn){
+    document.getElementById('loginBox').style.display='block';
+  }
+});
+
+// Save - Mobile me nahi - Godam me hoga
+async function saveUser(){
+  let data = {
+    full_name: document.getElementById('full_name').value,
+    username: document.getElementById('username').value,
+    avatar_url: document.getElementById('avatar_url').value,
+    mobile_number: document.getElementById('mobile_number').value,
+    email: document.getElementById('email').value,
+    date_of_birth: document.getElementById('date_of_birth').value,
+    gender: document.getElementById('gender').value
+  };
+  let res = await fetch(SUPABASE_URL + "/rest/v1/profiles", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    },
+    body: JSON.stringify(data)
+  });
+  if(res.ok){
+    alert("Sign Up Ho Gaya - Godam Me Save Ho Gaya");
+    localStorage.setItem('bharatflix_logged_in','yes');
+    document.getElementById('signupBox').style.display='none';
+  } else {
+    alert("Save Nahi Hua - RLS Policy Check Karo");
+  }
+}
+</script>
+<!-- ===== SCRIPT CODE END ===== -->
+  
