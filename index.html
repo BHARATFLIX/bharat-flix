@@ -1341,7 +1341,7 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
 
-<!-- ===== SCRIPT START - PROFILE WALA - FINAL ===== -->
+<!-- ===== SCRIPT START - FINAL ===== -->
 <style>
 *{box-sizing:border-box !important;}
 .login-popup{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;height:100dvh !important;background:#fff !important;z-index:99999999 !important;display:none;align-items:flex-start !important;justify-content:center !important;overflow-y:auto !important;}
@@ -1354,25 +1354,19 @@ body.login-open .bottom-nav, body.login-open .bottom-bar, body.login-open .nav-b
 <script>
 const SUPABASE_URL = "https://noujvlvcddquyubwzsjm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37";
-
 function hideBottomBar(){
   document.body.classList.add('login-open');
   document.querySelectorAll('*').forEach(el=>{
     let s = getComputedStyle(el);
     if(s.position==='fixed' && parseInt(s.bottom)===0 && el.id!=='loginBox' && el.id!=='signupBox' && el.id!=='forgotBox' && el.id!=='editBox'){
-      if(!el.contains(document.getElementById('signupBox'))){
-        el.style.display='none';
-        el.dataset.wasHidden='1';
-      }
+      if(!el.contains(document.getElementById('signupBox'))){ el.style.display='none'; el.dataset.wasHidden='1'; }
     }
   });
   document.querySelectorAll('*').forEach(el=>{
     if(el.children.length===0 && el.textContent && el.textContent.trim()==='Home'){
       let bar = el.parentElement;
       if(bar && bar.parentElement) bar = bar.parentElement;
-      if(bar && !bar.contains(document.getElementById('signupBox')) && !bar.contains(document.getElementById('loginBox'))){
-        bar.style.display='none'; bar.dataset.wasHidden='1';
-      }
+      if(bar && !bar.contains(document.getElementById('signupBox')) && !bar.contains(document.getElementById('loginBox'))){ bar.style.display='none'; bar.dataset.wasHidden='1'; }
     }
   });
 }
@@ -1380,50 +1374,45 @@ function showBottomBar(){
   document.body.classList.remove('login-open');
   document.querySelectorAll('[data-was-hidden="1"]').forEach(el=>{ el.style.display=''; el.removeAttribute('data-was-hidden'); });
 }
-
 function showSignup(){ document.getElementById('loginBox').style.display='none'; document.getElementById('forgotBox').style.display='none'; document.getElementById('editBox').style.display='none'; document.getElementById('signupBox').style.display='flex'; hideBottomBar(); }
 function showLogin(){ document.getElementById('signupBox').style.display='none'; document.getElementById('forgotBox').style.display='none'; document.getElementById('editBox').style.display='none'; document.getElementById('loginBox').style.display='flex'; hideBottomBar(); }
 function showForgot(){ document.getElementById('loginBox').style.display='none'; document.getElementById('forgotBox').style.display='flex'; hideBottomBar(); }
-
-// Avatar - Gallery se Photo
 function previewAvatar(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ document.getElementById('avatarPreview').src=e.target.result; document.getElementById('avatarPreview').style.display='block'; document.getElementById('avatar_url').value=e.target.result; }; r.readAsDataURL(f); }
 function previewEditAvatar(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ document.getElementById('editAvatarPreview').src=e.target.result; document.getElementById('editAvatarPreview').style.display='block'; document.getElementById('edit_avatar_url').value=e.target.result; }; r.readAsDataURL(f); }
-
-// PEHLE SIGNUP - BAAD ME LOGIN
 window.addEventListener('load', () => {
   let isApp = window.matchMedia('(display-mode: standalone)').matches;
   let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
-  if(isApp && !loggedIn){
-    document.getElementById('signupBox').style.display='flex';
-    hideBottomBar();
-  }
+  if(isApp && !loggedIn){ document.getElementById('signupBox').style.display='flex'; hideBottomBar(); }
 });
-
 document.addEventListener('DOMContentLoaded', () => {
   ['loginBox','signupBox','forgotBox','editBox'].forEach(id=>{
     let box=document.getElementById(id);
-    if(box){ box.addEventListener('click', e=>{ e.stopPropagation(); }, true); box.addEventListener('touchstart', e=>{ e.stopPropagation(); }, true); }
-  });
-  document.querySelectorAll('.login-input').forEach(inp=>{
-    inp.addEventListener('click', e=>{ e.stopPropagation(); inp.focus(); }, true);
+    if(box){ box.addEventListener('click', e=>{ e.stopPropagation(); }, true); }
   });
 });
-
 async function saveUser(){
+  alert('SaveUser Chala');
+  let full = document.getElementById('full_name').value.trim();
+  let user = document.getElementById('username').value.trim();
+  let mob = document.getElementById('mobile_number').value.trim();
+  let mail = document.getElementById('email').value.trim();
+  let pass = document.getElementById('password').value.trim();
+  if(!full || !user || !mob || !mail || !pass){ alert('Sab Bharo - Full Name, Username, Mobile, Email, Password'); return; }
   let now = new Date().toISOString();
-  let data = { full_name: document.getElementById('full_name').value, username: document.getElementById('username').value, avatar_url: document.getElementById('avatar_url').value, mobile_number: document.getElementById('mobile_number').value, email: document.getElementById('email').value, password: document.getElementById('password').value, date_of_birth: document.getElementById('date_of_birth').value, gender: document.getElementById('gender').value, created_at: now, last_login: now, status: 'active' };
+  let photo = document.getElementById('avatar_url').value;
+  if(photo && photo.length > 50000){ photo = ''; }
+  let data = { full_name: full, username: user, avatar_url: photo, mobile_number: mob, email: mail, password: pass, date_of_birth: document.getElementById('date_of_birth').value || null, gender: document.getElementById('gender').value, created_at: now, last_login: now, status: 'active' };
+  alert('Ab Supabase Me Bhej Raha Hu...');
   let res = await fetch(SUPABASE_URL + "/rest/v1/profiles", { method: "POST", headers: {"apikey": SUPABASE_KEY,"Authorization": "Bearer " + SUPABASE_KEY,"Content-Type": "application/json","Prefer": "return=representation"}, body: JSON.stringify(data) });
-  if(res.ok){ localStorage.setItem('bharatflix_logged_in','yes'); localStorage.setItem('bharatflix_profile', JSON.stringify(data)); document.getElementById('signupBox').style.display='none'; showBottomBar(); location.reload(); }
-  else { alert("Save Nahi Hua - RLS Policy Check Karo"); }
+  if(res.ok){ alert('Sign Up Ho Gaya'); localStorage.setItem('bharatflix_logged_in','yes'); localStorage.setItem('bharatflix_profile', JSON.stringify(data)); document.getElementById('signupBox').style.display='none'; showBottomBar(); location.reload(); }
+  else { let t = await res.text(); alert("Save Nahi Hua: " + t); }
 }
-
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('loginBtn')?.addEventListener('click', async (e) => {
     e.stopPropagation();
     let v = document.getElementById('login_email').value.trim();
     let p = document.getElementById('login_password').value.trim();
     if(!v || !p){ alert('Mobile / Email / Username + Password Dalo'); return; }
-    // Mobile / Email / Username - Koi Ek - Andar se
     let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?or=(mobile_number.eq."+v+",email.eq."+v+",username.eq."+v+")&password=eq."+p+"&select=*", { headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY} });
     let arr = await res.json();
     if(arr && arr.length > 0){
@@ -1437,7 +1426,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else { alert('Profile Nahi Mili - Pehle Sign Up Karo'); showSignup(); }
   });
 });
-
 async function resetPassword(){
   let mob = document.getElementById('forgot_mobile').value.trim();
   let np = document.getElementById('forgot_newpass').value.trim();
@@ -1448,7 +1436,6 @@ async function resetPassword(){
   let r2 = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq."+arr[0].id, { method:"PATCH", headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"}, body: JSON.stringify({password: np, last_login: new Date().toISOString(), status:'active'}) });
   if(r2.ok){ alert('Naya Password Save Ho Gaya - Ab Login Karo'); showLogin(); } else alert('Password Change Nahi Hua');
 }
-
 function openEditProfile(){
   let p = JSON.parse(localStorage.getItem('bharatflix_profile') || '{}');
   document.getElementById('edit_full_name').value = p.full_name || '';
@@ -1467,4 +1454,5 @@ async function saveEditProfile(){
   if(res.ok){ localStorage.setItem('bharatflix_profile', JSON.stringify({...p, ...data})); alert('Profile Update Ho Gaya'); document.getElementById('editBox').style.display='none'; showBottomBar(); location.reload(); } else alert('Update Nahi Hua');
 }
 </script>
-<!-- ===== SCRIPT END - PROFILE WALA - FINAL ===== -->
+<!-- ===== SCRIPT END - FINAL ===== -->
+  
