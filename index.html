@@ -1282,37 +1282,54 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
 
-<!-- ===== SCRIPT CODE START - POPUP WALA ===== -->
+<!-- ===== SCRIPT CODE START - POPUP WALA - BOTTOM BAR HIDE ===== -->
 <style>
-.login-popup{position:fixed;top:0;left:0;width:100%;height:100dvh;background:#fff;z-index:999999;display:none;align-items:center;justify-content:center;}
+.login-popup{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;height:100dvh !important;background:#fff !important;z-index:99999999 !important;display:none;align-items:center;justify-content:center;}
 .login-popup-box{width:90%;max-width:360px;background:#fff;padding:20px;text-align:center;}
 .login-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;}
 .login-btn{width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px;margin-top:10px;}
-.login-link{margin-top:12px;color:#000;font-size:14px;}
+body.login-open .bottom-nav, body.login-open .bottom-bar, body.login-open .nav-bottom, body.login-open nav{ display:none !important; }
 </style>
 <script>
 const SUPABASE_URL = "https://noujvlvcddquyubwzsjm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37";
 
+function hideBottomBar(){
+  document.body.classList.add('login-open');
+  // Jo bhi neeche wala Bar hai - usko dhoond ke chhipa do
+  document.querySelectorAll('*').forEach(el=>{
+    let s = getComputedStyle(el);
+    if(s.position==='fixed' && parseInt(s.bottom)===0 && el.id!=='loginBox' && el.id!=='signupBox'){
+      el.style.display='none';
+      el.dataset.wasHidden='1';
+    }
+  });
+}
+function showBottomBar(){
+  document.body.classList.remove('login-open');
+  document.querySelectorAll('[data-was-hidden="1"]').forEach(el=>{ el.style.display=''; el.removeAttribute('data-was-hidden'); });
+}
+
 function showSignup(){
   document.getElementById('loginBox').style.display='none';
   document.getElementById('signupBox').style.display='flex';
+  hideBottomBar();
 }
 function showLogin(){
   document.getElementById('signupBox').style.display='none';
   document.getElementById('loginBox').style.display='flex';
+  hideBottomBar();
 }
 
-// LOCK - Home Screen App dabao to pehle Form, Login ke baad App
 window.addEventListener('load', () => {
   let isApp = window.matchMedia('(display-mode: standalone)').matches;
   let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
   if(isApp && !loggedIn){
     document.getElementById('loginBox').style.display='flex';
+    hideBottomBar();
   }
 });
 
-// Save - Mobile me nahi - Godam me hoga
 async function saveUser(){
   let data = {
     full_name: document.getElementById('full_name').value,
@@ -1334,13 +1351,13 @@ async function saveUser(){
     localStorage.setItem('bharatflix_logged_in','yes');
     localStorage.setItem('bharatflix_profile', JSON.stringify(data));
     document.getElementById('signupBox').style.display='none';
+    showBottomBar();
     location.reload();
   } else {
     alert("Save Nahi Hua - RLS Policy Check Karo");
   }
 }
 
-// Login Button - Godam me Check karke Profile Kholega
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('loginBtn')?.addEventListener('click', async () => {
     let loginVal = document.getElementById('login_email').value.trim();
@@ -1354,6 +1371,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('bharatflix_logged_in','yes');
       localStorage.setItem('bharatflix_profile', JSON.stringify(arr[0]));
       document.getElementById('loginBox').style.display='none';
+      showBottomBar();
       alert('Login Ho Gaya - Welcome ' + arr[0].full_name);
       location.reload();
     } else {
@@ -1364,4 +1382,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <!-- ===== SCRIPT CODE END ===== -->
-  
