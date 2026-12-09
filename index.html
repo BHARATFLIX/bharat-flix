@@ -1371,12 +1371,6 @@ window.addEventListener('load', () => {
   let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
   if(isApp && !loggedIn){ document.getElementById('signupBox').style.display='flex'; hideBottomBar(); }
 });
-document.addEventListener('DOMContentLoaded', () => {
-  ['loginBox','signupBox','forgotBox','editBox'].forEach(id=>{
-    let box=document.getElementById(id);
-    if(box){ box.addEventListener('click', e=>{ e.stopPropagation(); }, true); }
-  });
-});
 async function saveUser(){
   alert('SaveUser Chala');
   let full = document.getElementById('full_name').value.trim();
@@ -1442,4 +1436,3 @@ async function saveEditProfile(){
 }
 </script>
 <!-- ===== SCRIPT END - FINAL ===== -->
-  
