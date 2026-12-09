@@ -1339,16 +1339,19 @@ function hideBottomBar(){
   document.querySelectorAll('*').forEach(el=>{
     let s = getComputedStyle(el);
     if(s.position==='fixed' && parseInt(s.bottom)===0 && el.id!=='loginBox' && el.id!=='signupBox' && el.id!=='forgotBox' && el.id!=='editBox'){
-      el.style.display='none';
-      el.dataset.wasHidden='1';
+      if(!el.contains(document.getElementById('signupBox'))){
+        el.style.display='none';
+        el.dataset.wasHidden='1';
+      }
     }
   });
-  // Home / Shorts वाला Bar - नाम से पकड़ो - Fixed हो या Sticky हो
   document.querySelectorAll('*').forEach(el=>{
     if(el.children.length===0 && el.textContent && el.textContent.trim()==='Home'){
-      let bar = el;
-      for(let i=0;i<5;i++){ if(bar.parentElement) bar=bar.parentElement; }
-      bar.style.display='none'; bar.dataset.wasHidden='1';
+      let bar = el.parentElement;
+      if(bar && bar.parentElement) bar = bar.parentElement;
+      if(bar && !bar.contains(document.getElementById('signupBox')) && !bar.contains(document.getElementById('loginBox'))){
+        bar.style.display='none'; bar.dataset.wasHidden='1';
+      }
     }
   });
 }
