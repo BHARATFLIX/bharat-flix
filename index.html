@@ -1261,23 +1261,33 @@ window.addEventListener('appinstalled', () => {
   updateInstallBtn();
 });
 
-// 2. App Lock
+// 2. App Lock - FINAL - Pehle Wala Hi Sahi Hai
 document.addEventListener('click', function(e) {
+  // 1. Install Button - Chhod Do
   if (e.target.closest('#installBtn')) return;
-  if (e.target.closest('#loginBtn, .login-btn')) return;
+  // 2. Login / SignUp Form ke andar - Sab Chhod Do - Input, Button, Link sab
+  // Isliye Keyboard khulega - Form bhara jayega
+  if (e.target.closest('#loginBox, #signupBox, .login-popup, .login-popup-box, .login-input, .login-btn, .login-link')) return;
+  if (e.target.closest('#loginBtn')) return;
 
+  // 3. Install nahi hai - to roko - Pehle Install Karo
   if (!isInstalled()) {
     e.preventDefault();
     e.stopPropagation();
     alert('Pehle Install Karo - Bina Install Ke Kuch Nahi Chalega');
     return;
   }
+
+  // 4. Login nahi hai - to sirf Login Form kholo - Alert mat dikhao - Sirf Kaam karo
   if (localStorage.getItem('bharatflix_logged_in') !== 'yes') {
     e.preventDefault();
     e.stopPropagation();
-    alert('Pehle Login Karo - Bina Login Ke Kuch Nahi Chalega');
+    let lb = document.getElementById('loginBox');
+    if(lb){ lb.style.display='flex'; document.body.classList.add('login-open'); }
     return;
   }
+
+  // 5. Install + Login - dono ho gaya - to pura App chalega - YouTube jesa
 }, true);
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
