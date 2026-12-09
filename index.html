@@ -204,20 +204,19 @@
   <p>App Use Karne Ke Liye Login Karo</p>
 </div>
 
-<!-- ===== BODY CODE START - POPUP WALA ===== -->
-<div class="login-popup" id="loginBox" style="display:none;">
-  <div class="login-popup-box">
+<!-- ===== BODY CODE START - POPUP WALA - YOUTUBE JESA ===== -->
+<div class="login-popup" id="loginBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100dvh;background:#fff;z-index:999999;align-items:center;justify-content:center;">
+  <div class="login-popup-box" style="width:90%;max-width:360px;background:#fff;padding:20px;text-align:center;">
     <b class="box-title">Login to BharatFlix</b>
     <input class="login-input" id="login_email" placeholder="Mobile Number / Email">
     <input class="login-input" id="login_password" type="password" placeholder="Password">
     <button class="login-btn" id="loginBtn">Login</button>
     <div class="login-link" onclick="showSignup()">New User? Sign Up</div>
-    <div class="login-note">Bina Login Ke Koi Bhi Video Nahi Chalegi</div>
   </div>
 </div>
 
-<div class="login-popup" id="signupBox" style="display:none;">
-  <div class="login-popup-box">
+<div class="login-popup" id="signupBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100dvh;background:#fff;z-index:999999;align-items:center;justify-content:center;">
+  <div class="login-popup-box" style="width:90%;max-width:360px;background:#fff;padding:20px;text-align:center;">
     <b class="box-title">Sign Up - BharatFlix</b>
     <input class="login-input" id="full_name" placeholder="Full Name">
     <input class="login-input" id="username" placeholder="Username">
