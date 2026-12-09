@@ -1320,7 +1320,7 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
 
-<!-- ===== SCRIPT START - PROFILE WALA - SIGNUP / LOGIN / FORGOT / EDIT ===== -->
+<!-- ===== SCRIPT START - PROFILE WALA - FINAL ===== -->
 <style>
 *{box-sizing:border-box !important;}
 .login-popup{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;height:100dvh !important;background:#fff !important;z-index:99999999 !important;display:none;align-items:flex-start !important;justify-content:center !important;overflow-y:auto !important;}
@@ -1343,6 +1343,14 @@ function hideBottomBar(){
       el.dataset.wasHidden='1';
     }
   });
+  // Home / Shorts वाला Bar - नाम से पकड़ो - Fixed हो या Sticky हो
+  document.querySelectorAll('*').forEach(el=>{
+    if(el.children.length===0 && el.textContent && el.textContent.trim()==='Home'){
+      let bar = el;
+      for(let i=0;i<5;i++){ if(bar.parentElement) bar=bar.parentElement; }
+      bar.style.display='none'; bar.dataset.wasHidden='1';
+    }
+  });
 }
 function showBottomBar(){
   document.body.classList.remove('login-open');
@@ -1353,11 +1361,11 @@ function showSignup(){ document.getElementById('loginBox').style.display='none';
 function showLogin(){ document.getElementById('signupBox').style.display='none'; document.getElementById('forgotBox').style.display='none'; document.getElementById('editBox').style.display='none'; document.getElementById('loginBox').style.display='flex'; hideBottomBar(); }
 function showForgot(){ document.getElementById('loginBox').style.display='none'; document.getElementById('forgotBox').style.display='flex'; hideBottomBar(); }
 
-// Avatar - Link nahi - Gallery se Photo
+// Avatar - Gallery se Photo
 function previewAvatar(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ document.getElementById('avatarPreview').src=e.target.result; document.getElementById('avatarPreview').style.display='block'; document.getElementById('avatar_url').value=e.target.result; }; r.readAsDataURL(f); }
 function previewEditAvatar(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ document.getElementById('editAvatarPreview').src=e.target.result; document.getElementById('editAvatarPreview').style.display='block'; document.getElementById('edit_avatar_url').value=e.target.result; }; r.readAsDataURL(f); }
 
-// PEHLE SIGNUP - BAAD ME LOGIN - Ulta nahi
+// PEHLE SIGNUP - BAAD ME LOGIN
 window.addEventListener('load', () => {
   let isApp = window.matchMedia('(display-mode: standalone)').matches;
   let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
@@ -1367,7 +1375,6 @@ window.addEventListener('load', () => {
   }
 });
 
-// Input dabao to Keyboard khule - Koi Alert na roke
 document.addEventListener('DOMContentLoaded', () => {
   ['loginBox','signupBox','forgotBox','editBox'].forEach(id=>{
     let box=document.getElementById(id);
@@ -1391,12 +1398,11 @@ document.addEventListener('DOMContentLoaded', () => {
     e.stopPropagation();
     let v = document.getElementById('login_email').value.trim();
     let p = document.getElementById('login_password').value.trim();
-    if(!v || !p){ alert('Koi Ek Chabi + Password Dalo'); return; }
-    // Teenon Chabi - Mobile / Email / Username - Koi Ek
+    if(!v || !p){ alert('Mobile / Email / Username + Password Dalo'); return; }
+    // Mobile / Email / Username - Koi Ek - Andar se
     let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?or=(mobile_number.eq."+v+",email.eq."+v+",username.eq."+v+")&password=eq."+p+"&select=*", { headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY} });
     let arr = await res.json();
     if(arr && arr.length > 0){
-      // 6-7 din baad wapas aaya - Nayi Jankari Update
       let now = new Date().toISOString();
       await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq."+arr[0].id, { method:"PATCH", headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"}, body: JSON.stringify({last_login: now, status:'active'}) });
       localStorage.setItem('bharatflix_logged_in','yes');
@@ -1411,7 +1417,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function resetPassword(){
   let mob = document.getElementById('forgot_mobile').value.trim();
   let np = document.getElementById('forgot_newpass').value.trim();
-  if(!mob || !np){ alert('Koi Ek Chabi + Naya Password Dalo'); return; }
+  if(!mob || !np){ alert('Mobile / Email / Username + Naya Password Dalo'); return; }
   let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?or=(mobile_number.eq."+mob+",email.eq."+mob+",username.eq."+mob+")&select=*", { headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY} });
   let arr = await res.json();
   if(!arr || arr.length==0){ alert('Profile Nahi Mili - Pehle Sign Up Karo'); showSignup(); return; }
@@ -1437,4 +1443,4 @@ async function saveEditProfile(){
   if(res.ok){ localStorage.setItem('bharatflix_profile', JSON.stringify({...p, ...data})); alert('Profile Update Ho Gaya'); document.getElementById('editBox').style.display='none'; showBottomBar(); location.reload(); } else alert('Update Nahi Hua');
 }
 </script>
-<!-- ===== SCRIPT END - PROFILE WALA ===== -->
+<!-- ===== SCRIPT END - PROFILE WALA - FINAL ===== -->
