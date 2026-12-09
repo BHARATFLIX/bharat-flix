@@ -1197,21 +1197,72 @@ document.addEventListener('click', function(e){
   }
 </script>
 
-<!-- ===== INSTALL SCRIPT START ===== -->
+<!-- ===== INSTALL + LOGIN GATE START ===== -->
 <script>
 let deferredPrompt;
+
+// 1. Install हो गया है कि नहीं - चेक करो
+function isInstalled() {
+  if (window.matchMedia('(display-mode: standalone)').matches) return true;
+  if (localStorage.getItem('bharatflix_installed') === 'yes') return true;
+  return false;
+}
+
+// 2. Install Button - दिखे या गायब हो
+function updateInstallBtn() {
+  let btn = document.getElementById('installBtn');
+  if (!btn) return;
+  if (isInstalled()) {
+    btn.style.display = 'none'; // मेरे Phone में - चाहे Link से खोलूँ या App से - नहीं दिखेगा
+  } else {
+    btn.style.display = 'block'; // दूसरे Phone में - Link से खोलेगा - तो दिखेगा
+  }
+}
+updateInstallBtn();
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  document.getElementById('installBtn').style.display = 'block';
+  updateInstallBtn();
 });
+
 document.getElementById('installBtn').addEventListener('click', async () => {
   if (deferredPrompt) {
     deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
+    let choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      localStorage.setItem('bharatflix_installed', 'yes');
+    }
     deferredPrompt = null;
-    document.getElementById('installBtn').style.display = 'none';
+    updateInstallBtn();
   }
 });
+
+window.addEventListener('appinstalled', () => {
+  localStorage.setItem('bharatflix_installed', 'yes');
+  updateInstallBtn();
+});
+
+// 3. App Lock - छेड़ने पर क्या बोलेगा
+document.addEventListener('click', function(e) {
+  if (e.target.closest('#installBtn')) return;
+  if (e.target.closest('#loginBtn, .login-btn')) return;
+
+  // पहले - Install चेक
+  if (!isInstalled()) {
+    e.preventDefault();
+    e.stopPropagation();
+    alert('Pehle Install Karo - Bina Install Ke Kuch Nahi Chalega');
+    return;
+  }
+  // फिर - Login चेक
+  if (localStorage.getItem('bharatflix_logged_in') !== 'yes') {
+    e.preventDefault();
+    e.stopPropagation();
+    alert('Pehle Login Karo - Bina Login Ke Kuch Nahi Chalega');
+    return;
+  }
+  // Install + Login दोनों हो गए - तो सब चलेगा
+}, true);
 </script>
-<!-- ===== INSTALL SCRIPT END ===== -->
+<!-- ===== INSTALL + LOGIN GATE END ===== -->
