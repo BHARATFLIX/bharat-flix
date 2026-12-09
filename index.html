@@ -1283,26 +1283,32 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
 
-<!-- ===== SCRIPT CODE START ===== -->
+<!-- ===== SCRIPT CODE START - POPUP WALA ===== -->
+<style>
+.login-popup{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;display:none;align-items:center;justify-content:center;}
+.login-popup-box{width:90%;max-width:360px;background:#fff;padding:20px;text-align:center;}
+.login-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;}
+.login-btn{width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:8px;font-size:16px;margin-top:10px;}
+</style>
 <script>
 const SUPABASE_URL = "https://noujvlvcddquyubwzsjm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37";
 
 function showSignup(){
   document.getElementById('loginBox').style.display='none';
-  document.getElementById('signupBox').style.display='block';
+  document.getElementById('signupBox').style.display='flex';
 }
 function showLogin(){
   document.getElementById('signupBox').style.display='none';
-  document.getElementById('loginBox').style.display='block';
+  document.getElementById('loginBox').style.display='flex';
 }
 
-// LOCK - App se khulega to pehle Login, Link se khulega to khula rahega
+// LOCK - Home Screen App dabao to pehle Form, Login ke baad App
 window.addEventListener('load', () => {
   let isApp = window.matchMedia('(display-mode: standalone)').matches;
   let loggedIn = localStorage.getItem('bharatflix_logged_in') === 'yes';
   if(isApp && !loggedIn){
-    document.getElementById('loginBox').style.display='block';
+    document.getElementById('loginBox').style.display='flex';
   }
 });
 
@@ -1319,12 +1325,7 @@ async function saveUser(){
   };
   let res = await fetch(SUPABASE_URL + "/rest/v1/profiles", {
     method: "POST",
-    headers: {
-      "apikey": SUPABASE_KEY,
-      "Authorization": "Bearer " + SUPABASE_KEY,
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    },
+    headers: {"apikey": SUPABASE_KEY,"Authorization": "Bearer " + SUPABASE_KEY,"Content-Type": "application/json","Prefer": "return=representation"},
     body: JSON.stringify(data)
   });
   if(res.ok){
@@ -1335,6 +1336,11 @@ async function saveUser(){
     alert("Save Nahi Hua - RLS Policy Check Karo");
   }
 }
+
+// Login Button - Dabate hi Form Hatega, Tab App Dikhega
+document.getElementById('loginBtn')?.addEventListener('click', () => {
+  localStorage.setItem('bharatflix_logged_in','yes');
+  document.getElementById('loginBox').style.display='none';
+});
 </script>
 <!-- ===== SCRIPT CODE END ===== -->
-  
