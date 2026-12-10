@@ -1465,6 +1465,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
       localStorage.setItem('bharatflix_user', JSON.stringify(data));
       document.getElementById('loginBox').style.display='none';
+      document.getElementById('signupBox').style.display='none';
+      document.getElementById('forgotBox').style.display='none';
       showBottomBar();
       // SIRF 1 BAAR - NO 3 BAAR OK
       alert("Welcome " + data.full_name);
@@ -1501,6 +1503,20 @@ async function saveEditProfile(){
   alert("Profile Updated");
   document.getElementById('editBox').style.display='none';
 }
+
+// ===== AUTO OPEN - NEW USER = SIGNUP, OLD USER = HOME =====
+window.addEventListener('load', function(){
+  var u = localStorage.getItem('bharatflix_user');
+  if(!u){
+    showSignup();
+  } else {
+    document.getElementById('signupBox').style.display='none';
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('forgotBox').style.display='none';
+    document.getElementById('editBox').style.display='none';
+    showBottomBar();
+  }
+});
 </script>
 <!-- ===== PROFILE STYLE + SCRIPT - FINAL END ===== -->
-
+  
