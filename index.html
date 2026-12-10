@@ -204,7 +204,7 @@
   <p>App Use Karne Ke Liye Login Karo</p>
 </div>
 
-<!-- ===== BODY START - FINAL ===== -->
+<!-- ===== PROFILE BODY CODE - FINAL ===== -->
 <div class="login-popup" id="signupBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100dvh;background:#fff;z-index:99999999;align-items:flex-start;justify-content:center;overflow-y:auto;">
   <div class="login-popup-box" style="width:100%;max-width:360px;box-sizing:border-box;background:#fff;padding:20px;padding-top:30px;text-align:center;">
     <b class="box-title">Sign Up - BharatFlix</b>
@@ -219,8 +219,8 @@
     <input type="hidden" id="avatar_url">
     <input class="login-input" id="full_name" placeholder="Full Name">
     <input class="login-input" id="username" placeholder="Username">
-    <input class="login-input" id="mobile_number" placeholder="Mobile Number">
-    <input class="login-input" id="email" placeholder="Email">
+    <input class="login-input" id="mobile_number" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Mobile Number">
+    <input class="login-input" id="email" type="email" inputmode="email" placeholder="Email">
     <div style="position:relative;">
       <input class="login-input" id="password" type="password" placeholder="Password" style="padding-right:45px;">
       <span onclick="let p=document.getElementById('password'); p.type = p.type==='password' ? 'text' : 'password'; this.textContent = p.type==='password' ? '👁️' : '🙈';" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;">👁️</span>
@@ -271,7 +271,16 @@
       <label for="editAvatarFile" style="flex:1;padding:12px;background:#f5f5f5;color:#000;border:1px solid #ddd;border-radius:8px;font-size:15px;text-align:center;">🖼️ Gallery</label>
     </div>
     <input type="hidden" id="edit_avatar_url">
-    <input class="login-input
+    <input class="login-input" id="edit_full_name" placeholder="Full Name">
+    <input class="login-input" id="edit_username" placeholder="Username">
+    <input class="login-input" id="edit_mobile" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Mobile Number">
+    <input class="login-input" id="edit_email" type="email" inputmode="email" placeholder="Email">
+    <input class="login-input" id="edit_password" type="password" placeholder="Password">
+    <button class="login-btn" onclick="saveEditProfile()">Save Profile</button>
+    <div class="login-link" onclick="document.getElementById('editBox').style.display='none'; showBottomBar();">Close</div>
+  </div>
+</div>
+<!-- ===== PROFILE BODY CODE - FINAL END ===== -->
 
 <!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
 <div class="setting-box" id="settingBox" style="display:none;">
