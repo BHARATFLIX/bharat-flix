@@ -1337,6 +1337,15 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
 
+<!-- ===== PROFILE STYLE + SCRIPT - FINAL ===== -->
+<style>
+.login-popup{box-sizing:border-box;}
+.login-input{width:100%;box-sizing:border-box;padding:13px 12px;margin-top:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;outline:none;background:#fff;color:#000;}
+.login-btn{width:100%;padding:14px;margin-top:15px;background:#000;color:#fff;border:none;border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;}
+.login-link{margin-top:14px;font-size:15px;color:#000;cursor:pointer;text-decoration:underline;}
+.box-title{font-size:20px;color:#000;display:block;}
+</style>
+
 <!-- ===== PROFILE SCRIPT - FINAL ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1418,7 +1427,7 @@ async function saveUser(){
   var btn=document.querySelector('#signupBox .login-btn');
   if(btn) btn.textContent="Saving...";
 
-  var {data, error} = await supabaseClient.from('users').insert([{
+  var {data, error} = await supabaseClient.from('profiles').insert([{
     full_name:name, username:user, mobile_number:mobile,
     email:email, password:pass, date_of_birth:dob || null,
     gender:gender, avatar_url:document.getElementById('avatar_url').value || null
@@ -1446,7 +1455,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var pass=document.getElementById('login_password').value.trim();
       if(!id || !pass){ alert("Please fill all fields"); return; }
 
-      var {data, error} = await supabaseClient.from('users')
+      var {data, error} = await supabaseClient.from('profiles')
         .select('*')
         .or('mobile_number.eq.'+id+',email.eq.'+id+',username.eq.'+id)
         .eq('password', pass)
@@ -1469,10 +1478,10 @@ async function resetPassword(){
   var id=document.getElementById('forgot_mobile').value.trim();
   var np=document.getElementById('forgot_newpass').value.trim();
   if(!id || !np){ alert("Please fill all fields"); return; }
-  var {data} = await supabaseClient.from('users').select('id')
+  var {data} = await supabaseClient.from('profiles').select('id')
     .or('mobile_number.eq.'+id+',email.eq.'+id+',username.eq.'+id).maybeSingle();
   if(!data){ alert("User Not Found"); return; }
-  var {error} = await supabaseClient.from('users').update({password:np}).eq('id', data.id);
+  var {error} = await supabaseClient.from('profiles').update({password:np}).eq('id', data.id);
   if(error){ alert("Error: "+error.message); return; }
   alert("Password Changed! Ab Login karo");
   showLogin();
@@ -1482,7 +1491,7 @@ async function resetPassword(){
 async function saveEditProfile(){
   var u=JSON.parse(localStorage.getItem('bharatflix_user') || 'null');
   if(!u){ alert("Please Login First"); showLogin(); return; }
-  var {error} = await supabaseClient.from('users').update({
+  var {error} = await supabaseClient.from('profiles').update({
     full_name:document.getElementById('edit_full_name').value.trim(),
     username:document.getElementById('edit_username').value.trim(),
     mobile_number:document.getElementById('edit_mobile').value.trim(),
@@ -1493,5 +1502,5 @@ async function saveEditProfile(){
   document.getElementById('editBox').style.display='none';
 }
 </script>
-<!-- ===== PROFILE SCRIPT - FINAL END ===== -->
-  
+<!-- ===== PROFILE STYLE + SCRIPT - FINAL END ===== -->
+
