@@ -1324,8 +1324,7 @@ document.addEventListener('click', function(e) {
   }
 
   // 4. Login nahi hai - to sirf Login Form kholo - Alert mat dikhao - Sirf Kaam karo
-  if (localStorage.getItem('bharatflix_logged_in') !== 'yes') {
-    e.preventDefault();
+  if (!localStorage.getItem('bharatflix_user'))
     e.stopPropagation();
     let lb = document.getElementById('loginBox');
     if(lb){ lb.style.display='flex'; document.body.classList.add('login-open'); }
