@@ -1514,10 +1514,16 @@ window.addEventListener('load', function(){
     document.getElementById('editBox').style.display='none';
     showBottomBar();
   } else {
-    document.getElementById('signupBox').style.display='none';
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('forgotBox').style.display='none';
-    document.getElementById('editBox').style.display='none';
+    // App se khula hai = Sign Up kholo
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      showSignup();
+    } else {
+      // Link se khula hai = Sab chhipa do, Home dikhao
+      document.getElementById('signupBox').style.display='none';
+      document.getElementById('loginBox').style.display='none';
+      document.getElementById('forgotBox').style.display='none';
+      document.getElementById('editBox').style.display='none';
+    }
   }
 });
 </script>
