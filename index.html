@@ -1504,18 +1504,35 @@ async function saveEditProfile(){
   document.getElementById('editBox').style.display='none';
 }
 
-// ===== AUTO OPEN - NEW USER = SIGNUP, OLD USER = HOME =====
+// ===== AUTO OPEN - PEHLE INSTALL, FIR SIGNUP =====
 window.addEventListener('load', function(){
   var u = localStorage.getItem('bharatflix_user');
-  if(!u){
-    showSignup();
-  } else {
+  var installed = localStorage.getItem('bharatflix_installed');
+  var isApp = window.matchMedia('(display-mode: standalone)').matches;
+
+  // 1. Agar Login hai = Seedha Home
+  if(u){
     document.getElementById('signupBox').style.display='none';
     document.getElementById('loginBox').style.display='none';
     document.getElementById('forgotBox').style.display='none';
     document.getElementById('editBox').style.display='none';
     showBottomBar();
+    return;
   }
+
+  // 2. Agar Install NAHI hua = Form BAND, Install dikhao
+  if(!installed && !isApp){
+    document.getElementById('signupBox').style.display='none';
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('forgotBox').style.display='none';
+    document.getElementById('editBox').style.display='none';
+    // Install wali Screen yahan khulegi
+    if(typeof showInstallBox === 'function') showInstallBox();
+    return;
+  }
+
+  // 3. Agar Install HO GAYA = Tab Form kholo
+  showSignup();
 });
 </script>
 <!-- ===== PROFILE STYLE + SCRIPT - FINAL END ===== -->
