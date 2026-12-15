@@ -1304,6 +1304,7 @@ document.getElementById('installBtn').addEventListener('click', async () => {
 });
 
 window.addEventListener('appinstalled', () => {
+  localStorage.removeItem('bharatflix_user');
   updateInstallBtn();
 });
 
