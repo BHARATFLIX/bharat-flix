@@ -1441,9 +1441,7 @@ async function saveUser(){
     return;
   }
 
-  // SIRF 1 BAAR OK
-  alert("Sign Up Successful! Ab Login karo");
-  showLogin();
+localStorage.setItem('bharatflix_ever_signed_up', 'yes');
 }
 
 // ===== LOGIN - 1 CLICK = OPEN =====
