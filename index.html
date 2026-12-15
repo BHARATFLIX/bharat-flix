@@ -1321,11 +1321,16 @@ document.addEventListener('click', function(e) {
     return;
   }
 
-  if (!localStorage.getItem('bharatflix_user')) {
+if (!localStorage.getItem('bharatflix_user')) {
     e.preventDefault();
     e.stopPropagation();
-    let sb = document.getElementById('signupBox');
-    if(sb){ sb.style.display='flex'; document.body.classList.add('login-open'); }
+    if (localStorage.getItem('bharatflix_ever_signed_up')) {
+      let lb = document.getElementById('loginBox');
+      if(lb){ lb.style.display='flex'; document.body.classList.add('login-open'); }
+    } else {
+      let sb = document.getElementById('signupBox');
+      if(sb){ sb.style.display='flex'; document.body.classList.add('login-open'); }
+    }
     return;
   }
 }, true);
