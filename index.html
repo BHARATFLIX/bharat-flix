@@ -284,137 +284,30 @@
 
 <!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
 <div class="setting-box" id="settingBox" style="display:none;">
+  <div onclick="closeSetting()" style="text-align:left;padding:10px;font-size:20px;">⬅️ Back</div>
   <b class="box-title">Settings</b>
-  <div class="setting-item profile-item">
-    <img src="logo.png" class="profile-img" width="36" height="36">
-    <div><b>Satyaveer Singh</b><br><span class="small-text">View Profile</span></div>
+  <div class="setting-item" onclick="showProfile()">
+    <img src="https://bharatflix.github.io/bharat-flix/apk-icon.png" width="36" height="36">
+    <div><b id="settingUserName">User</b><br><span>View Profile</span> <span onclick="editProfile()">✏️ Edit</span></div>
   </div>
   <div class="setting-item">
-    <b>🌐 Language - भाषा</b>
-    <select class="lang-select" id="langSelect">
-      <option value="hi">1. Hindi - हिन्दी</option>
-      <option value="en">2. English</option>
-      <option value="bn">3. Bengali - বাংলা</option>
-      <option value="te">4. Telugu - తెలుగు</option>
-      <option value="mr">5. Marathi - मराठी</option>
-      <option value="ta">6. Tamil - தமிழ்</option>
-      <option value="ur">7. Urdu - اردو</option>
-      <option value="gu">8. Gujarati - ગુજરાતી</option>
-      <option value="kn">9. Kannada - ಕನ್ನಡ</option>
-      <option value="ml">10. Malayalam - മലയാളം</option>
-      <option value="pa">11. Punjabi - ਪੰਜਾਬੀ</option>
-      <option value="as">12. Assamese - অসমীয়া</option>
-      <option value="or">13. Odia - ଓଡ଼ିଆ</option>
-      <option value="ne">14. Nepali - नेपाली</option>
-      <option value="sa">15. Sanskrit - संस्कृत</option>
-      <option value="bho">16. Bhojpuri - भोजपुरी</option>
-      <option value="mai">17. Maithili - मैथिली</option>
-      <option value="mag">18. Magahi - मगही</option>
-      <option value="raj">19. Rajasthani - राजस्थानी</option>
-      <option value="hary">20. Haryanvi - हरियाणवी</option>
-      <option value="chh">21. Chhattisgarhi - छत्तीसगढ़ी</option>
-      <option value="dog">22. Dogri - डोगरी</option>
-      <option value="kok">23. Konkani - कोंकणी</option>
-      <option value="man">24. Manipuri - মণিপুরী</option>
-      <option value="bodo">25. Bodo - बोड़ो</option>
-      <option value="san">26. Santhali - संताली</option>
-      <option value="kas">27. Kashmiri - कश्मीरी</option>
-      <option value="sin">28. Sindhi - सिंधी</option>
-      <option value="marw">29. Marwari - मारवाड़ी</option>
-      <option value="awad">30. Awadhi - अवधी</option>
-      <option value="braj">31. Braj - ब्रज</option>
-      <option value="bund">32. Bundeli - बुंदेली</option>
-      <option value="bag">33. Bagheli - बघेली</option>
-      <option value="tulu">34. Tulu - ತುಳು</option>
-      <option value="khasi">35. Khasi - খাসি</option>
-      <option value="mizo">36. Mizo - Mizo</option>
-      <option value="garo">37. Garo - Garo</option>
-      <option value="nag">38. Nagamese - নাগামিজ</option>
-      <option value="lep">39. Lepcha - Lepcha</option>
-      <option value="bhutia">40. Bhutia - Bhutia</option>
-      <option value="lad">41. Ladakhi - Ladakhi</option>
-      <option value="es">42. Spanish - Español</option>
-      <option value="fr">43. French - Français</option>
-      <option value="de">44. German - Deutsch</option>
-      <option value="it">45. Italian - Italiano</option>
-      <option value="pt">46. Portuguese - Português</option>
-      <option value="ru">47. Russian - Русский</option>
-      <option value="ja">48. Japanese - 日本語</option>
-      <option value="ko">49. Korean - 한국어</option>
-      <option value="zh">50. Chinese - 中文</option>
-      <option value="ar">51. Arabic - العربية</option>
-      <option value="fa">52. Persian - فارسی</option>
-      <option value="tr">53. Turkish - Türkçe</option>
-      <option value="nl">54. Dutch - Nederlands</option>
-      <option value="sv">55. Swedish - Svenska</option>
-      <option value="pl">56. Polish - Polski</option>
-      <option value="th">57. Thai - ไทย</option>
-      <option value="vi">58. Vietnamese - Tiếng Việt</option>
-      <option value="id">59. Indonesian - Bahasa Indonesia</option>
-      <option value="ms">60. Malay - Bahasa Melayu</option>
-      <option value="fil">61. Filipino - Filipino</option>
-      <option value="uk">62. Ukrainian - Українська</option>
-      <option value="cs">63. Czech - Čeština</option>
-      <option value="da">64. Danish - Dansk</option>
-      <option value="fi">65. Finnish - Suomi</option>
-      <option value="no">66. Norwegian - Norsk</option>
-      <option value="el">67. Greek - Ελληνικά</option>
-      <option value="he">68. Hebrew - עברית</option>
-      <option value="hu">69. Hungarian - Magyar</option>
-      <option value="ro">70. Romanian - Română</option>
-      <option value="bg">71. Bulgarian - Български</option>
-      <option value="hr">72. Croatian - Hrvatski</option>
-      <option value="sr">73. Serbian - Српски</option>
-      <option value="sk">74. Slovak - Slovenčina</option>
-      <option value="sl">75. Slovenian - Slovenščina</option>
-      <option value="et">76. Estonian - Eesti</option>
-      <option value="lv">77. Latvian - Latviešu</option>
-      <option value="lt">78. Lithuanian - Lietuvių</option>
-      <option value="am">79. Amharic - አማርኛ</option>
-      <option value="sw">80. Swahili - Kiswahili</option>
-      <option value="ha">81. Hausa - Hausa</option>
-      <option value="yo">82. Yoruba - Yorùbá</option>
-      <option value="ig">83. Igbo - Igbo</option>
-      <option value="zu">84. Zulu - isiZulu</option>
-      <option value="xh">85. Xhosa - isiXhosa</option>
-      <option value="so">86. Somali - Soomaali</option>
-      <option value="my">87. Burmese - မြန်မာ</option>
-      <option value="km">88. Khmer - ខ្មែរ</option>
-      <option value="lo">89. Lao - ລາວ</option>
-      <option value="si">90. Sinhala - සිංහල</option>
-      <option value="ka">91. Georgian - ქართული</option>
-      <option value="hy">92. Armenian - Հայերեն</option>
-      <option value="az">93. Azerbaijani - Azərbaycan</option>
-      <option value="kk">94. Kazakh - Қазақша</option>
-      <option value="uz">95. Uzbek - O'zbek</option>
-      <option value="ky">96. Kyrgyz - Кыргызча</option>
-      <option value="tg">97. Tajik - Тоҷикӣ</option>
-      <option value="tk">98. Turkmen - Türkmen</option>
-      <option value="mn">99. Mongolian - Монгол</option>
-      <option value="ps">100. Pashto - پښتو</option>
-      <option value="sd">101. Sindhi Pakistan - سنڌي</option>
-      <option value="bal">102. Balochi - بلوچی</option>
-      <option value="kur">103. Kurdish - Kurdî</option>
-      <option value="alb">104. Albanian - Shqip</option>
-      <option value="mac">105. Macedonian - Македонски</option>
-      <option value="bel">106. Belarusian - Беларуская</option>
-      <option value="ice">107. Icelandic - Íslenska</option>
-    </select>
-    <div class="small-text">Total 107 Languages - Koi Kat-Peet Nahi - Ek Chuno, Pura App Usi Bhasha Me</div>
+    <b>🌐 Language - भाषा - 107 Languages</b>
+    <select id="langSelect"><option value="hi">1. Hindi</option><option value="en">2. English</option><!-- 3 से 107 तक आपकी वही List --></select>
+    <div>Ek Chuno, Pura App Usi Bhasha Me Badlega</div>
   </div>
-  <div class="setting-item">🌙 Dark Mode</div>
-  <div class="setting-item">📺 Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p</div>
-  <div class="setting-item">▶️ Autoplay On / Off</div>
-  <div class="setting-item">🔔 Notification Setting - All / Personalized / None</div>
-  <div class="setting-item">⬇️ Downloads / Offline Videos</div>
-  <div class="setting-item">📜 Watch History</div>
-  <div class="setting-item">🔒 Privacy - Private / Public</div>
-  <div class="setting-item">👨‍👩‍👧 Parental Control / Restricted Mode</div>
-  <div class="setting-item">📊 Your Data - Storage / Clear Cache</div>
-  <div class="setting-item">🗑️ Clear History</div>
+  <div class="setting-item" onclick="toggleDark()">🌙 Dark Mode</div>
+  <div class="setting-item" onclick="showQuality()">📺 Video Quality</div>
+  <div class="setting-item" onclick="toggleAutoplay()">▶️ Autoplay</div>
+  <div class="setting-item" onclick="showNotificationSetting()">🔔 Notification</div>
+  <div class="setting-item" onclick="showDownloads()">⬇️ Downloads</div>
+  <div class="setting-item" onclick="showHistory()">📜 Watch History</div>
+  <div class="setting-item" onclick="showPrivacy()">🔒 Privacy</div>
+  <div class="setting-item" onclick="showParental()">👨‍👩‍👧 Parental Control</div>
+  <div class="setting-item" onclick="clearCache()">📊 Clear Cache</div>
+  <div class="setting-item" onclick="clearHistory()">🗑️ Clear History</div>
   <div class="setting-item">ℹ️ About BharatFlix v1.0</div>
-  <div class="setting-item">❓ Help / Feedback</div>
-  <div class="setting-item logout-item">🚪 Logout</div>
+  <div class="setting-item" onclick="showHelp()">❓ Help</div>
+  <div class="setting-item" onclick="doLogout()">🚪 Logout</div>
 </div>
 
 <!-- ===== 7. CATEGORY - YE DIKHEGA ===== -->
