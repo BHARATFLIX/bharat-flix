@@ -283,6 +283,7 @@
 <!-- ===== PROFILE BODY CODE - FINAL END ===== -->
 
 <!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
+  <div onclick="showSetting()">⚙️ Setting</div>
 <div class="setting-box" id="settingBox" style="display:none;">
   <div onclick="closeSetting()" style="text-align:left;padding:10px;font-size:20px;">⬅️ Back</div>
   <b class="box-title">Settings</b>
@@ -291,7 +292,115 @@
     <div><b id="settingUserName">User</b><br><span>View Profile</span> <span onclick="editProfile()">✏️ Edit</span></div>
   </div>
   <div class="setting-item">
-    <b>🌐 Language - भाषा - 107 Languages</b>
+    <select id="langSelect">
+<option value="hi">1. Hindi</option>
+<option value="en">2. English</option>
+<option value="bn">3. Bengali</option>
+<option value="te">4. Telugu</option>
+<option value="mr">5. Marathi</option>
+<option value="ta">6. Tamil</option>
+<option value="ur">7. Urdu</option>
+<option value="gu">8. Gujarati</option>
+<option value="kn">9. Kannada</option>
+<option value="ml">10. Malayalam</option>
+<option value="pa">11. Punjabi</option>
+<option value="as">12. Assamese</option>
+<option value="or">13. Odia</option>
+<option value="ne">14. Nepali</option>
+<option value="sa">15. Sanskrit</option>
+<option value="es">16. Spanish</option>
+<option value="fr">17. French</option>
+<option value="de">18. German</option>
+<option value="it">19. Italian</option>
+<option value="pt">20. Portuguese</option>
+<option value="ru">21. Russian</option>
+<option value="ja">22. Japanese</option>
+<option value="ko">23. Korean</option>
+<option value="zh-CN">24. Chinese</option>
+<option value="ar">25. Arabic</option>
+<option value="fa">26. Persian</option>
+<option value="tr">27. Turkish</option>
+<option value="nl">28. Dutch</option>
+<option value="sv">29. Swedish</option>
+<option value="pl">30. Polish</option>
+<option value="th">31. Thai</option>
+<option value="vi">32. Vietnamese</option>
+<option value="id">33. Indonesian</option>
+<option value="ms">34. Malay</option>
+<option value="tl">35. Filipino</option>
+<option value="uk">36. Ukrainian</option>
+<option value="cs">37. Czech</option>
+<option value="da">38. Danish</option>
+<option value="fi">39. Finnish</option>
+<option value="no">40. Norwegian</option>
+<option value="el">41. Greek</option>
+<option value="he">42. Hebrew</option>
+<option value="hu">43. Hungarian</option>
+<option value="ro">44. Romanian</option>
+<option value="bg">45. Bulgarian</option>
+<option value="hr">46. Croatian</option>
+<option value="sr">47. Serbian</option>
+<option value="sk">48. Slovak</option>
+<option value="sl">49. Slovenian</option>
+<option value="et">50. Estonian</option>
+<option value="lv">51. Latvian</option>
+<option value="lt">52. Lithuanian</option>
+<option value="am">53. Amharic</option>
+<option value="sw">54. Swahili</option>
+<option value="ha">55. Hausa</option>
+<option value="yo">56. Yoruba</option>
+<option value="ig">57. Igbo</option>
+<option value="zu">58. Zulu</option>
+<option value="xh">59. Xhosa</option>
+<option value="so">60. Somali</option>
+<option value="my">61. Burmese</option>
+<option value="km">62. Khmer</option>
+<option value="lo">63. Lao</option>
+<option value="si">64. Sinhala</option>
+<option value="ka">65. Georgian</option>
+<option value="hy">66. Armenian</option>
+<option value="az">67. Azerbaijani</option>
+<option value="kk">68. Kazakh</option>
+<option value="uz">69. Uzbek</option>
+<option value="ky">70. Kyrgyz</option>
+<option value="tg">71. Tajik</option>
+<option value="tk">72. Turkmen</option>
+<option value="mn">73. Mongolian</option>
+<option value="ps">74. Pashto</option>
+<option value="ku">75. Kurdish</option>
+<option value="sq">76. Albanian</option>
+<option value="mk">77. Macedonian</option>
+<option value="be">78. Belarusian</option>
+<option value="is">79. Icelandic</option>
+<option value="ga">80. Irish</option>
+<option value="cy">81. Welsh</option>
+<option value="eu">82. Basque</option>
+<option value="ca">83. Catalan</option>
+<option value="gl">84. Galician</option>
+<option value="mt">85. Maltese</option>
+<option value="lb">86. Luxembourgish</option>
+<option value="af">87. Afrikaans</option>
+<option value="jw">88. Javanese</option>
+<option value="su">89. Sundanese</option>
+<option value="ceb">90. Cebuano</option>
+<option value="haw">91. Hawaiian</option>
+<option value="hmn">92. Hmong</option>
+<option value="la">93. Latin</option>
+<option value="mi">94. Maori</option>
+<option value="sm">95. Samoan</option>
+<option value="sn">96. Shona</option>
+<option value="st">97. Sesotho</option>
+<option value="ny">98. Chichewa</option>
+<option value="mg">99. Malagasy</option>
+<option value="eo">100. Esperanto</option>
+<option value="fy">101. Frisian</option>
+<option value="gd">102. Scots Gaelic</option>
+<option value="yi">103. Yiddish</option>
+<option value="yo">104. Yoruba 2</option>
+<option value="sd">105. Sindhi</option>
+<option value="bo">106. Tibetan</option>
+<option value="dz">107. Dzongkha</option>
+</select>
     <select id="langSelect"><option value="hi">1. Hindi</option><option value="en">2. English</option><!-- 3 से 107 तक आपकी वही List --></select>
     <div>Ek Chuno, Pura App Usi Bhasha Me Badlega</div>
   </div>
