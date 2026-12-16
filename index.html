@@ -1543,38 +1543,58 @@ window.addEventListener('load', function(){
 <!-- ===== SETTING STYLE END ===== -->
 
   <!-- ===== SETTING SCRIPT START - BODY KE HISAB SE ===== -->
-<script>
-function showSetting(){document.getElementById('settingBox').style.display='block';}
-function closeSetting(){document.getElementById('settingBox').style.display='none';}
-function showProfile(){alert('Profile - '+document.getElementById('settingUserName').innerText);}
-function editProfile(){alert('Edit - Photo / Naam badlo');}
-function toggleDark(){document.body.classList.toggle('dark');}
-function showQuality(){alert('Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p');}
-function toggleAutoplay(){alert('Autoplay On / Off');}
-function showNotificationSetting(){alert('Notification - All / Personalized / None');}
-function showDownloads(){alert('Downloads / Offline Videos');}
-function showHistory(){alert('Watch History');}
-function showPrivacy(){alert('Privacy - Private / Public');}
-function showParental(){alert('Parental Control / Restricted Mode');}
-function clearCache(){alert('Cache Clear ho gaya');}
-function clearHistory(){alert('History Clear ho gayi');}
-function showHelp(){alert('Help / Feedback');}
-function doLogout(){if(confirm('Logout karna hai?')){localStorage.removeItem('bharatflix_user');location.reload();}}
 
-// 107 LANGUAGE - Body wali langSelect ke hisab se
-var langSelect = document.getElementById('langSelect');
-if(langSelect){
-  var saved = localStorage.getItem('bharatflix_lang');
-  if(saved){langSelect.value = saved;}
-  langSelect.onchange = function(){
-    localStorage.setItem('bharatflix_lang', this.value);
-    // Google Translate se pura App 107 me badlega
-    var lang = this.value;
-    var combo = document.querySelector('.goog-te-combo');
-    if(combo){combo.value = lang; combo.dispatchEvent(new Event('change'));}
-    else{location.reload();}
-  };
+  <!-- ===== SETTING SCRIPT START - FINAL ===== -->
+<script>
+function showSetting(){
+  var box = document.getElementById('settingBox');
+  if(box){ box.style.display='block'; }
 }
+function closeSetting(){
+  var box = document.getElementById('settingBox');
+  if(box){ box.style.display='none'; }
+}
+function showProfile(){
+  var n = document.getElementById('settingUserName');
+  alert('Profile - ' + (n ? n.innerText : 'User'));
+}
+function editProfile(){ alert('Edit - Photo / Naam badlo'); }
+function toggleDark(){ document.body.classList.toggle('dark'); }
+function showQuality(){ alert('Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p'); }
+function toggleAutoplay(){ alert('Autoplay On / Off'); }
+function showNotificationSetting(){ alert('Notification - All / Personalized / None'); }
+function showDownloads(){ alert('Downloads / Offline Videos'); }
+function showHistory(){ alert('Watch History'); }
+function showPrivacy(){ alert('Privacy - Private / Public'); }
+function showParental(){ alert('Parental Control / Restricted Mode'); }
+function clearCache(){ alert('Cache Clear ho gaya'); }
+function clearHistory(){ alert('History Clear ho gayi'); }
+function showHelp(){ alert('Help / Feedback'); }
+function doLogout(){
+  if(confirm('Logout karna hai?')){
+    localStorage.removeItem('bharatflix_user');
+    location.reload();
+  }
+}
+
+// 107 LANGUAGE
+document.addEventListener('DOMContentLoaded', function(){
+  var langSelect = document.getElementById('langSelect');
+  if(!langSelect) return;
+  var saved = localStorage.getItem('bharatflix_lang');
+  if(saved){ langSelect.value = saved; }
+  langSelect.onchange = function(){
+    var lang = this.value;
+    localStorage.setItem('bharatflix_lang', lang);
+    var combo = document.querySelector('.goog-te-combo');
+    if(combo){
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    } else {
+      location.reload();
+    }
+  };
+});
 </script>
 <!-- ===== SETTING SCRIPT END ===== -->
 
@@ -1582,10 +1602,12 @@ if(langSelect){
 <div id="google_translate_element" style="display:none;"></div>
 <script>
 function googleTranslateElementInit(){
-  new google.translate.TranslateElement({pageLanguage:'hi', includedLanguages:'hi,en,bn,te,mr,ta,ur,gu,kn,ml,pa,as,or,ne,sa,es,fr,de,it,pt,ru,ja,ko,zh,ar,fa,tr,nl,sv,pl,th,vi,id,ms,fil,uk,cs,da,fi,no,el,he,hu,ro,bg,hr,sr,sk,sl,et,lv,lt,am,sw,ha,yo,ig,zu,xh,so,my,km,lo,si,ka,hy,az,kk,uz,ky,tg,tk,mn,ps,kur,alb,mac,bel,ice', autoDisplay:false}, 'google_translate_element');
+  new google.translate.TranslateElement({
+    pageLanguage:'hi',
+    includedLanguages:'hi,en,bn,te,mr,ta,ur,gu,kn,ml,pa,as,or,ne,sa,es,fr,de,it,pt,ru,ja,ko,zh-CN,ar,fa,tr,nl,sv,pl,th,vi,id,ms,tl,uk,cs,da,fi,no,el,he,hu,ro,bg,hr,sr,sk,sl,et,lv,lt,am,sw,ha,yo,ig,zu,xh,so,my,km,lo,si,ka,hy,az,kk,uz,ky,tg,tk,mn,ps,ku,sq,mk,be,is,ga,cy,eu,ca,gl,mt,lb,af,jw,su,ceb,haw,hmn,la,mi,sm,sn,st,ny,mg,eo,fy,gd,yi,sd,bo,dz',
+    autoDisplay:false
+  }, 'google_translate_element');
 }
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <!-- ===== 107 TRANSLATE END ===== -->
-
-  
