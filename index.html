@@ -279,141 +279,139 @@
 </div>
 <!-- ===== PROFILE BODY CODE - FINAL END ===== -->
 
-<!-- ===== 6. SETTING BOX - CHHIPA RAHEGA, SETTING BUTTON DABANE PAR HI KHULEGA ===== -->
-<div class="setting-box" id="settingBox" style="display:none;">
-  <div onclick="closeSetting()" style="text-align:left;padding:10px;font-size:20px;">⬅️ Back</div>
-  <b class="box-title">Settings</b>
-  <div class="setting-item" onclick="showProfile()">
-    <img src="https://bharatflix.github.io/bharat-flix/apk-icon.png" width="36" height="36">
-    <div><b id="settingUserName">User</b><br><span>View Profile</span> <span onclick="editProfile()">✏️ Edit</span></div>
+<!-- ===== SETTING BOX - FINAL 107 LANGUAGE ===== -->
+<div id="settingBox" style="display:none;position:fixed;top:0;right:0;width:100%;max-width:380px;height:100%;background:#fff;z-index:9999;overflow-y:auto;padding:12px;box-sizing:border-box;">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <b style="font-size:19px;">⚙️ Settings</b>
+    <button onclick="closeSetting()" style="font-size:22px;border:none;background:none;cursor:pointer;">✕</button>
   </div>
-  <div class="setting-item">
-    <select id="langSelect">
-<option value="hi">1. Hindi</option>
-<option value="en">2. English</option>
-<option value="bn">3. Bengali</option>
-<option value="te">4. Telugu</option>
-<option value="mr">5. Marathi</option>
-<option value="ta">6. Tamil</option>
-<option value="ur">7. Urdu</option>
-<option value="gu">8. Gujarati</option>
-<option value="kn">9. Kannada</option>
-<option value="ml">10. Malayalam</option>
-<option value="pa">11. Punjabi</option>
-<option value="as">12. Assamese</option>
-<option value="or">13. Odia</option>
-<option value="ne">14. Nepali</option>
-<option value="sa">15. Sanskrit</option>
-<option value="es">16. Spanish</option>
-<option value="fr">17. French</option>
-<option value="de">18. German</option>
-<option value="it">19. Italian</option>
-<option value="pt">20. Portuguese</option>
-<option value="ru">21. Russian</option>
-<option value="ja">22. Japanese</option>
-<option value="ko">23. Korean</option>
-<option value="zh-CN">24. Chinese</option>
-<option value="ar">25. Arabic</option>
-<option value="fa">26. Persian</option>
-<option value="tr">27. Turkish</option>
-<option value="nl">28. Dutch</option>
-<option value="sv">29. Swedish</option>
-<option value="pl">30. Polish</option>
-<option value="th">31. Thai</option>
-<option value="vi">32. Vietnamese</option>
-<option value="id">33. Indonesian</option>
-<option value="ms">34. Malay</option>
-<option value="tl">35. Filipino</option>
-<option value="uk">36. Ukrainian</option>
-<option value="cs">37. Czech</option>
-<option value="da">38. Danish</option>
-<option value="fi">39. Finnish</option>
-<option value="no">40. Norwegian</option>
-<option value="el">41. Greek</option>
-<option value="he">42. Hebrew</option>
-<option value="hu">43. Hungarian</option>
-<option value="ro">44. Romanian</option>
-<option value="bg">45. Bulgarian</option>
-<option value="hr">46. Croatian</option>
-<option value="sr">47. Serbian</option>
-<option value="sk">48. Slovak</option>
-<option value="sl">49. Slovenian</option>
-<option value="et">50. Estonian</option>
-<option value="lv">51. Latvian</option>
-<option value="lt">52. Lithuanian</option>
-<option value="am">53. Amharic</option>
-<option value="sw">54. Swahili</option>
-<option value="ha">55. Hausa</option>
-<option value="yo">56. Yoruba</option>
-<option value="ig">57. Igbo</option>
-<option value="zu">58. Zulu</option>
-<option value="xh">59. Xhosa</option>
-<option value="so">60. Somali</option>
-<option value="my">61. Burmese</option>
-<option value="km">62. Khmer</option>
-<option value="lo">63. Lao</option>
-<option value="si">64. Sinhala</option>
-<option value="ka">65. Georgian</option>
-<option value="hy">66. Armenian</option>
-<option value="az">67. Azerbaijani</option>
-<option value="kk">68. Kazakh</option>
-<option value="uz">69. Uzbek</option>
-<option value="ky">70. Kyrgyz</option>
-<option value="tg">71. Tajik</option>
-<option value="tk">72. Turkmen</option>
-<option value="mn">73. Mongolian</option>
-<option value="ps">74. Pashto</option>
-<option value="ku">75. Kurdish</option>
-<option value="sq">76. Albanian</option>
-<option value="mk">77. Macedonian</option>
-<option value="be">78. Belarusian</option>
-<option value="is">79. Icelandic</option>
-<option value="ga">80. Irish</option>
-<option value="cy">81. Welsh</option>
-<option value="eu">82. Basque</option>
-<option value="ca">83. Catalan</option>
-<option value="gl">84. Galician</option>
-<option value="mt">85. Maltese</option>
-<option value="lb">86. Luxembourgish</option>
-<option value="af">87. Afrikaans</option>
-<option value="jw">88. Javanese</option>
-<option value="su">89. Sundanese</option>
-<option value="ceb">90. Cebuano</option>
-<option value="haw">91. Hawaiian</option>
-<option value="hmn">92. Hmong</option>
-<option value="la">93. Latin</option>
-<option value="mi">94. Maori</option>
-<option value="sm">95. Samoan</option>
-<option value="sn">96. Shona</option>
-<option value="st">97. Sesotho</option>
-<option value="ny">98. Chichewa</option>
-<option value="mg">99. Malagasy</option>
-<option value="eo">100. Esperanto</option>
-<option value="fy">101. Frisian</option>
-<option value="gd">102. Scots Gaelic</option>
-<option value="yi">103. Yiddish</option>
-<option value="yo">104. Yoruba 2</option>
-<option value="sd">105. Sindhi</option>
-<option value="bo">106. Tibetan</option>
-<option value="dz">107. Dzongkha</option>
-</select>
-    <select id="langSelect"><option value="hi">1. Hindi</option><option value="en">2. English</option><!-- 3 से 107 तक आपकी वही List --></select>
-    <div>Ek Chuno, Pura App Usi Bhasha Me Badlega</div>
-  </div>
-  <div class="setting-item" onclick="toggleDark()">🌙 Dark Mode</div>
-  <div class="setting-item" onclick="showQuality()">📺 Video Quality</div>
-  <div class="setting-item" onclick="toggleAutoplay()">▶️ Autoplay</div>
-  <div class="setting-item" onclick="showNotificationSetting()">🔔 Notification</div>
-  <div class="setting-item" onclick="showDownloads()">⬇️ Downloads</div>
-  <div class="setting-item" onclick="showHistory()">📜 Watch History</div>
-  <div class="setting-item" onclick="showPrivacy()">🔒 Privacy</div>
-  <div class="setting-item" onclick="showParental()">👨‍👩‍👧 Parental Control</div>
-  <div class="setting-item" onclick="clearCache()">📊 Clear Cache</div>
-  <div class="setting-item" onclick="clearHistory()">🗑️ Clear History</div>
-  <div class="setting-item">ℹ️ About BharatFlix v1.0</div>
-  <div class="setting-item" onclick="showHelp()">❓ Help</div>
-  <div class="setting-item" onclick="doLogout()">🚪 Logout</div>
+  <hr>
+  <div onclick="showProfile()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">👤 <b id="settingUserName">My Profile</b> - Profile Dekho</div>
+  <div onclick="editProfile()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">✏️ Edit Profile - Photo / Naam Badlo</div>
+  <div onclick="toggleDark()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🌙 Dark Mode On / Off</div>
+  <div onclick="showQuality()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🎞️ Video Quality - Auto / 1080p / 720p</div>
+  <div onclick="toggleAutoplay()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">▶️ Autoplay On / Off</div>
+  <div onclick="showNotificationSetting()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🔔 Notification - All / Personalized / None</div>
+  <div onclick="showDownloads()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">⬇️ Downloads / Offline Videos</div>
+  <div onclick="showHistory()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🕒 Watch History</div>
+  <div onclick="showPrivacy()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🔒 Privacy - Private / Public</div>
+  <div onclick="showParental()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">👨‍👩‍👧 Parental Control / Restricted Mode</div>
+  <div onclick="clearCache()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🧹 Cache Clear Karo</div>
+  <div onclick="clearHistory()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">🗑️ History Clear Karo</div>
+  <div onclick="showHelp()" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;">❓ Help / Feedback</div>
+  <div onclick="doLogout()" style="padding:12px;color:red;cursor:pointer;">🚪 Logout</div>
+  <br>
+  <label>🌐 Language - 107 Bhasha</label><br>
+  <select id="langSelect" style="width:100%;padding:10px;margin-top:6px;">
+    <option value="hi">Hindi - हिन्दी</option>
+    <option value="en">English</option>
+    <option value="bn">Bengali - বাংলা</option>
+    <option value="te">Telugu - తెలుగు</option>
+    <option value="mr">Marathi - मराठी</option>
+    <option value="ta">Tamil - தமிழ்</option>
+    <option value="ur">Urdu - اردو</option>
+    <option value="gu">Gujarati - ગુજરાતી</option>
+    <option value="kn">Kannada - ಕನ್ನಡ</option>
+    <option value="ml">Malayalam - മലയാളം</option>
+    <option value="pa">Punjabi - ਪੰਜਾਬੀ</option>
+    <option value="as">Assamese - অসমীয়া</option>
+    <option value="or">Odia - ଓଡ଼ିଆ</option>
+    <option value="ne">Nepali - नेपाली</option>
+    <option value="sa">Sanskrit - संस्कृत</option>
+    <option value="es">Spanish - Español</option>
+    <option value="fr">French - Français</option>
+    <option value="de">German - Deutsch</option>
+    <option value="it">Italian - Italiano</option>
+    <option value="pt">Portuguese - Português</option>
+    <option value="ru">Russian - Русский</option>
+    <option value="ja">Japanese - 日本語</option>
+    <option value="ko">Korean - 한국어</option>
+    <option value="zh-CN">Chinese - 中文</option>
+    <option value="ar">Arabic - العربية</option>
+    <option value="fa">Persian - فارسی</option>
+    <option value="tr">Turkish - Türkçe</option>
+    <option value="nl">Dutch - Nederlands</option>
+    <option value="sv">Swedish - Svenska</option>
+    <option value="pl">Polish - Polski</option>
+    <option value="th">Thai - ไทย</option>
+    <option value="vi">Vietnamese - Tiếng Việt</option>
+    <option value="id">Indonesian - Bahasa Indonesia</option>
+    <option value="ms">Malay - Bahasa Melayu</option>
+    <option value="tl">Filipino - Filipino</option>
+    <option value="uk">Ukrainian - Українська</option>
+    <option value="cs">Czech - Čeština</option>
+    <option value="da">Danish - Dansk</option>
+    <option value="fi">Finnish - Suomi</option>
+    <option value="no">Norwegian - Norsk</option>
+    <option value="el">Greek - Ελληνικά</option>
+    <option value="he">Hebrew - עברית</option>
+    <option value="hu">Hungarian - Magyar</option>
+    <option value="ro">Romanian - Română</option>
+    <option value="bg">Bulgarian - Български</option>
+    <option value="hr">Croatian - Hrvatski</option>
+    <option value="sr">Serbian - Српски</option>
+    <option value="sk">Slovak - Slovenčina</option>
+    <option value="sl">Slovenian - Slovenščina</option>
+    <option value="et">Estonian - Eesti</option>
+    <option value="lv">Latvian - Latviešu</option>
+    <option value="lt">Lithuanian - Lietuvių</option>
+    <option value="am">Amharic - አማርኛ</option>
+    <option value="sw">Swahili - Kiswahili</option>
+    <option value="ha">Hausa - Hausa</option>
+    <option value="yo">Yoruba - Yorùbá</option>
+    <option value="ig">Igbo - Igbo</option>
+    <option value="zu">Zulu - isiZulu</option>
+    <option value="xh">Xhosa - isiXhosa</option>
+    <option value="so">Somali - Soomaali</option>
+    <option value="my">Myanmar - မြန်မာ</option>
+    <option value="km">Khmer - ខ្មែរ</option>
+    <option value="lo">Lao - ລາວ</option>
+    <option value="si">Sinhala - සිංහල</option>
+    <option value="ka">Georgian - ქართული</option>
+    <option value="hy">Armenian - Հայերեն</option>
+    <option value="az">Azerbaijani - Azərbaycan</option>
+    <option value="kk">Kazakh - Қазақша</option>
+    <option value="uz">Uzbek - O'zbek</option>
+    <option value="ky">Kyrgyz - Кыргызча</option>
+    <option value="tg">Tajik - Тоҷикӣ</option>
+    <option value="tk">Turkmen - Türkmen</option>
+    <option value="mn">Mongolian - Монгол</option>
+    <option value="ps">Pashto - پښتو</option>
+    <option value="ku">Kurdish - Kurdî</option>
+    <option value="sq">Albanian - Shqip</option>
+    <option value="mk">Macedonian - Македонски</option>
+    <option value="be">Belarusian - Беларуская</option>
+    <option value="is">Icelandic - Íslenska</option>
+    <option value="ga">Irish - Gaeilge</option>
+    <option value="cy">Welsh - Cymraeg</option>
+    <option value="eu">Basque - Euskara</option>
+    <option value="ca">Catalan - Català</option>
+    <option value="gl">Galician - Galego</option>
+    <option value="mt">Maltese - Malti</option>
+    <option value="lb">Luxembourgish - Lëtzebuergesch</option>
+    <option value="af">Afrikaans - Afrikaans</option>
+    <option value="jw">Javanese - Basa Jawa</option>
+    <option value="su">Sundanese - Basa Sunda</option>
+    <option value="ceb">Cebuano - Bisaya</option>
+    <option value="haw">Hawaiian - ʻŌlelo Hawaiʻi</option>
+    <option value="hmn">Hmong - Hmoob</option>
+    <option value="la">Latin - Latina</option>
+    <option value="mi">Maori - Te Reo Māori</option>
+    <option value="sm">Samoan - Gagana Samoa</option>
+    <option value="sn">Shona - ChiShona</option>
+    <option value="st">Sesotho - Sesotho</option>
+    <option value="ny">Chichewa - Chichewa</option>
+    <option value="mg">Malagasy - Malagasy</option>
+    <option value="eo">Esperanto - Esperanto</option>
+    <option value="fy">Frisian - Frysk</option>
+    <option value="gd">Scottish Gaelic - Gàidhlig</option>
+    <option value="yi">Yiddish - ייִדיש</option>
+    <option value="sd">Sindhi - سنڌي</option>
+    <option value="bo">Tibetan - བོད་སྐད</option>
+    <option value="dz">Dzongkha - རྫོང་ཁ</option>
+  </select>
 </div>
+<!-- ===== SETTING BOX END ===== -->
 
 <!-- ===== 7. CATEGORY - YE DIKHEGA ===== -->
 <div class="category-bar">
