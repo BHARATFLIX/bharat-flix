@@ -1585,29 +1585,22 @@ function closeSetting(){
   var box = document.getElementById('settingBox');
   if(box){ box.style.display='none'; }
 }
-function showProfile(){
-  var n = document.getElementById('settingUserName');
-  alert('Profile - ' + (n ? n.innerText : 'User'));
-}
-function editProfile(){ alert('Edit - Photo / Naam badlo'); }
-function toggleDark(){ document.body.classList.toggle('dark'); }
-function showQuality(){ alert('Video Quality - Auto / 1080p / 720p / 480p / 360p / 144p'); }
-function toggleAutoplay(){ alert('Autoplay On / Off'); }
-function showNotificationSetting(){ alert('Notification - All / Personalized / None'); }
-function showDownloads(){ alert('Downloads / Offline Videos'); }
-function showHistory(){ alert('Watch History'); }
-function showPrivacy(){ alert('Privacy - Private / Public'); }
-function showParental(){ alert('Parental Control / Restricted Mode'); }
-function clearCache(){ alert('Cache Clear ho gaya'); }
-function clearHistory(){ alert('History Clear ho gayi'); }
-function showHelp(){ alert('Help / Feedback'); }
-function doLogout(){
-  if(confirm('Logout karna hai?')){
-    localStorage.removeItem('bharatflix_user');
-    location.reload();
-  }
-}
-
+function saveSet(k,v){localStorage.setItem('bf_'+k,v);}
+function toggleDark(el){document.body.classList.toggle('dark',el.checked);saveSet('dark',el.checked);}
+function showDownloads(){alert('Downloads: '+(localStorage.getItem('bf_downloads')||'Koi video download nahi hai'));}
+function showHistory(){alert('History: '+(localStorage.getItem('bf_history')||'Koi history nahi hai'));}
+function clearCache(){Object.keys(localStorage).filter(k=>k.startsWith('bf_cache')).forEach(k=>localStorage.removeItem(k));alert('Cache Clear ho gaya');}
+function clearHistory(){localStorage.removeItem('bf_history');alert('History Clear ho gayi');}
+function doLogout(){if(confirm('Logout karna hai?')){localStorage.removeItem('bharatflix_user');location.reload();}}
+document.addEventListener('DOMContentLoaded',function(){
+  var d=localStorage.getItem('bf_dark')==='true';
+  document.body.classList.toggle('dark',d);
+  var dt=document.getElementById('darkToggle');if(dt)dt.checked=d;
+  var at=document.getElementById('autoToggle');if(at)at.checked=localStorage.getItem('bf_autoplay')!=='false';
+  var pt=document.getElementById('parentToggle');if(pt)pt.checked=localStorage.getItem('bf_parental')==='true';
+  ['quality','noti','privacy'].forEach(function(k){var e=document.getElementById(k+'Select');var v=localStorage.getItem('bf_'+k);if(e&&v)e.value=v;});
+});
+  
 function applyLang(lang){
   var tries=0;
   var t=setInterval(function(){
