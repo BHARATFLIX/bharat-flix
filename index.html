@@ -1599,25 +1599,30 @@ function doLogout(){
   }
 }
 
-// 107 LANGUAGE + GEAR JODO - SAB ANDAR HAI
-document.addEventListener('DOMContentLoaded', function(){
-  var gBtn = document.getElementById('settingsBtn');
-  if(gBtn){ gBtn.onclick = showSetting; }
-
-  var langSelect = document.getElementById('langSelect');
-  if(!langSelect) return;
-  var saved = localStorage.getItem('bharatflix_lang');
-  if(saved){ langSelect.value = saved; }
-  langSelect.onchange = function(){
-    var lang = this.value;
-    localStorage.setItem('bharatflix_lang', lang);
-    var combo = document.querySelector('.goog-te-combo');
+function applyLang(lang){
+  var tries=0;
+  var t=setInterval(function(){
+    var combo=document.querySelector('.goog-te-combo');
+    tries++;
     if(combo){
-      combo.value = lang;
+      combo.value=lang;
       combo.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
+      clearInterval(t);
     }
+    if(tries>20) clearInterval(t);
+  },500);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var gBtn=document.getElementById('settingsBtn');
+  if(gBtn){gBtn.onclick=showSetting;}
+  var langSelect=document.getElementById('langSelect');
+  if(!langSelect) return;
+  var saved=localStorage.getItem('bharatflix_lang') || 'hi';
+  langSelect.value=saved;
+  if(saved!=='hi') applyLang(saved);
+  langSelect.onchange=function(){
+    localStorage.setItem('bharatflix_lang',this.value);
+    applyLang(this.value);
   };
 });
 </script>
