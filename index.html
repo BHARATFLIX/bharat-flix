@@ -396,17 +396,18 @@
     <option value="bo">Tibetan - བོད་སྐད</option>
     <option value="dz">Dzongkha - རྫོང་ཁ</option>
   </select>
-  <div class="set-row" onclick="showProfile()"><span>👤</span> Profile</div>
-<div class="set-row" onclick="toggleDark()"><span>🌙</span> Dark Mode</div>
-<div class="set-row" onclick="showQuality()"><span>📺</span> Video Quality</div>
-<div class="set-row" onclick="toggleAutoplay()"><span>▶️</span> Autoplay</div>
-<div class="set-row" onclick="showNotificationSetting()"><span>🔔</span> Notifications</div>
+<div class="set-row"><span>👤</span> Profile <b id="settingUserName" style="margin-left:auto">User</b></div>
+<div class="set-row"><span>🌙</span> Dark Mode <input type="checkbox" class="switch" id="darkToggle" onchange="toggleDark(this)"></div>
+<div class="set-row"><span>📺</span> Video Quality <select id="qualitySelect" onchange="saveSet('quality',this.value)"><option>Auto</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option><option>144p</option></select></div>
+<div class="set-row"><span>▶️</span> Autoplay <input type="checkbox" class="switch" id="autoToggle" onchange="saveSet('autoplay',this.checked)"></div>
+<div class="set-row"><span>🔔</span> Notifications <select id="notiSelect" onchange="saveSet('noti',this.value)"><option>All</option><option>Personalized</option><option>None</option></select></div>
 <div class="set-row" onclick="showDownloads()"><span>⬇️</span> Downloads</div>
 <div class="set-row" onclick="showHistory()"><span>⏱️</span> Watch History</div>
-<div class="set-row" onclick="showPrivacy()"><span>🔒</span> Privacy</div>
-<div class="set-row" onclick="showParental()"><span>👨‍👩‍👧</span> Parental Control</div>
+<div class="set-row"><span>🔒</span> Privacy <select id="privacySelect" onchange="saveSet('privacy',this.value)"><option>Private</option><option>Public</option></select></div>
+<div class="set-row"><span>👨‍👩‍👧</span> Restricted Mode <input type="checkbox" class="switch" id="parentToggle" onchange="saveSet('parental',this.checked)"></div>
 <div class="set-row" onclick="clearCache()"><span>🧹</span> Clear Cache</div>
-<div class="set-row" onclick="showHelp()"><span>❓</span> Help / Feedback</div>
+<div class="set-row" onclick="clearHistory()"><span>🗑️</span> Clear History</div>
+<div class="set-row"><span>❓</span> Help / Feedback <a href="mailto:bharatflix.help@gmail.com" style="margin-left:auto">Mail ›</a></div>
 <div class="set-row" onclick="doLogout()"><span>🚪</span> Logout</div>
 </div>
 <!-- ===== SETTING BOX END ===== -->
