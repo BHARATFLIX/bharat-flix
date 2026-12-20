@@ -131,8 +131,7 @@
 
 <!-- ===== 1. TOP ROW - LOGO + BUTTON ===== -->
 <div class="top-row">
-
-  <div class="logo-box">
+  <div class="logo-box notranslate" translate="no">
     <img src="logo.png" alt="BharatFlix Logo" class="logo-img" width="46" height="46">
     <div class="logo-text-box">
       <b class="bharatflix-text" style="font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1;letter-spacing:-0.5px;white-space:nowrap;">
@@ -145,6 +144,13 @@
       </div>
     </div>
   </div>
+  <div class="top-buttons notranslate" translate="no">
+    <button class="icon-btn" id="searchBtn">🔍</button>
+    <button class="icon-btn" id="bellBtn" onclick="openNotif()">🔔<span class="notif-count" id="notifCount">12</span></button>
+    <button class="install-btn" id="installBtn">Install</button>
+    <button class="icon-btn" id="settingBtn" onclick="showSetting()">⚙️</button>
+  </div>
+</div>
 
   <!-- TOP BUTTONS - DURI FIX - INSTALL HATEGA TOH BHI JAGAH RHEGI -->
   <div class="top-buttons">
