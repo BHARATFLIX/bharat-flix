@@ -1581,13 +1581,17 @@ body{top:0 !important;}
 <!-- ===== SETTING SCRIPT START - FINAL ===== -->
 <script>
 function showSetting(){
-  var box = document.getElementById('settingBox');
-  if(box){ box.style.display='block'; }
+  var box=document.getElementById('settingBox');
+  if(box){box.style.display='block';history.pushState({setting:true},'');}
 }
 function closeSetting(){
-  var box = document.getElementById('settingBox');
-  if(box){ box.style.display='none'; }
+  var box=document.getElementById('settingBox');
+  if(box&&box.style.display==='block'){box.style.display='none';}
 }
+window.addEventListener('popstate',function(){
+  var box=document.getElementById('settingBox');
+  if(box&&box.style.display==='block'){box.style.display='none';}
+});
 function saveSet(k,v){localStorage.setItem('bf_'+k,v);}
 function toggleDark(el){document.body.classList.toggle('dark',el.checked);saveSet('dark',el.checked);}
 function showDownloads(){alert('Downloads: '+(localStorage.getItem('bf_downloads')||'Koi video download nahi hai'));}
