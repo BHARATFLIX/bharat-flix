@@ -1653,3 +1653,23 @@ function googleTranslateElementInit(){
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <!-- ===== 107 TRANSLATE END ===== -->
+
+  <!-- ===== CATEGORY SCRIPT START ===== -->
+<script>
+document.querySelectorAll('.cat-btn').forEach(function(btn){
+  btn.onclick=function(){
+    document.querySelectorAll('.cat-btn').forEach(function(b){
+      b.classList.remove('on');
+    });
+    btn.classList.add('on');
+    var cat=btn.dataset.cat.toLowerCase();
+    document.querySelectorAll('[data-category],.video-card,.card,.video-item').forEach(function(card){
+      var c=(card.dataset.category||card.textContent||'').toLowerCase();
+      card.style.display=(cat==='all'||c.includes(cat))?'':'none';
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+</script>
+<!-- ===== CATEGORY SCRIPT END ===== -->
+  
