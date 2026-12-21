@@ -514,53 +514,93 @@ function closeShort(){
 <!-- ===== SHORTS END ===== -->
   
   <!-- ===== LIVE SECTION - VIDEO सूची - FINAL ===== -->
-
-<h4 style="margin:16px 0 8px;">🔴 Live Now</h4>
-<div style="display:flex;gap:10px;overflow-x:auto;">
-
-<!-- Live Column 1 - 200px - Long Video जैसा -->
-<div style="min-width:200px;">
-<div style="width:200px;height:112px;background:black;border-radius:10px;position:relative;">
+  <!-- ===== LIVE START ===== -->
+<h4 style="margin:16px 10px 8px;">🔴 Live Now</h4>
+<button onclick="openLiveCamera()" style="margin:0 10px 10px;background:red;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-size:15px;font-weight:bold;cursor:pointer;">🔴 Go Live - Camera से</button>
+<div style="display:flex;gap:10px;overflow-x:auto;padding:0 10px;">
+<div onclick="playLive('Live 1 - Bhakti Live 🙏')" style="min-width:200px;cursor:pointer;">
+<div style="width:200px;height:112px;border-radius:10px;position:relative;overflow:hidden;">
+<img src="https://picsum.photos/seed/live1/400/225" style="width:100%;height:100%;object-fit:cover;">
 <span style="position:absolute;top:6px;left:6px;background:red;color:white;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:bold;">● LIVE</span>
-<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ Watching</span>
+<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ 1.2K Watching</span>
 </div>
-<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 1</p>
-<p style="font-size:12px;color:#555;margin:2px 0 0;">👁️ Total | आज | कल</p>
+<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 1 - Bhakti Live 🙏</p>
+<p style="font-size:12px;color:#555;margin:2px 0 0;">BharatFlix • 1.2K Watching</p>
 </div>
-
-<!-- Live Column 2 - 200px - Long Video जैसा -->
-<div style="min-width:200px;">
-<div style="width:200px;height:112px;background:black;border-radius:10px;position:relative;">
+<div onclick="playLive('Live 2 - News Live 📰')" style="min-width:200px;cursor:pointer;">
+<div style="width:200px;height:112px;border-radius:10px;position:relative;overflow:hidden;">
+<img src="https://picsum.photos/seed/live2/400/225" style="width:100%;height:100%;object-fit:cover;">
 <span style="position:absolute;top:6px;left:6px;background:red;color:white;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:bold;">● LIVE</span>
-<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ Watching</span>
+<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ 856 Watching</span>
 </div>
-<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 2</p>
-<p style="font-size:12px;color:#555;margin:2px 0 0;">👁️ Total | आज | कल</p>
+<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 2 - News Live 📰</p>
+<p style="font-size:12px;color:#555;margin:2px 0 0;">BharatFlix • 856 Watching</p>
 </div>
-
-<!-- Live Column 3 - 200px - Long Video जैसा -->
-<div style="min-width:200px;">
-<div style="width:200px;height:112px;background:black;border-radius:10px;position:relative;">
+<div onclick="playLive('Live 3 - Cricket Live 🏏')" style="min-width:200px;cursor:pointer;">
+<div style="width:200px;height:112px;border-radius:10px;position:relative;overflow:hidden;">
+<img src="https://picsum.photos/seed/live3/400/225" style="width:100%;height:100%;object-fit:cover;">
 <span style="position:absolute;top:6px;left:6px;background:red;color:white;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:bold;">● LIVE</span>
-<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ Watching</span>
+<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ 5.4K Watching</span>
 </div>
-<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 3</p>
-<p style="font-size:12px;color:#555;margin:2px 0 0;">👁️ Total | आज | कल</p>
+<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 3 - Cricket Live 🏏</p>
+<p style="font-size:12px;color:#555;margin:2px 0 0;">BharatFlix • 5.4K Watching</p>
 </div>
-
-<!-- Live Column 4 - 200px - Long Video जैसा -->
-<div style="min-width:200px;">
-<div style="width:200px;height:112px;background:black;border-radius:10px;position:relative;">
-<span style="position:absolute;top:6px;left:6px;background:red;color:white;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:bold;">● LIVE</span>
-<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.6);color:white;padding:3px 7px;border-radius:5px;font-size:11px;">👁️ Watching</span>
-</div>
-<p style="font-size:13px;font-weight:bold;margin:6px 0 0;">Live 4</p>
-<p style="font-size:12px;color:#555;margin:2px 0 0;">👁️ Total | आज | कल</p>
 </div>
 
+<div id="livePlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:99999;">
+<video id="liveVideo" autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>
+<span style="position:absolute;top:14px;left:14px;background:red;color:#fff;padding:5px 10px;border-radius:6px;font-weight:bold;">● LIVE</span>
+<span id="liveViewers" style="position:absolute;top:14px;left:110px;background:rgba(0,0,0,.6);color:#fff;padding:5px 10px;border-radius:6px;">👁️ 0</span>
+<button onclick="closeLive()" style="position:absolute;top:14px;right:14px;background:rgba(0,0,0,.6);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:20px;">✕</button>
+<b id="liveTitle" style="position:absolute;left:14px;bottom:90px;color:#fff;"></b>
+<div id="liveChat" style="position:absolute;left:14px;bottom:130px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;"></div>
+<button id="endLiveBtn" onclick="closeLive()" style="display:none;position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:red;color:#fff;border:none;padding:12px 26px;border-radius:24px;font-size:16px;font-weight:bold;">⏹ End Live</button>
 </div>
-<!-- ===== LIVE सूची - FINAL END ===== -->
 
+<script>
+var liveStream=null,liveTimer=null,viewers=0;
+var chats=['🙏 Jai Ho!','🔥 Super Live','❤️ Bahut Badhiya','👍 Like Kar Diya','🇮🇳 Bharat Mata Ki Jai'];
+function startLiveUI(title){
+  document.getElementById('livePlayer').style.display='block';
+  document.getElementById('liveTitle').textContent=title;
+  viewers=Math.floor(Math.random()*900)+100;
+  clearInterval(liveTimer);
+  liveTimer=setInterval(function(){
+    viewers+=Math.floor(Math.random()*21)-5;
+    document.getElementById('liveViewers').textContent='👁️ '+viewers;
+    document.getElementById('liveChat').innerHTML=chats[Math.floor(Math.random()*chats.length)];
+  },2000);
+}
+function playLive(title){
+  startLiveUI(title);
+  document.getElementById('endLiveBtn').style.display='none';
+  var v=document.getElementById('liveVideo');
+  v.srcObject=null;v.muted=false;v.controls=true;
+  v.src='https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+  v.play();
+}
+async function openLiveCamera(){
+  try{
+    liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
+    startLiveUI('🔴 Meri Live - BharatFlix');
+    document.getElementById('endLiveBtn').style.display='block';
+    var v=document.getElementById('liveVideo');
+    v.src='';v.controls=false;v.muted=true;
+    v.srcObject=liveStream;
+    v.play();
+  }catch(e){
+    alert('Camera ki permission do, tabhi Live chalegi');
+  }
+}
+function closeLive(){
+  clearInterval(liveTimer);
+  var v=document.getElementById('liveVideo');
+  v.pause();v.src='';v.srcObject=null;
+  if(liveStream){liveStream.getTracks().forEach(function(t){t.stop();});liveStream=null;}
+  document.getElementById('livePlayer').style.display='none';
+}
+</script>
+<!-- ===== LIVE END ===== -->
 <!-- ===== LONG VIDEO LIST - 6 - Size 200px ===== -->
 <h3 style="padding:0 10px;margin-top:16px;">🎬 Long Videos</h3>
 <div style="padding:0 10px 80px;">
