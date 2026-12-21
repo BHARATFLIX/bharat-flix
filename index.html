@@ -1627,7 +1627,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!langSelect) return;
   var saved=localStorage.getItem('bharatflix_lang') || 'hi';
   langSelect.value=saved;
-  if(saved!=='hi') applyLang(saved);
+if(saved!=='hi'){applyLang(saved);}else{document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';}
   langSelect.onchange=function(){
     localStorage.setItem('bharatflix_lang',this.value);
     applyLang(this.value);
