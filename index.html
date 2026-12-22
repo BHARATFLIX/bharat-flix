@@ -934,6 +934,78 @@ if(donoPlayer.length>1){
 
 </div>
 <!-- ===== BOTTOM END ===== -->
+
+<!-- ===== BOTTOM KAAM FIX - BharatFlix ===== -->
+<div id="uploadMenu" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100001;font-family:sans-serif;">
+<div style="background:#fff;position:absolute;left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding:18px;">
+<b style="font-size:17px;">Banao - BharatFlix</b>
+<div onclick="uploadChuno('video')" style="display:flex;gap:14px;align-items:center;padding:15px 0;font-size:16px;"><span style="background:#f2f2f2;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🎬</span>Video Upload Karo</div>
+<div onclick="uploadChuno('short')" style="display:flex;gap:14px;align-items:center;padding:15px 0;font-size:16px;"><span style="background:#f2f2f2;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;">⚡</span>Short Banao</div>
+<div onclick="uploadChuno('live')" style="display:flex;gap:14px;align-items:center;padding:15px 0;font-size:16px;"><span style="background:#ffe5e5;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🔴</span>Go Live - Camera Se</div>
+<button onclick="document.getElementById('uploadMenu').style.display='none'" style="width:100%;padding:12px;border:none;border-radius:20px;background:#eee;font-weight:bold;">Band Karo</button>
+</div></div>
+<input id="uploadFile" type="file" accept="video/*" style="display:none;">
+
+<script>
+var bottomBtns=document.querySelectorAll('body > div[style*="position:fixed;bottom:6px"] > div');
+function bandSab(){
+  if(window.closeShort)closeShort();
+  if(window.closeLive)closeLive();
+  if(window.closeLong)closeLong();
+}
+if(bottomBtns.length>=5){
+  bottomBtns[0].onclick=function(){bandSab();window.scrollTo({top:0,behavior:'smooth'});};
+  bottomBtns[1].onclick=function(){playShort(0);};
+  bottomBtns[2].onclick=function(){document.getElementById('uploadMenu').style.display='block';};
+  bottomBtns[3].onclick=function(){alert('📺 Subscription\n\n@BharatFlix\nJinhe Subscribe kiya, unki Video yahan aayegi');};
+  bottomBtns[4].onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHistory\nSave Ki Hui\nDownload');};
+  bottomBtns.forEach(function(b){b.style.cursor='pointer';});
+}
+var uploadType='video';
+function uploadChuno(t){
+  document.getElementById('uploadMenu').style.display='none';
+  if(t=='live'){openLiveCamera();return;}
+  uploadType=t;
+  document.getElementById('uploadFile').click();
+}
+document.getElementById('uploadFile').onchange=function(){
+  if(!this.files[0])return;
+  var url=URL.createObjectURL(this.files[0]);
+  var naam=prompt('Video ka naam likho','Meri Video - BharatFlix');
+  if(uploadType=='short'){
+    shorts.unshift({t:naam||'Mera Short',img:'https://picsum.photos/seed/meri/400/700',v:url});
+    playShort(0);
+  }else{
+    openLong(url,naam||'Meri Video - BharatFlix');
+  }
+};
+</script>
+<!-- ===== BOTTOM KAAM END ===== -->
+
+  <!-- ===== BOTTOM PAKKA FIX - BharatFlix ===== -->
+<script>
+function bottomDhoondo(naam){
+  var sab=document.querySelectorAll('div');
+  for(var i=0;i<sab.length;i++){
+    if(sab[i].children.length==2 && sab[i].textContent.trim().endsWith(naam)){
+      return sab[i];
+    }
+  }
+  return null;
+}
+var bHome=bottomDhoondo('Home');
+var bShorts=bottomDhoondo('Shorts');
+var bUpload=bottomDhoondo('Upload');
+var bSub=bottomDhoondo('Subscription');
+var bYou=bottomDhoondo('You');
+if(bHome)bHome.onclick=function(){bandSab();window.scrollTo({top:0,behavior:'smooth'});};
+if(bShorts)bShorts.onclick=function(){playShort(0);};
+if(bUpload)bUpload.onclick=function(){document.getElementById('uploadMenu').style.display='block';};
+if(bSub)bSub.onclick=function(){alert('📺 Subscription\n\n@BharatFlix\nSubscribe walo ki Video yahan aayegi');};
+if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHistory\nSave Ki Hui\nDownload');};
+[bHome,bShorts,bUpload,bSub,bYou].forEach(function(b){if(b)b.style.cursor='pointer';});
+</script>
+<!-- ===== BOTTOM PAKKA END ===== -->
   
 <!-- ===== CHANNEL FORM START - BINA SCRIPT KE - BODY ME CHHIPA HUA ===== -->
 <div style="display:none;">
