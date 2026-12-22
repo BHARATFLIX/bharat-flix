@@ -446,73 +446,83 @@ document.getElementById('skipAdBtn').onclick=function(){
 </script>
 <!-- ===== AD COLUMN END ===== -->
   
-<!-- ===== SHORT VIDEO LIST - 6 - Size 190px ===== -->
-<h3 style="padding:0 10px;">🔥 Shorts</h3>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px;">
-<div onclick="playShort(0)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf1/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">Comedy Short 😂</b>
-</div>
-<div onclick="playShort(1)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf2/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">Deshbhakti 🇮🇳</b>
-</div>
-<div onclick="playShort(2)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf3/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">Funny Video 🤣</b>
-</div>
-<div onclick="playShort(3)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf4/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">News Short 📰</b>
-</div>
-<div onclick="playShort(4)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf5/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">Cricket 🏏</b>
-</div>
-<div onclick="playShort(5)" style="background:#f0f0f0;border-radius:10px;overflow:hidden;cursor:pointer;">
-<img src="https://picsum.photos/seed/bf6/400/700" style="width:100%;height:190px;object-fit:cover;display:block;">
-<b style="display:block;padding:6px;font-size:13px;color:black;">Song 🎵</b>
-</div>
+<!-- ===== SHORTS LIST + PLAYER - BharatFlix ===== -->
+<h3 style="padding:0 10px;font-family:sans-serif;">🔥 Shorts</h3>
+<div id="shortList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px;font-family:sans-serif;"></div>
+
+<div id="shortPlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:99999;font-family:sans-serif;">
+<video id="shortVideo" loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+
+<div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+<span onclick="closeShort()" style="background:rgba(0,0,0,.6);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;">✕</span>
+<b>🔥 Shorts</b>
+<span onclick="alert('Search BharatFlix me hai')" style="font-size:22px;">🔍</span>
 </div>
 
-<div id="shortPlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:99999;">
-<video id="shortVideo" loop playsinline controls style="width:100%;height:100%;object-fit:contain;"></video>
-<button onclick="closeShort()" style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:20px;">✕</button>
-<b id="shortTitle" style="position:absolute;left:14px;bottom:70px;color:#fff;font-size:16px;"></b>
-<button onclick="nextShort(-1)" style="position:absolute;right:14px;bottom:150px;background:rgba(255,255,255,.2);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:22px;">⬆</button>
-<button onclick="nextShort(1)" style="position:absolute;right:14px;bottom:90px;background:rgba(255,255,255,.2);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:22px;">⬇</button>
+<div id="bigPlayS" onclick="toggleShort()" style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:60px;color:#fff;">▶</div>
+<div onclick="toggleShort()" style="position:absolute;inset:70px 80px 140px 0;"></div>
+
+<div style="position:absolute;right:10px;bottom:95px;display:flex;flex-direction:column;gap:16px;align-items:center;color:#fff;text-align:center;font-size:12px;">
+<div onclick="likeShort(this)"><div style="background:rgba(255,255,255,.2);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">👍</div><span id="sLike">12K</span></div>
+<div onclick="this.querySelector('div').style.background='#f66'"><div style="background:rgba(255,255,255,.2);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">👎</div>Dislike</div>
+<div onclick="commentShort()"><div style="background:rgba(255,255,255,.2);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">💬</div>1,240</div>
+<div onclick="shareShort()"><div style="background:rgba(255,255,255,.2);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">↗</div>Share</div>
+<div onclick="alert('🙏 Thanks ke liye Payment khata chahiye')"><div style="background:#FFD700;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">🙏</div>Thanks</div>
+<div onclick="reportShort()"><div style="background:rgba(255,255,255,.2);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;">⋮</div></div>
+</div>
+
+<div style="position:absolute;left:14px;right:80px;bottom:28px;color:#fff;">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+<div style="width:34px;height:34px;border-radius:50%;background:#ff6600;display:flex;align-items:center;justify-content:center;font-weight:bold;">B</div>
+<b>@BharatFlix</b>
+<button onclick="this.textContent='Subscribed ✓'" style="border:none;background:#fff;color:#000;padding:7px 13px;border-radius:18px;font-weight:bold;">Subscribe</button>
+</div>
+<b id="shortTitle"></b>
+<div style="font-size:13px;margin-top:5px;">🎵 BharatFlix Original Sound</div>
+</div>
+<div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.35);"><div id="sProgress" style="height:4px;width:0;background:red;"></div></div>
 </div>
 
 <script>
 var shorts=[
- {t:'Comedy Short 😂',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
- {t:'Deshbhakti 🇮🇳',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
- {t:'Funny Video 🤣',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
- {t:'News Short 📰',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
- {t:'Cricket 🏏',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'},
- {t:'Song 🎵',v:'https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4'}
+{t:'Comedy Short 😂',img:'https://picsum.photos/seed/s1/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
+{t:'Deshbhakti 🇮🇳',img:'https://picsum.photos/seed/s2/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
+{t:'Funny Video 🤣',img:'https://picsum.photos/seed/s3/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
+{t:'News Short 📰',img:'https://picsum.photos/seed/s4/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
+{t:'Cricket 🏏',img:'https://picsum.photos/seed/s5/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'},
+{t:'Song 🎵',img:'https://picsum.photos/seed/s6/400/700',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4'}
 ];
-var curShort=0;
+var curShort=0,sv=document.getElementById('shortVideo');
+document.getElementById('shortList').innerHTML=shorts.map(function(s,i){
+return '<div onclick="playShort('+i+')" style="border-radius:12px;overflow:hidden;cursor:pointer;position:relative;">'
++'<img src="'+s.img+'" style="width:100%;height:230px;object-fit:cover;display:block;">'
++'<b style="position:absolute;left:8px;bottom:8px;color:#fff;text-shadow:0 1px 4px #000;font-size:14px;">'+s.t+'</b>'
++'<span style="position:absolute;top:8px;right:10px;color:#fff;font-weight:bold;">⋮</span></div>';
+}).join('');
 function playShort(i){
-  curShort=i;
-  var p=document.getElementById('shortPlayer');
-  var v=document.getElementById('shortVideo');
-  p.style.display='block';
-  document.getElementById('shortTitle').textContent=shorts[i].t;
-  v.src=shorts[i].v;
-  v.play();
+curShort=(i+shorts.length)%shorts.length;
+document.getElementById('shortPlayer').style.display='block';
+document.getElementById('shortTitle').textContent=shorts[curShort].t;
+sv.poster=shorts[curShort].img;sv.src=shorts[curShort].v;sv.load();sv.play();
+document.getElementById('bigPlayS').style.display='none';
 }
-function nextShort(d){
-  playShort((curShort+d+shorts.length)%shorts.length);
-}
-function closeShort(){
-  var v=document.getElementById('shortVideo');
-  v.pause();v.src='';
-  document.getElementById('shortPlayer').style.display='none';
-}
+function toggleShort(){sv.paused?sv.play():sv.pause();document.getElementById('bigPlayS').style.display=sv.paused?'block':'none';}
+function closeShort(){sv.pause();sv.removeAttribute('src');sv.load();document.getElementById('shortPlayer').style.display='none';}
+sv.ontimeupdate=function(){document.getElementById('sProgress').style.width=(sv.duration?sv.currentTime/sv.duration*100:0)+'%';};
+var startY=0;
+document.getElementById('shortPlayer').addEventListener('touchstart',function(e){startY=e.touches[0].clientY;});
+document.getElementById('shortPlayer').addEventListener('touchend',function(e){
+var d=startY-e.changedTouches[0].clientY;
+if(d>60)playShort(curShort+1);
+if(d<-60)playShort(curShort-1);
+});
+function likeShort(e){e.querySelector('div').style.background='#fff';document.getElementById('sLike').textContent='12,001';}
+function commentShort(){var c=prompt('💬 Comment likho - BharatFlix');if(c)alert('Comment jud gaya ✓\n@Aap: '+c);}
+function shareShort(){navigator.share?navigator.share({title:'BharatFlix Shorts',url:location.href}):alert('Link copy ho gaya');}
+function reportShort(){var r=prompt('1 Save\n2 Download\n3 Report');if(r=='1')alert('Save ho gaya ✓');if(r=='2')window.open(sv.src,'_blank');if(r=='3')alert('Report bhej di ✓');}
 </script>
-<!-- ===== SHORTS END ===== -->
-  
+<!-- ===== SHORTS END - BharatFlix ===== -->
+
   <!-- ===== LIVE SECTION - VIDEO सूची - FINAL ===== -->
   <!-- ===== LIVE START ===== -->
 <h4 style="margin:16px 10px 8px;">🔴 Live Now</h4>
