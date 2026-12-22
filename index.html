@@ -523,6 +523,40 @@ function reportShort(){var r=prompt('1 Save\n2 Download\n3 Report');if(r=='1')al
 </script>
 <!-- ===== SHORTS END - BharatFlix ===== -->
 
+<!-- ===== SHORTS VIDEO FIX - BharatFlix ===== -->
+<script>
+shorts=[
+{t:'Comedy Short 😂',img:'https://picsum.photos/seed/s1/400/700',v:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'},
+{t:'Deshbhakti 🇮🇳',img:'https://picsum.photos/seed/s2/400/700',v:'https://www.w3schools.com/howto/rain.mp4'},
+{t:'Funny Video 🤣',img:'https://picsum.photos/seed/s3/400/700',v:'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4'},
+{t:'News Short 📰',img:'https://picsum.photos/seed/s4/400/700',v:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'},
+{t:'Cricket 🏏',img:'https://picsum.photos/seed/s5/400/700',v:'https://www.w3schools.com/howto/rain.mp4'},
+{t:'Song 🎵',img:'https://picsum.photos/seed/s6/400/700',v:'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4'}
+];
+var bp=document.getElementById('bigPlayS');
+bp.style.display='flex';bp.style.width='76px';bp.style.height='76px';
+bp.style.background='rgba(0,0,0,.55)';bp.style.borderRadius='50%';
+bp.style.alignItems='center';bp.style.justifyContent='center';
+bp.style.zIndex='5';bp.textContent='▶';
+sv.addEventListener('playing',function(){bp.style.display='none';});
+sv.addEventListener('pause',function(){bp.style.display='flex';});
+sv.addEventListener('waiting',function(){bp.style.display='flex';bp.textContent='⏳';});
+sv.addEventListener('error',function(){bp.style.display='flex';bp.textContent='▶';},true);
+var oldPlayShort=playShort;
+playShort=function(i){
+  oldPlayShort(i);
+  bp.style.display='flex';bp.textContent='⏳';
+  sv.muted=false;
+  var pr=sv.play();
+  if(pr)pr.catch(function(){bp.style.display='flex';bp.textContent='▶';});
+};
+toggleShort=function(){
+  if(sv.paused){sv.play();}else{sv.pause();}
+};
+bp.onclick=function(e){e.stopPropagation();toggleShort();};
+</script>
+<!-- ===== SHORTS FIX END ===== -->
+  
   <!-- ===== LIVE SECTION - VIDEO सूची - FINAL ===== -->
   <!-- ===== LIVE START ===== -->
 <h4 style="margin:16px 10px 8px;">🔴 Live Now</h4>
