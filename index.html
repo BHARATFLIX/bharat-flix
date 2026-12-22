@@ -1179,6 +1179,165 @@ if(window.bYou){
 
 </div>
 <!-- ===== CHANNEL FORM END - BINA SCRIPT KE ===== -->
+
+  <!-- ===== CHANNEL FORM SCRIPT - BharatFlix ===== -->
+<script>
+var cfBox=null;
+document.querySelectorAll('div').forEach(function(d){
+  if(d.textContent.indexOf('Channel Form - Pura')>-1 && d.children.length<5)cfBox=d;
+});
+var cfWrap=cfBox;
+while(cfWrap && cfWrap.parentElement && cfWrap.parentElement!=document.body)cfWrap=cfWrap.parentElement;
+if(cfWrap){
+  cfWrap.id='channelFormPage';
+  cfWrap.style.cssText='display:none;position:fixed;inset:0;z-index:100004;overflow-y:auto;background:#f9f9f9;';
+}
+var cfInputs=cfWrap?cfWrap.querySelectorAll('input,select,textarea,button'):[];
+var cfNaam=['bannerFile','profileFile','chNameIn','chHandleIn','chDescIn','chCatIn','typePublic','typePrivate','typeUnlisted','chLinkIn','chEmailIn','chMobileIn','dobDin','dobMahina','dobSaal','dobDate','genderGents','genderLadies','genderOther','countryIn','stateIn','districtIn','cityIn','pincodeIn','agreeIn','doneBtn','editBtn'];
+cfInputs.forEach(function(el,i){if(cfNaam[i])el.id=cfNaam[i];});
+if(document.getElementById('dobDate'))document.getElementById('dobDate').style.display='none';
+var saal=document.getElementById('dobSaal');
+if(saal){saal.innerHTML='<option>Saal</option>';for(var y=2026;y>=1940;y--)saal.innerHTML+='<option>'+y+'</option>';}
+function photoPreview(fileId,box){
+  var f=document.getElementById(fileId);
+  if(!f)return;
+  f.onchange=function(){
+    if(!this.files[0])return;
+    var r=new FileReader();
+    r.onload=function(){box.innerHTML='<img src="'+r.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';localStorage.setItem(fileId,r.result);};
+    r.readAsDataURL(this.files[0]);
+  };
+}
+if(cfWrap){
+  photoPreview('bannerFile',cfWrap.querySelectorAll('div')[4]);
+  var profBox=cfWrap.querySelector('div[style*="border-radius:50%"]');
+  if(profBox){
+    var p=localStorage.getItem('bfPhoto');
+    if(p)profBox.innerHTML='<img src="'+p+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+    photoPreview('profileFile',profBox);
+  }
+}
+function channelFormKholo(){
+  var n=localStorage.getItem('bfName')||'';
+  if(n&&document.getElementById('chNameIn')&&!document.getElementById('chNameIn').value){
+    document.getElementById('chNameIn').value=n;
+    document.getElementById('chHandleIn').value='@'+n.replace(/\s+/g,'');
+  }
+  document.getElementById('channelFormPage').style.display='block';
+}
+var done=document.getElementById('doneBtn');
+if(done)done.onclick=function(){
+  var naam=document.getElementById('chNameIn').value.trim();
+  if(!naam){alert('Channel Name likho');return;}
+  if(!document.getElementById('agreeIn').checked){alert('I Agree par tick karo');return;}
+  var data={name:naam,handle:document.getElementById('chHandleIn').value,desc:document.getElementById('chDescIn').value,cat:document.getElementById('chCatIn').value,country:document.getElementById('countryIn').value,state:document.getElementById('stateIn').value,district:document.getElementById('districtIn').value,city:document.getElementById('cityIn').value};
+  localStorage.setItem('bfChannel',JSON.stringify(data));
+  localStorage.setItem('bfName',naam);
+  document.getElementById('channelFormPage').style.display='none';
+  alert('🎉 Channel Ban Gaya\n'+naam+'\n'+data.handle);
+  if(window.channelKholo)channelKholo();
+};
+var edit=document.getElementById('editBtn');
+if(edit)edit.onclick=function(){channelFormKholo();};
+if(window.channelKholo){
+  var puranaChannel=channelKholo;
+  channelKholo=function(){
+    if(localStorage.getItem('bfChannel'))puranaChannel();
+    else channelFormKholo();
+  };
+}
+</script>
+<!-- ===== CHANNEL FORM SCRIPT END ===== -->
+
+  <!-- ===== CHANNEL AUTO FIX - BharatFlix ===== -->
+<script>
+function autoBharo(){
+  var mila={};
+  function dhoondo(o){
+    if(!o||typeof o!='object')return;
+    for(var k in o){
+      var v=o[k];
+      if(typeof v=='string'||typeof v=='number'){
+        if(!mila.email && k.toLowerCase().indexOf('email')>-1)mila.email=v;
+        if(!mila.mobile && (k.toLowerCase().indexOf('mobile')>-1||k.toLowerCase().indexOf('phone')>-1))mila.mobile=v;
+        if(!mila.dob && (k.toLowerCase().indexOf('dob')>-1||k.toLowerCase().indexOf('birth')>-1))mila.dob=v;
+        if(!mila.gender && k.toLowerCase().indexOf('gender')>-1)mila.gender=v;
+      }
+      dhoondo(v);
+    }
+  }
+  for(var i=0;i<localStorage.length;i++){
+    try{dhoondo(JSON.parse(localStorage.getItem(localStorage.key(i))));}catch(e){}
+  }
+  var em=document.getElementById('chEmailIn');
+  var mo=document.getElementById('chMobileIn');
+  if(em&&mila.email&&!em.value)em.value=mila.email;
+  if(mo&&mila.mobile&&!mo.value){mo.value=mila.mobile;mo.readOnly=true;mo.style.background='#f2f2f2';}
+  if(mila.dob){
+    var d=new Date(mila.dob);
+    if(!isNaN(d)){
+      var mahine=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('dobDin').value=String(d.getDate());
+      document.getElementById('dobMahina').value=mahine[d.getMonth()];
+      document.getElementById('dobSaal').value=String(d.getFullYear());
+    }
+  }
+  if(mila.gender){
+    var g=String(mila.gender).toLowerCase();
+    if(g.indexOf('female')>-1||g.indexOf('ladies')>-1||g=='f')document.getElementById('genderLadies').checked=true;
+    else if(g.indexOf('male')>-1||g.indexOf('gents')>-1||g=='m')document.getElementById('genderGents').checked=true;
+    else document.getElementById('genderOther').checked=true;
+  }
+  return mila;
+}
+async function supabaseAuto(){
+  var client=window.supabaseClient||window.sb||window._supabase||window.client;
+  if(client&&client.auth){
+    try{
+      var r=await client.auth.getUser();
+      if(r.data&&r.data.user){
+        localStorage.setItem('bfUser',JSON.stringify(r.data.user));
+      }
+    }catch(e){}
+  }
+  autoBharo();
+}
+var puranaFormKholo=channelFormKholo;
+channelFormKholo=function(){puranaFormKholo();supabaseAuto();};
+supabaseAuto();
+</script>
+<!-- ===== CHANNEL AUTO END ===== -->
+
+  <!-- ===== CREATE CHANNEL BUTTON - BharatFlix ===== -->
+<script>
+function channelButtonLagao(){
+  if(document.getElementById('createChannelBtn'))return;
+  var btn=document.createElement('div');
+  btn.id='createChannelBtn';
+  btn.style.cssText='display:flex;align-items:center;gap:14px;padding:14px 16px;background:white;cursor:pointer;border-bottom:1px solid #f0f0f0;';
+  var bana=localStorage.getItem('bfChannel');
+  btn.innerHTML='<div style="font-size:22px;">📺</div><div style="flex:1;"><div style="font-weight:bold;font-size:15px;">'+(bana?'Your Channel':'Create Channel')+'</div><div style="font-size:12px;color:#666;">'+(bana?'Apna channel dekho':'Apna channel banao')+'</div></div><div style="font-size:18px;color:#999;">›</div>';
+  btn.onclick=function(){
+    if(localStorage.getItem('bfChannel')&&window.channelKholo)channelKholo();
+    else channelFormKholo();
+  };
+  var jagah=null;
+  document.querySelectorAll('div').forEach(function(d){
+    if(!jagah&&d.children.length==0&&d.textContent.trim()=='History')jagah=d;
+  });
+  if(jagah){
+    var line=jagah;
+    while(line.parentElement&&line.parentElement.children.length<3)line=line.parentElement;
+    line.parentElement.insertBefore(btn,line);
+  }else{
+    btn.style.cssText+='position:fixed;left:12px;right:12px;bottom:76px;z-index:100003;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);';
+    document.body.appendChild(btn);
+  }
+}
+channelButtonLagao();
+setInterval(channelButtonLagao,1500);
+</script>
+<!-- ===== CREATE CHANNEL BUTTON END ===== -->
   
 <!-- ===== CHANNEL SETTING - FINAL - BODY ME FANSI RAHEGI - CHHIPA HUA ===== -->
 <div style="display:none;">
