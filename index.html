@@ -1062,6 +1062,46 @@ youButtonPhoto();
 if(window.bYou)bYou.onclick=function(){document.getElementById('youPage').style.display='block';};
 </script>
 <!-- ===== YOU PAGE END ===== -->
+
+<!-- ===== ASLI PROFILE FIX - BharatFlix ===== -->
+<script>
+function profileLagao(photo,naam){
+  if(naam){
+    document.getElementById('youName').textContent=naam;
+    document.getElementById('youId').textContent='@'+naam.replace(/\s+/g,'');
+    localStorage.setItem('bfName',naam);
+  }
+  if(photo){
+    document.getElementById('youPhoto').src=photo;
+    localStorage.setItem('bfPhoto',photo);
+    youButtonPhoto();
+  }
+}
+function andarDhoondo(obj){
+  if(!obj||typeof obj!='object')return;
+  var photo=obj.avatar_url||obj.avatar||obj.photo||obj.photo_url||obj.profile_photo||obj.profilePhoto||obj.image||obj.picture||'';
+  var naam=obj.full_name||obj.name||obj.username||obj.user_name||'';
+  if(photo||naam)profileLagao(photo,naam);
+  for(var k in obj)andarDhoondo(obj[k]);
+}
+for(var i=0;i<localStorage.length;i++){
+  try{andarDhoondo(JSON.parse(localStorage.getItem(localStorage.key(i))));}catch(e){}
+}
+async function supabaseProfile(){
+  var client=window.supabaseClient||window.sb||window._supabase||window.client;
+  if(!client||!client.auth)return;
+  try{
+    var r=await client.auth.getUser();
+    if(r.data&&r.data.user)andarDhoondo(r.data.user);
+  }catch(e){}
+}
+supabaseProfile();
+if(window.bYou){
+  var puranaYou=bYou.onclick;
+  bYou.onclick=function(){supabaseProfile();document.getElementById('youPage').style.display='block';};
+}
+</script>
+<!-- ===== ASLI PROFILE END ===== -->
   
 <!-- ===== CHANNEL FORM START - BINA SCRIPT KE - BODY ME CHHIPA HUA ===== -->
 <div style="display:none;">
