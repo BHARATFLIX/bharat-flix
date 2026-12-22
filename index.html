@@ -671,7 +671,26 @@ function closeLive(){
 }
 </script>
 <!-- ===== LIVE END ===== -->
-  
+
+  <!-- ===== LIVE VIDEO FIX - BharatFlix ===== -->
+<script>
+var liveVideos=[
+'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+'https://www.w3schools.com/howto/rain.mp4',
+'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4'
+];
+var liveNo=0;
+playLive=function(title){
+  startLiveUI(title);
+  document.getElementById('endLiveBtn').style.display='none';
+  var v=document.getElementById('liveVideo');
+  v.srcObject=null;v.muted=false;v.controls=true;v.loop=true;
+  v.src=liveVideos[liveNo%liveVideos.length];
+  liveNo++;
+  v.load();v.play();
+};
+</script>
+<!-- ===== LIVE FIX END ===== -->
 
 <!-- ===== LONG VIDEO START ===== -->
 <h3 style="padding:0 10px;margin-top:16px;">🎬 Long Videos</h3>
