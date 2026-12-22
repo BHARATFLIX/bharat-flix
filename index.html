@@ -556,6 +556,32 @@ toggleShort=function(){
 bp.onclick=function(e){e.stopPropagation();toggleShort();};
 </script>
 <!-- ===== SHORTS FIX END ===== -->
+
+<!-- ===== SHORTS LOOP FIX - BharatFlix ===== -->
+<script>
+sv.loop=true;
+sv.preload='auto';
+sv.addEventListener('ended',function(){
+  sv.currentTime=0;
+  sv.play();
+});
+var oldPlayShort2=playShort;
+playShort=function(i){
+  oldPlayShort2(i);
+  sv.loop=true;
+  var next=shorts[(curShort+1)%shorts.length];
+  var pre=document.createElement('video');
+  pre.preload='auto';
+  pre.src=next.v;
+};
+setInterval(function(){
+  var p=document.getElementById('shortPlayer');
+  if(p.style.display=='block' && sv.paused && sv.readyState>2){
+    sv.play();
+  }
+},1000);
+</script>
+<!-- ===== SHORTS LOOP END ===== -->
   
   <!-- ===== LIVE SECTION - VIDEO सूची - FINAL ===== -->
   <!-- ===== LIVE START ===== -->
