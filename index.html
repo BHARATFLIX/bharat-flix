@@ -886,6 +886,16 @@ function subscribe(){subbed=!subbed;var b=document.getElementById('subBtn');b.te
 function addComment(){var i=document.getElementById('commentInput');if(!i.value)return;document.getElementById('commentList').innerHTML+='<p><b>@Aap</b> '+i.value+'</p>';i.value='';}
 setInterval(function(){var e=document.getElementById('totalViews');e.textContent=(parseInt(e.textContent.replace(/,/g,''))+1).toLocaleString('en-IN');},3000);
 </script>
+
+  <!-- ===== LONG NAAM FIX - BharatFlix ===== -->
+<script>
+var donoPlayer=document.querySelectorAll('#longPlayer');
+if(donoPlayer.length>1){
+  donoPlayer[0].id='oldLongPlayer';
+  donoPlayer[0].style.display='none';
+}
+</script>
+<!-- ===== LONG NAAM END ===== -->
   
 <!-- ===== BOTTOM START ===== -->
 <div style="position:fixed;bottom:6px;left:10px;right:10px;background:white;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;justify-content:space-around;align-items:center;padding:6px 0 5px;z-index:1000;">
