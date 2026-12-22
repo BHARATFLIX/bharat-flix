@@ -1006,6 +1006,62 @@ if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHist
 [bHome,bShorts,bUpload,bSub,bYou].forEach(function(b){if(b)b.style.cursor='pointer';});
 </script>
 <!-- ===== BOTTOM PAKKA END ===== -->
+
+<!-- ===== YOU PAGE FIX - BharatFlix ===== -->
+<div id="youPage" style="display:none;position:fixed;inset:0;background:#fff;z-index:100002;overflow-y:auto;font-family:sans-serif;">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px;">
+<b style="font-size:19px;">You</b>
+<span onclick="document.getElementById('youPage').style.display='none'" style="font-size:24px;">✕</span>
+</div>
+<div style="display:flex;gap:14px;align-items:center;padding:6px 16px;">
+<img id="youPhoto" src="https://picsum.photos/seed/bharatflix/200/200" onclick="document.getElementById('photoFile').click()" style="width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eee;">
+<div>
+<b id="youName" style="font-size:19px;">BharatFlix User</b>
+<p id="youId" style="margin:4px 0;color:#555;font-size:13px;">@BharatFlix</p>
+<span onclick="naamBadlo()" style="font-size:13px;color:#065fd4;">Naam Badlo ›</span>
+</div></div>
+<p style="padding:0 16px;color:#555;font-size:13px;">Photo par dabao, apni Profile Photo lagao</p>
+<input id="photoFile" type="file" accept="image/*" style="display:none;">
+<div style="padding:10px 16px;line-height:3.2;font-size:16px;">
+<div onclick="alert('🎬 Meri Video yahan aayegi')">🎬 &nbsp;Meri Video</div>
+<div onclick="alert('🕘 History yahan aayegi')">🕘 &nbsp;History</div>
+<div onclick="alert('🔖 Save ki hui Video yahan aayegi')">🔖 &nbsp;Save Ki Hui</div>
+<div onclick="alert('⬇️ Download yahan aayega')">⬇️ &nbsp;Download</div>
+<div onclick="alert('👍 Like ki hui Video yahan aayegi')">👍 &nbsp;Like Ki Hui</div>
+</div></div>
+
+<script>
+var savedPhoto=localStorage.getItem('bfPhoto');
+var savedName=localStorage.getItem('bfName');
+if(savedPhoto)document.getElementById('youPhoto').src=savedPhoto;
+if(savedName){document.getElementById('youName').textContent=savedName;document.getElementById('youId').textContent='@'+savedName.replace(/\s+/g,'');}
+document.getElementById('photoFile').onchange=function(){
+  if(!this.files[0])return;
+  var r=new FileReader();
+  r.onload=function(){
+    document.getElementById('youPhoto').src=r.result;
+    localStorage.setItem('bfPhoto',r.result);
+    youButtonPhoto();
+  };
+  r.readAsDataURL(this.files[0]);
+};
+function naamBadlo(){
+  var n=prompt('Apna naam likho',document.getElementById('youName').textContent);
+  if(!n)return;
+  document.getElementById('youName').textContent=n;
+  document.getElementById('youId').textContent='@'+n.replace(/\s+/g,'');
+  localStorage.setItem('bfName',n);
+}
+function youButtonPhoto(){
+  var p=localStorage.getItem('bfPhoto');
+  if(!p||!window.bYou)return;
+  var gol=bYou.children[0];
+  gol.innerHTML='<img src="'+p+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+}
+youButtonPhoto();
+if(window.bYou)bYou.onclick=function(){document.getElementById('youPage').style.display='block';};
+</script>
+<!-- ===== YOU PAGE END ===== -->
   
 <!-- ===== CHANNEL FORM START - BINA SCRIPT KE - BODY ME CHHIPA HUA ===== -->
 <div style="display:none;">
