@@ -876,6 +876,77 @@ function addComment(){var i=document.getElementById('commentInput');if(!i.value)
 upNextBharo();
 </script>
 <!-- ===== LONG PLAYER END ===== -->
+
+<script>
+(function(){
+var d=document.createElement('div');
+d.id='ytWatch';
+d.style.cssText='display:none;position:fixed;inset:0;background:#fff;z-index:999999;overflow-y:auto;font-family:sans-serif';
+d.innerHTML=`
+<div id="ytPlayer" style="position:sticky;top:0;z-index:10;background:#000;width:100%;aspect-ratio:16/9">
+<video id="ytv" playsinline style="width:100%;height:100%;display:block"></video>
+<div id="ytTop" style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px 14px;color:#fff;background:linear-gradient(rgba(0,0,0,.7),transparent);transition:opacity .3s"><span id="ytClose">⌄</span><span id="ytSet">⚙️</span></div>
+<div id="ytCenter" style="position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;gap:45px;color:#fff;font-size:26px;transition:opacity .3s"><span id="ytPrev">⏮</span><span id="ytBig" style="font-size:48px">▶</span><span id="ytNext">⏭</span></div>
+<div id="ytBottom" style="position:absolute;bottom:0;left:0;right:0;padding:4px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .3s">
+<input id="ytSeek" type="range" value="0" min="0" max="100" style="width:100%;accent-color:red;height:3px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;gap:16px;align-items:center"><span id="ytPP">▶</span><span id="ytMute">🔊</span><span id="ytTime" style="font-size:11px">0:00 / 0:00</span></div>
+<span id="ytFull">⛶</span></div></div></div>
+<div style="padding:10px 12px 80px"><b id="ytTitle"></b>
+<p style="font-size:12px;color:#555">1,25,480 views • आज 12,340</p>
+<div style="display:flex;gap:7px;overflow-x:auto;padding:6px 0">
+<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" onclick="this.textContent='👍 12001'">👍 12000</span>
+<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px">👎</span>
+<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" id="ytShare">↗️ Share</span>
+<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" onclick="this.textContent='🔖 Saved ✓'">🔖 Save</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;gap:9px;align-items:center"><div style="width:34px;height:34px;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold">B</div>
+<div><b>@BharatFlix</b><p style="margin:0;font-size:11px;color:#555">1.2M Subscribers</p></div></div>
+<span id="ytSub" style="background:#000;color:#fff;padding:7px 14px;border-radius:18px">Subscribe</span></div>
+<p><b>💬 Comments</b></p><div id="ytComments"><p><b>@Ramesh</b> Bahut badhiya 🔥</p><p><b>@Priya</b> Jai Bharat 🇮🇳</p></div>
+<div style="display:flex;gap:7px"><input id="ytCIn" placeholder="Comment likho..." style="flex:1;padding:8px;border:1px solid #ddd;border-radius:18px">
+<button id="ytCBtn" style="border:none;background:#000;color:#fff;padding:8px 14px;border-radius:18px">Bhejo</button></div>
+<h3>Agli Video</h3><div id="ytNextList"></div></div>`;
+document.body.appendChild(d);
+var v=document.getElementById('ytv');
+var list=[
+{t:'Long 1 - Deshbhakti 🇮🇳',u:'https://www.w3schools.com/html/mov_bbb.mp4',p:'https://picsum.photos/seed/long1/800/450'},
+{t:'Long 2 - Comedy 😂',u:'https://www.w3schools.com/html/movie.mp4',p:'https://picsum.photos/seed/long2/800/450'},
+{t:'Long 3 - News 📰',u:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',p:'https://picsum.photos/seed/long3/800/450'},
+{t:'Long 4 - Song 🎵',u:'https://www.w3schools.com/html/mov_bbb.mp4',p:'https://picsum.photos/seed/long4/800/450'},
+{t:'Long 5 - Cricket 🏏',u:'https://www.w3schools.com/html/movie.mp4',p:'https://picsum.photos/seed/long5/800/450'},
+{t:'Long 6 - Movie 🎬',u:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',p:'https://picsum.photos/seed/long6/800/450'}];
+var ab=0;
+function bharo(){var h='';for(var n=1;n<=18;n++){var i=(ab+n)%list.length;
+h+='<div data-i="'+i+'" style="display:flex;gap:9px;margin-top:12px;cursor:pointer"><img src="'+list[i].p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px"><div><b style="font-size:13px">'+list[i].t+'</b><p style="font-size:11px;color:#555">BharatFlix • 1M Views</p></div></div>';}
+var box=document.getElementById('ytNextList');box.innerHTML=h;
+box.querySelectorAll('div[data-i]').forEach(function(el){el.onclick=function(){chalao(+el.dataset.i);};});}
+function chalao(i){ab=(i+list.length)%list.length;d.style.display='block';d.scrollTop=0;
+v.src=list[ab].u;document.getElementById('ytTitle').textContent=list[ab].t;v.load();v.play();bharo();}
+window.openLong=function(src,title){var i=list.findIndex(function(x){return x.t==title;});chalao(i>=0?i:0);};
+function dikhao(s){['ytCenter','ytTop','ytBottom'].forEach(function(id){document.getElementById(id).style.opacity=s?'1':'0';});}
+function upd(){document.getElementById('ytPP').textContent=v.paused?'▶':'⏸';
+document.getElementById('ytBig').textContent=v.paused?'▶':'⏸';dikhao(v.paused);}
+function pp(){v.paused?v.play():v.pause();}
+document.getElementById('ytBig').onclick=pp;document.getElementById('ytPP').onclick=pp;
+v.onclick=function(){if(v.paused)v.play();else{dikhao(true);setTimeout(function(){if(!v.paused)dikhao(false);},2000);}};
+v.onplay=upd;v.onpause=upd;v.onended=function(){chalao(ab+1);};
+document.getElementById('ytNext').onclick=function(){chalao(ab+1);};
+document.getElementById('ytPrev').onclick=function(){chalao(ab-1);};
+document.getElementById('ytClose').onclick=function(){v.pause();d.style.display='none';};
+document.getElementById('ytMute').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';};
+document.getElementById('ytFull').onclick=function(){var b=document.getElementById('ytPlayer');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen();};
+document.getElementById('ytSet').onclick=function(){var s=prompt('Speed: 0.5, 1, 1.5, 2','1');if(s)v.playbackRate=parseFloat(s);};
+document.getElementById('ytShare').onclick=function(){navigator.share?navigator.share({title:list[ab].t,url:location.href}):alert('Link copy ho gaya');};
+document.getElementById('ytSub').onclick=function(){this.textContent=this.textContent=='Subscribe'?'Subscribed ✓':'Subscribe';};
+document.getElementById('ytCBtn').onclick=function(){var i=document.getElementById('ytCIn');if(!i.value)return;
+document.getElementById('ytComments').innerHTML+='<p><b>@Aap</b> '+i.value+'</p>';i.value='';};
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+v.ontimeupdate=function(){document.getElementById('ytSeek').value=v.duration?v.currentTime/v.duration*100:0;
+document.getElementById('ytTime').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);};
+document.getElementById('ytSeek').oninput=function(){if(v.duration)v.currentTime=this.value/100*v.duration;};
+})();
+</script>
   
 <!-- ===== BOTTOM START ===== -->
 <div style="position:fixed;bottom:6px;left:10px;right:10px;background:white;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;justify-content:space-around;align-items:center;padding:6px 0 5px;z-index:1000;">
