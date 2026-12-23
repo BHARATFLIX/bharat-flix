@@ -772,7 +772,7 @@ function playLong2(src,title){
 
 <!-- ===== LONG PLAYER - NAME : longPlayer ===== -->
 <div id="longPlayer" style="display:none;position:fixed;inset:0;background:#fff;z-index:99998;overflow-y:auto;font-family:sans-serif;">
-<div id="videoBox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;">
+<div id="videoBox" style="position:sticky;top:0;z-index:5;width:100%;aspect-ratio:16/9;background:#000;">
 <video id="lv" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" style="width:100%;height:100%;display:block;" playsinline preload="auto"></video>
 <div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:9px 12px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;font-size:18px;">
 <span onclick="closeLong()">⌄</span>
