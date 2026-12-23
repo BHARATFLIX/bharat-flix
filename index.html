@@ -848,8 +848,7 @@ var videoList=[
 ];
 var abVideo=0;
 function videoChalao(i){abVideo=(i+videoList.length)%videoList.length;lv.src=videoList[abVideo].u;document.getElementById('lvTitle').textContent=videoList[abVideo].t;document.getElementById('longPlayer').scrollTop=0;lv.play();updatePP();upNextBharo();}
-function upNextBharo(){var h='<b style="font-size:13px;">Agli Long Video</b>';videoList.forEach(function(x,i){if(i==abVideo)return;h+='<div onclick="videoChalao('+i+')" style="display:flex;gap:9px;margin-top:11px;"><img src="'+x.p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><div>
-
+function upNextBharo(){var h='<b style="font-size:13px;">Agli Long Video</b>';videoList.forEach(function(x,i){if(i==abVideo)return;h+='<div onclick="videoChalao('+i+')" style="display:flex;gap:9px;margin-top:11px;cursor:pointer;"><img src="'+x.p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><div><b style="font-size:13px;">'+x.t+'</b><p style="font-size:11px;color:#555;margin:3px 0;">BharatFlix</p></div></div>';});document.getElementById('upNext').innerHTML=h;}
 function openLong(src,title){document.getElementById('longPlayer').style.display='block';if(src)lv.src=src;if(title)document.getElementById('lvTitle').textContent=title;lv.play();updatePP();upNextBharo();}
 function closeLong(){if(document.fullscreenElement)document.exitFullscreen();lv.pause();document.getElementById('longPlayer').style.display='none';}
 function playPause(){lv.paused?lv.play():lv.pause();updatePP();}
