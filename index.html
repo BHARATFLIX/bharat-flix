@@ -875,15 +875,35 @@ var abVideo=0;
 function videoChalao(i){abVideo=(i+videoList.length)%videoList.length;lv.src=videoList[abVideo].u;document.getElementById('lvTitle').textContent=videoList[abVideo].t;document.getElementById('longPlayer').scrollTop=0;lv.play();updatePP();upNextBharo();}
 function upNextBharo(){var h='<b style="font-size:13px;">Agli Long Video</b>';videoList.forEach(function(x,i){if(i==abVideo)return;h+='<div onclick="videoChalao('+i+')" style="display:flex;gap:9px;margin-top:11px;"><img src="'+x.p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><div>
 
-  <!-- ===== LONG NAAM FIX - BharatFlix ===== -->
-<script>
-var donoPlayer=document.querySelectorAll('#longPlayer');
-if(donoPlayer.length>1){
-  donoPlayer[0].id='oldLongPlayer';
-  donoPlayer[0].style.display='none';
-}
+function openLong(src,title){document.getElementById('longPlayer').style.display='block';if(src)lv.src=src;if(title)document.getElementById('lvTitle').textContent=title;lv.play();updatePP();upNextBharo();}
+function closeLong(){if(document.fullscreenElement)document.exitFullscreen();lv.pause();document.getElementById('longPlayer').style.display='none';}
+function playPause(){lv.paused?lv.play():lv.pause();updatePP();}
+function updatePP(){setTimeout(function(){document.getElementById('ppBtn').textContent=lv.paused?'▶':'⏸';document.getElementById('bigPlay').textContent=lv.paused?'▶':'⏸';},50);}
+lv.onclick=playPause;
+function muteVideo(){lv.muted=!lv.muted;document.getElementById('muteBtn').textContent=lv.muted?'🔇':'🔊';}
+function nextVideo(){videoChalao(abVideo+1);}
+function prevVideo(){videoChalao(abVideo-1);}
+function fullScreen(){var box=document.getElementById('videoBox');if(document.fullscreenElement){document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}else{box.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){});}}
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+lv.ontimeupdate=function(){document.getElementById('seek').value=lv.duration?lv.currentTime/lv.duration*100:0;document.getElementById('timeTxt').textContent=fmt(lv.currentTime)+' / '+fmt(lv.duration);};
+document.getElementById('seek').oninput=function(){if(lv.duration)lv.currentTime=this.value/100*lv.duration;};
+function pop(t,b){document.getElementById('popTitle').textContent=t;document.getElementById('popBody').innerHTML=b;document.getElementById('popBox').style.display='block';}
+function settingOpen(){pop('⚙️ Setting','<div onclick="lv.playbackRate=0.5">Speed 0.5x</div><div onclick="lv.playbackRate=1">Speed Normal</div><div onclick="lv.playbackRate=1.5">Speed 1.5x</div><div onclick="lv.playbackRate=2">Speed 2x</div>');}
+function likeVideo(e){liked=!liked;document.getElementById('likeCount').textContent=liked?12001:12000;e.style.background=liked?'#cce5ff':'#f2f2f2';}
+function dislikeVideo(e){disliked=!disliked;e.style.background=disliked?'#ffcccc':'#f2f2f2';}
+function shareVideo(){if(navigator.share)navigator.share({title:'BharatFlix',url:location.href});else{navigator.clipboard.writeText(location.href);alert('Link copy ho gaya');}}
+function downloadVideo(){var a=document.createElement('a');a.href=lv.src;a.download='BharatFlix.mp4';a.target='_blank';a.click();}
+function saveVideo(e){saved=!saved;e.textContent=saved?'🔖 Saved ✓':'🔖 Save';}
+function clipVideo(){alert('Clip bana - '+fmt(lv.currentTime)+' se shuru');}
+function thanksOpen(){pop('🙏 Super Thanks','<button onclick="payThanks(20)">₹20</button> <button onclick="payThanks(50)">₹50</button> <button onclick="payThanks(100)">₹100</button>');}
+function payThanks(a){alert('₹'+a+' ke liye Payment khata jodna padega');}
+function reportOpen(){pop('🚩 Report Kyun?','<div onclick="reportDone()">Galat Video</div><div onclick="reportDone()">Chori ka Video</div><div onclick="reportDone()">Dhokha / Fraud</div>');}
+function reportDone(){document.getElementById('popBox').style.display='none';alert('Report bhej di gayi ✓');}
+function subscribe(){subbed=!subbed;var b=document.getElementById('subBtn');b.textContent=subbed?'Subscribed ✓':'Subscribe';b.style.background=subbed?'#eee':'#000';b.style.color=subbed?'#000':'#fff';}
+function addComment(){var i=document.getElementById('commentInput');if(!i.value)return;document.getElementById('commentList').innerHTML+='<p style="margin:5px 0;"><b>@Aap</b> '+i.value+'</p>';i.value='';}
+upNextBharo();
 </script>
-<!-- ===== LONG NAAM END ===== -->
+<!-- ===== LONG PLAYER END ===== -->
   
 <!-- ===== BOTTOM START ===== -->
 <div style="position:fixed;bottom:6px;left:10px;right:10px;background:white;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;justify-content:space-around;align-items:center;padding:6px 0 5px;z-index:1000;">
