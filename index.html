@@ -1360,6 +1360,51 @@ document.addEventListener('click',function(e){
 channelButtonBanao();
 </script>
 <!-- ===== CREATE CHANNEL BUTTON END ===== -->
+
+<!-- ===== YOU BUTTON + JILA FIX - BharatFlix ===== -->
+<script>
+function youMeButtonLagao(){
+  var btn=document.getElementById('createChannelBtn');
+  if(!btn)return;
+  var jagah=null;
+  document.querySelectorAll('div').forEach(function(d){
+    if(!jagah&&d.offsetParent!==null&&d.textContent.indexOf('My Video')>-1&&d.textContent.length<20)jagah=d;
+  });
+  if(jagah&&btn.parentElement!=jagah.parentElement){
+    jagah.parentElement.insertBefore(btn,jagah);
+    btn.style.position='static';
+    btn.style.boxShadow='none';
+    btn.style.borderRadius='0';
+    btn.style.left='auto';btn.style.right='auto';btn.style.bottom='auto';
+  }
+}
+setInterval(function(){if(youPageKhula)youMeButtonLagao();},700);
+
+var jilaData=null;
+async function jilaLoadKaro(){
+  var state=document.getElementById('stateIn');
+  var district=document.getElementById('districtIn');
+  if(!state||!district)return;
+  try{
+    var r=await fetch('https://raw.githubusercontent.com/sab99r/Indian-States-And-Districts/master/states-and-districts.json');
+    var data=await r.json();
+    jilaData=data.states;
+    state.innerHTML='<option>State Chuno</option>';
+    jilaData.forEach(function(s){state.innerHTML+='<option>'+s.state+'</option>';});
+    state.onchange=function(){
+      district.innerHTML='<option>Jila Chuno</option>';
+      var mila=jilaData.find(function(s){return s.state==state.value;});
+      if(mila)mila.districts.forEach(function(d){district.innerHTML+='<option>'+d+'</option>';});
+    };
+  }catch(e){
+    district.innerHTML='<option>Internet se jila nahi aaya</option>';
+  }
+}
+jilaLoadKaro();
+var puranaForm2=channelFormKholo;
+channelFormKholo=function(){puranaForm2();if(!jilaData)jilaLoadKaro();};
+</script>
+<!-- ===== YOU BUTTON + JILA END ===== -->
   
 <!-- ===== CHANNEL SETTING - FINAL - BODY ME FANSI RAHEGI - CHHIPA HUA ===== -->
 <div style="display:none;">
