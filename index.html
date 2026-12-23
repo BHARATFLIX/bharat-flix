@@ -764,37 +764,12 @@ playLive=function(title){
 
 </div>
 
-<div id="longPlayer" style="display:none;position:fixed;inset:0;background:#fff;z-index:99998;overflow-y:auto;">
-<video id="longVideo" controls autoplay playsinline style="width:100%;aspect-ratio:16/9;background:#000;"></video>
-<div style="padding:12px;">
-<b id="longTitle" style="font-size:17px;"></b>
-<p style="font-size:12px;color:#666;">1M Views • 2 din pehle</p>
-<div style="display:flex;gap:8px;margin:10px 0;">
-<button onclick="this.textContent='👍 Liked'" style="border:none;background:#eee;padding:8px 14px;border-radius:18px;">👍 Like</button>
-<button onclick="alert('Share ho gaya')" style="border:none;background:#eee;padding:8px 14px;border-radius:18px;">↗ Share</button>
-<button onclick="closeLong2()" style="border:none;background:#000;color:#fff;padding:8px 14px;border-radius:18px;">✕ Band Karo</button>
-</div>
-<div style="display:flex;align-items:center;gap:10px;">
-<div style="width:40px;height:40px;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">B</div>
-<b>Bharat Flix</b>
-<button onclick="this.textContent='Subscribed ✓';this.style.background='#eee';this.style.color='#000'" style="margin-left:auto;border:none;background:#000;color:#fff;padding:8px 16px;border-radius:18px;font-weight:bold;">Subscribe</button>
-</div>
-</div></div>
-
 <script>
 function playLong2(src,title){
-  document.getElementById('longPlayer').style.display='block';
-  document.getElementById('longTitle').textContent=title;
-  var v=document.getElementById('longVideo');
-  v.src=src;v.play();
-}
-function closeLong2(){
-  var v=document.getElementById('longVideo');
-  v.pause();v.src='';
-  document.getElementById('longPlayer').style.display='none';
+  src=src.replace('storage.googleapis.com','commondatastorage.googleapis.com');
+  openLong(src,title);
 }
 </script>
-<!-- ===== LONG VIDEO END ===== -->
 
 <!-- ===== LONG PLAYER - NAME : longPlayer ===== -->
 <div id="longPlayer" style="display:none;position:fixed;inset:0;background:#fff;z-index:99998;overflow-y:auto;font-family:sans-serif;">
