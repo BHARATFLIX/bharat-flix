@@ -1415,6 +1415,41 @@ var puranaForm2=channelFormKholo;
 channelFormKholo=function(){puranaForm2();if(!jilaData)jilaLoadKaro();};
 </script>
 <!-- ===== YOU BUTTON + JILA END ===== -->
+
+<!-- ===== CHANNEL FORM BACK - BharatFlix ===== -->
+<script>
+function formDhundho(){
+  var mila=null;
+  document.querySelectorAll('div').forEach(function(d){
+    if(!mila&&d.textContent.indexOf('Channel Form - Complete')>-1&&d.offsetParent!==null&&d.children.length>3)mila=d;
+  });
+  return mila;
+}
+function formBandKaro(){
+  var f=formDhundho();
+  if(f)f.style.display='none';
+  var b=document.getElementById('formBackBtn');
+  if(b)b.style.display='none';
+  document.getElementById('youPage').style.display='block';
+}
+var backBtn=document.createElement('div');
+backBtn.id='formBackBtn';
+backBtn.innerHTML='←';
+backBtn.style.cssText='display:none;position:fixed;top:14px;right:16px;z-index:100010;width:42px;height:42px;line-height:42px;text-align:center;font-size:24px;background:white;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer;';
+backBtn.onclick=function(){history.back();};
+document.body.appendChild(backBtn);
+
+var puranaForm3=channelFormKholo;
+channelFormKholo=function(){
+  puranaForm3();
+  backBtn.style.display='block';
+  history.pushState({form:true},'');
+};
+window.addEventListener('popstate',function(){
+  if(backBtn.style.display=='block')formBandKaro();
+});
+</script>
+<!-- ===== CHANNEL FORM BACK END ===== -->
   
 <!-- ===== CHANNEL SETTING - FINAL - BODY ME FANSI RAHEGI - CHHIPA HUA ===== -->
 <div style="display:none;">
