@@ -1023,6 +1023,7 @@ if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHist
 <p style="padding:0 16px;color:#555;font-size:13px;">Photo par dabao, apni Profile Photo lagao</p>
 <input id="photoFile" type="file" accept="image/*" style="display:none;">
 <div style="padding:10px 16px;line-height:3.2;font-size:16px;">
+<div id="youChannel" onclick="channelDabao()">📺 &nbsp;Create Channel</div>
 <div onclick="alert('🎬 Meri Video yahan aayegi')">🎬 &nbsp;Meri Video</div>
 <div onclick="alert('🕘 History yahan aayegi')">🕘 &nbsp;History</div>
 <div onclick="alert('🔖 Save ki hui Video yahan aayegi')">🔖 &nbsp;Save Ki Hui</div>
@@ -1058,8 +1059,17 @@ function youButtonPhoto(){
   var gol=bYou.children[0];
   gol.innerHTML='<img src="'+p+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
 }
+function channelNaamBadlo(){
+  document.getElementById('youChannel').innerHTML=localStorage.getItem('bfChannel')?'📺 &nbsp;Your Channel':'📺 &nbsp;Create Channel';
+}
+function channelDabao(){
+  document.getElementById('youPage').style.display='none';
+  if(localStorage.getItem('bfChannel')&&window.channelKholo)channelKholo();
+  else channelFormKholo();
+}
 youButtonPhoto();
-if(window.bYou)bYou.onclick=function(){document.getElementById('youPage').style.display='block';};
+channelNaamBadlo();
+if(window.bYou)bYou.onclick=function(){channelNaamBadlo();document.getElementById('youPage').style.display='block';};
 </script>
 <!-- ===== YOU PAGE END ===== -->
 
