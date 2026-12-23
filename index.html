@@ -1011,7 +1011,7 @@ if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHist
 <div id="youPage" style="display:none;position:fixed;inset:0;background:#fff;z-index:100002;overflow-y:auto;font-family:sans-serif;">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;">
 <b style="font-size:19px;">You</b>
-<span onclick="history.back()" style="font-size:24px;">✕</span>
+onclick="document.getElementById('youPage').style.display='none'"
 </div>
 <div style="display:flex;gap:14px;align-items:center;padding:6px 16px;">
 <img id="youPhoto" src="https://picsum.photos/seed/bharatflix/200/200" onclick="document.getElementById('photoFile').click()" style="width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eee;">
@@ -1068,14 +1068,16 @@ function channelDabao(){
 }
 youButtonPhoto();
 channelNaamBadlo();
-if(window.bYou)bYou.onclick=function(){
-  channelNaamBadlo();
-  document.getElementById('youPage').style.display='block';
-  history.pushState({you:true},'');
-};
-window.addEventListener('popstate',function(){
+var youKhula=false;
+setInterval(function(){
   var y=document.getElementById('youPage');
-  if(y.style.display=='block')y.style.display='none';
+  var khula=y.style.display=='block';
+  if(khula&&!youKhula){channelNaamBadlo();history.pushState({you:true},'');}
+  youKhula=khula;
+},200);
+window.addEventListener('popstate',function(){
+  document.getElementById('youPage').style.display='none';
+  youKhula=false;
 });
 </script>
 <!-- ===== YOU PAGE END ===== -->
