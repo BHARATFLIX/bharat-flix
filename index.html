@@ -771,116 +771,15 @@ function playLong2(src,title){
 </script>
 
 <!-- ===== LONG PLAYER - NAME : longPlayer ===== -->
-<div id="longPlayer" style="display:none;position:fixed;inset:0;background:#fff;z-index:99998;overflow-y:auto;font-family:sans-serif;">
-<div id="videoBox" style="position:sticky;top:0;z-index:5;width:100%;aspect-ratio:16/9;background:#000;">
-<video id="lv" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" style="width:100%;height:100%;display:block;" playsinline preload="auto"></video>
-<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:9px 12px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;font-size:18px;">
-<span onclick="closeLong()">⌄</span>
-<span onclick="settingOpen()">⚙️</span>
-</div>
-<div style="position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:38px;color:#fff;">
-<span onclick="prevVideo()" style="font-size:22px;">⏮</span>
-<span id="bigPlay" onclick="playPause()" style="font-size:44px;">▶</span>
-<span onclick="nextVideo()" style="font-size:22px;">⏭</span>
-</div>
-<div style="position:absolute;bottom:0;left:0;right:0;padding:4px 10px 7px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;">
-<input id="seek" type="range" value="0" min="0" max="100" style="width:100%;height:3px;accent-color:red;margin:0;">
-<div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;">
-<div style="display:flex;gap:14px;align-items:center;">
-<span id="ppBtn" onclick="playPause()">▶</span>
-<span id="muteBtn" onclick="muteVideo()">🔊</span>
-<span id="timeTxt" style="font-size:11px;">0:00 / 0:00</span>
-</div>
-<span onclick="fullScreen()" style="font-size:18px;">⛶</span>
-</div></div></div>
 
-<div style="padding:9px 12px 20px;">
-<b id="lvTitle" style="font-size:14px;">Big Buck Bunny - Long Video</b>
-<p style="font-size:12px;color:#555;margin:4px 0;">👁️ <b id="totalViews">1,25,480</b> views • आज <b>12,340</b> • कल <b>18,560</b></p>
-<div style="display:flex;gap:7px;overflow-x:auto;padding:8px 0;white-space:nowrap;font-size:13px;">
-<span onclick="likeVideo(this)" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">👍 <span id="likeCount">12000</span></span>
-<span onclick="dislikeVideo(this)" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">👎</span>
-<span onclick="shareVideo()" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">↗️ Share</span>
-<span onclick="downloadVideo()" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">⬇️ Download</span>
-<span onclick="saveVideo(this)" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">🔖 Save</span>
-<span onclick="clipVideo()" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">✂️ Clip</span>
-<span onclick="thanksOpen()" style="background:#FFD700;padding:7px 12px;border-radius:18px;">🙏 Thanks</span>
-<span onclick="reportOpen()" style="background:#f2f2f2;padding:7px 12px;border-radius:18px;">🚩 Report</span>
-</div>
-<div style="display:flex;align-items:center;gap:9px;">
-<div style="width:34px;height:34px;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;">B</div>
-<div style="flex:1;"><b style="font-size:13px;">@BharatFlix</b><p style="font-size:11px;color:#555;margin:0;">1.2M Subscribers</p></div>
-<span id="subBtn" onclick="subscribe()" style="background:#000;color:#fff;padding:7px 14px;border-radius:18px;font-size:13px;">Subscribe</span>
-</div>
-<div onclick="this.innerHTML='Video ke baare me pura description yahan aayega. BharatFlix par roz naye video.'" style="background:#f2f2f2;padding:8px;border-radius:9px;margin-top:10px;font-size:12px;">Description... aur dekho ▼</div>
-<p style="font-weight:bold;margin:12px 0 4px;font-size:13px;">💬 Comments - <span id="cCount">2</span></p>
-<div id="commentList" style="font-size:13px;">
-<p style="margin:5px 0;"><b>@Ramesh</b> Bahut badhiya video 🔥</p>
-<p style="margin:5px 0;"><b>@Priya</b> Jai Bharat 🇮🇳</p>
-</div>
-<div style="display:flex;gap:7px;margin-top:8px;">
-<input id="commentInput" placeholder="Comment likho..." style="flex:1;padding:8px;border:1px solid #ddd;border-radius:18px;font-size:13px;">
-<button onclick="addComment()" style="border:none;background:#000;color:#fff;padding:8px 14px;border-radius:18px;font-size:13px;">Bhejo</button>
-</div>
-</div>
-<div id="upNext" style="padding:0 12px 90px;"></div>
-
-<div id="popBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;">
-<div style="background:#fff;margin:35% 18px;padding:16px;border-radius:14px;">
-<b id="popTitle"></b><div id="popBody" style="margin-top:10px;line-height:2.1;font-size:14px;"></div>
-<button onclick="document.getElementById('popBox').style.display='none'" style="width:100%;padding:10px;border:none;border-radius:18px;background:#eee;font-weight:bold;">Band Karo</button>
-</div></div>
-</div>
-
+<!-- ===== YOUTUBE PLAYER EK HI ===== -->
 <style>
-#videoBox:fullscreen{width:100%;height:100%;aspect-ratio:auto;}
-#videoBox:fullscreen video{width:100%;height:100%;}
+#ytPlayer:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
+#ytPlayer:fullscreen video{width:100%;height:100%;object-fit:contain}
 </style>
-
-<script>
-var lv=document.getElementById('lv'),liked=false,disliked=false,saved=false,subbed=false;
-var videoList=[
-{t:'Big Buck Bunny - Long Video',u:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',p:'https://picsum.photos/seed/bf1/640/360'},
-{t:'Elephants Dream - Long Video',u:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',p:'https://picsum.photos/seed/bf2/640/360'},
-{t:'Sintel - Long Video',u:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',p:'https://picsum.photos/seed/bf3/640/360'},
-{t:'Tears of Steel - Long Video',u:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',p:'https://picsum.photos/seed/bf4/640/360'}
-];
-var abVideo=0;
-function videoChalao(i){abVideo=(i+videoList.length)%videoList.length;lv.src=videoList[abVideo].u;document.getElementById('lvTitle').textContent=videoList[abVideo].t;document.getElementById('longPlayer').scrollTop=0;lv.play();updatePP();upNextBharo();}
-function upNextBharo(){var h='<b style="font-size:13px;">Agli Long Video</b>';videoList.forEach(function(x,i){if(i==abVideo)return;h+='<div onclick="videoChalao('+i+')" style="display:flex;gap:9px;margin-top:11px;cursor:pointer;"><img src="'+x.p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;"><div><b style="font-size:13px;">'+x.t+'</b><p style="font-size:11px;color:#555;margin:3px 0;">BharatFlix</p></div></div>';});document.getElementById('upNext').innerHTML=h;}
-function openLong(src,title){document.getElementById('longPlayer').style.display='block';if(src)lv.src=src;if(title)document.getElementById('lvTitle').textContent=title;lv.load();lv.play();updatePP();upNextBharo();}
-function playPause(){lv.paused?lv.play():lv.pause();updatePP();}
-function updatePP(){setTimeout(function(){document.getElementById('ppBtn').textContent=lv.paused?'▶':'⏸';document.getElementById('bigPlay').textContent=lv.paused?'▶':'⏸';},50);}
-lv.onclick=playPause;
-function muteVideo(){lv.muted=!lv.muted;document.getElementById('muteBtn').textContent=lv.muted?'🔇':'🔊';}
-function nextVideo(){videoChalao(abVideo+1);}
-function prevVideo(){videoChalao(abVideo-1);}
-function fullScreen(){var box=document.getElementById('videoBox');if(document.fullscreenElement){document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}else{box.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){});}}
-function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
-lv.ontimeupdate=function(){document.getElementById('seek').value=lv.duration?lv.currentTime/lv.duration*100:0;document.getElementById('timeTxt').textContent=fmt(lv.currentTime)+' / '+fmt(lv.duration);};
-document.getElementById('seek').oninput=function(){if(lv.duration)lv.currentTime=this.value/100*lv.duration;};
-function pop(t,b){document.getElementById('popTitle').textContent=t;document.getElementById('popBody').innerHTML=b;document.getElementById('popBox').style.display='block';}
-function settingOpen(){pop('⚙️ Setting','<div onclick="lv.playbackRate=0.5">Speed 0.5x</div><div onclick="lv.playbackRate=1">Speed Normal</div><div onclick="lv.playbackRate=1.5">Speed 1.5x</div><div onclick="lv.playbackRate=2">Speed 2x</div>');}
-function likeVideo(e){liked=!liked;document.getElementById('likeCount').textContent=liked?12001:12000;e.style.background=liked?'#cce5ff':'#f2f2f2';}
-function dislikeVideo(e){disliked=!disliked;e.style.background=disliked?'#ffcccc':'#f2f2f2';}
-function shareVideo(){if(navigator.share)navigator.share({title:'BharatFlix',url:location.href});else{navigator.clipboard.writeText(location.href);alert('Link copy ho gaya');}}
-function downloadVideo(){var a=document.createElement('a');a.href=lv.src;a.download='BharatFlix.mp4';a.target='_blank';a.click();}
-function saveVideo(e){saved=!saved;e.textContent=saved?'🔖 Saved ✓':'🔖 Save';}
-function clipVideo(){alert('Clip bana - '+fmt(lv.currentTime)+' se shuru');}
-function thanksOpen(){pop('🙏 Super Thanks','<button onclick="payThanks(20)">₹20</button> <button onclick="payThanks(50)">₹50</button> <button onclick="payThanks(100)">₹100</button>');}
-function payThanks(a){alert('₹'+a+' ke liye Payment khata jodna padega');}
-function reportOpen(){pop('🚩 Report Kyun?','<div onclick="reportDone()">Galat Video</div><div onclick="reportDone()">Chori ka Video</div><div onclick="reportDone()">Dhokha / Fraud</div>');}
-function reportDone(){document.getElementById('popBox').style.display='none';alert('Report bhej di gayi ✓');}
-function subscribe(){subbed=!subbed;var b=document.getElementById('subBtn');b.textContent=subbed?'Subscribed ✓':'Subscribe';b.style.background=subbed?'#eee':'#000';b.style.color=subbed?'#000':'#fff';}
-function addComment(){var i=document.getElementById('commentInput');if(!i.value)return;document.getElementById('commentList').innerHTML+='<p style="margin:5px 0;"><b>@Aap</b> '+i.value+'</p>';i.value='';}
-upNextBharo();
-</script>
-<!-- ===== LONG PLAYER END ===== -->
-
 <script>
 (function(){
 var d=document.createElement('div');
-d.id='ytWatch';
 d.style.cssText='display:none;position:fixed;inset:0;background:#fff;z-index:999999;overflow-y:auto;font-family:sans-serif';
 d.innerHTML=`
 <div id="ytPlayer" style="position:sticky;top:0;z-index:10;background:#000;width:100%;aspect-ratio:16/9">
@@ -908,7 +807,7 @@ d.innerHTML=`
 <button id="ytCBtn" style="border:none;background:#000;color:#fff;padding:8px 14px;border-radius:18px">Bhejo</button></div>
 <h3>Agli Video</h3><div id="ytNextList"></div></div>`;
 document.body.appendChild(d);
-var v=document.getElementById('ytv');
+var v=d.querySelector('#ytv');
 var list=[
 {t:'Long 1 - Deshbhakti 🇮🇳',u:'https://www.w3schools.com/html/mov_bbb.mp4',p:'https://picsum.photos/seed/long1/800/450'},
 {t:'Long 2 - Comedy 😂',u:'https://www.w3schools.com/html/movie.mp4',p:'https://picsum.photos/seed/long2/800/450'},
@@ -919,86 +818,47 @@ var list=[
 var ab=0;
 function bharo(){var h='';for(var n=1;n<=18;n++){var i=(ab+n)%list.length;
 h+='<div data-i="'+i+'" style="display:flex;gap:9px;margin-top:12px;cursor:pointer"><img src="'+list[i].p+'" style="width:145px;aspect-ratio:16/9;object-fit:cover;border-radius:8px"><div><b style="font-size:13px">'+list[i].t+'</b><p style="font-size:11px;color:#555">BharatFlix • 1M Views</p></div></div>';}
-var box=document.getElementById('ytNextList');box.innerHTML=h;
+var box=d.querySelector('#ytNextList');box.innerHTML=h;
 box.querySelectorAll('div[data-i]').forEach(function(el){el.onclick=function(){chalao(+el.dataset.i);};});}
 function chalao(i){ab=(i+list.length)%list.length;d.style.display='block';d.scrollTop=0;
-v.src=list[ab].u;document.getElementById('ytTitle').textContent=list[ab].t;v.load();v.play();bharo();}
-window.openLong=function(src,title){var i=list.findIndex(function(x){return x.t==title;});chalao(i>=0?i:0);};
-function dikhao(s){['ytCenter','ytTop','ytBottom'].forEach(function(id){document.getElementById(id).style.opacity=s?'1':'0';});}
-function upd(){document.getElementById('ytPP').textContent=v.paused?'▶':'⏸';
-document.getElementById('ytBig').textContent=v.paused?'▶':'⏸';dikhao(v.paused);}
-function pp(){v.paused?v.play():v.pause();}
-document.getElementById('ytBig').onclick=pp;document.getElementById('ytPP').onclick=pp;
-v.onclick=function(){if(v.paused)v.play();else{dikhao(true);setTimeout(function(){if(!v.paused)dikhao(false);},2000);}};
-v.onplay=upd;v.onpause=upd;v.onended=function(){chalao(ab+1);};
-document.getElementById('ytNext').onclick=function(){chalao(ab+1);};
-document.getElementById('ytPrev').onclick=function(){chalao(ab-1);};
-document.getElementById('ytClose').onclick=function(){v.pause();d.style.display='none';};
-document.getElementById('ytMute').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';};
-document.getElementById('ytFull').onclick=function(){var b=document.getElementById('ytPlayer');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen();};
-document.getElementById('ytSet').onclick=function(){var s=prompt('Speed: 0.5, 1, 1.5, 2','1');if(s)v.playbackRate=parseFloat(s);};
-document.getElementById('ytShare').onclick=function(){navigator.share?navigator.share({title:list[ab].t,url:location.href}):alert('Link copy ho gaya');};
-document.getElementById('ytSub').onclick=function(){this.textContent=this.textContent=='Subscribe'?'Subscribed ✓':'Subscribe';};
-document.getElementById('ytCBtn').onclick=function(){var i=document.getElementById('ytCIn');if(!i.value)return;
-document.getElementById('ytComments').innerHTML+='<p><b>@Aap</b> '+i.value+'</p>';i.value='';};
-function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
-v.ontimeupdate=function(){document.getElementById('ytSeek').value=v.duration?v.currentTime/v.duration*100:0;
-document.getElementById('ytTime').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);};
-document.getElementById('ytSeek').oninput=function(){if(v.duration)v.currentTime=this.value/100*v.duration;};
-})();
-</script>
-
-<style>
-#ytPlayer:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
-#ytPlayer:fullscreen video{width:100%;height:100%;object-fit:contain}
-</style>
-<script>
-(function(){
-var v=document.getElementById('ytv');
-var puranaOpen=window.openLong;
-window.openLong=function(src,title){
-  history.pushState({ytPlayer:true},'');
-  puranaOpen(src,title);
-};
+v.src=list[ab].u;d.querySelector('#ytTitle').textContent=list[ab].t;v.load();v.play();bharo();}
+window.openLong=function(src,title){history.pushState({yt:1},'');
+var i=list.findIndex(function(x){return x.t==title;});chalao(i>=0?i:0);};
 window.addEventListener('popstate',function(){
-  var d=document.getElementById('ytWatch');
-  if(d&&d.style.display=='block'){
-    if(document.fullscreenElement)document.exitFullscreen();
-    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-    if(v)v.pause();
-    d.style.display='none';
-  }
-});
-var closeBtn=document.getElementById('ytClose');
-if(closeBtn)closeBtn.onclick=function(){history.back();};
-var fullBtn=document.getElementById('ytFull');
-if(fullBtn)fullBtn.onclick=function(){
-  var b=document.getElementById('ytPlayer');
-  if(document.fullscreenElement){
-    document.exitFullscreen();
-    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-  }else{
-    b.requestFullscreen().then(function(){
-      if(screen.orientation&&screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(function(){});
-    }).catch(function(){});
-  }
-};
-if(v){
-  v.loop=false;
-  v.onended=function(){
-    var next=document.getElementById('ytNext');
-    if(next)next.click();
-  };
-  v.onerror=function(){
-    setTimeout(function(){
-      var next=document.getElementById('ytNext');
-      if(next)next.click();
-    },1000);
-  };
-}
+if(d.style.display=='block'){if(document.fullscreenElement)document.exitFullscreen();
+if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+v.pause();d.style.display='none';}});
+function dikhao(s){['ytCenter','ytTop','ytBottom'].forEach(function(id){d.querySelector('#'+id).style.opacity=s?'1':'0';});}
+function upd(){d.querySelector('#ytPP').textContent=v.paused?'▶':'⏸';
+d.querySelector('#ytBig').textContent=v.paused?'▶':'⏸';dikhao(v.paused);}
+function pp(){v.paused?v.play():v.pause();}
+d.querySelector('#ytBig').onclick=pp;d.querySelector('#ytPP').onclick=pp;
+v.onclick=function(){if(v.paused)v.play();else{dikhao(true);setTimeout(function(){if(!v.paused)dikhao(false);},2000);}};
+v.onplay=upd;v.onpause=upd;
+v.onended=function(){chalao(ab+1);};
+v.onerror=function(){setTimeout(function(){chalao(ab+1);},1000);};
+d.querySelector('#ytNext').onclick=function(){chalao(ab+1);};
+d.querySelector('#ytPrev').onclick=function(){chalao(ab-1);};
+d.querySelector('#ytClose').onclick=function(){history.back();};
+d.querySelector('#ytMute').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';};
+d.querySelector('#ytFull').onclick=function(){var b=d.querySelector('#ytPlayer');
+if(document.fullscreenElement){document.exitFullscreen();
+if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}
+else{b.requestFullscreen().then(function(){
+if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});
+}).catch(function(){});}};
+d.querySelector('#ytSet').onclick=function(){var s=prompt('Speed: 0.5, 1, 1.5, 2','1');if(s)v.playbackRate=parseFloat(s);};
+d.querySelector('#ytShare').onclick=function(){navigator.share?navigator.share({title:list[ab].t,url:location.href}):alert('Link copy ho gaya');};
+d.querySelector('#ytSub').onclick=function(){this.textContent=this.textContent=='Subscribe'?'Subscribed ✓':'Subscribe';};
+d.querySelector('#ytCBtn').onclick=function(){var i=d.querySelector('#ytCIn');if(!i.value)return;
+d.querySelector('#ytComments').innerHTML+='<p><b>@Aap</b> '+i.value+'</p>';i.value='';};
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+v.ontimeupdate=function(){d.querySelector('#ytSeek').value=v.duration?v.currentTime/v.duration*100:0;
+d.querySelector('#ytTime').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);};
+d.querySelector('#ytSeek').oninput=function(){if(v.duration)v.currentTime=this.value/100*v.duration;};
 })();
 </script>
+<!-- ===== YOUTUBE PLAYER END ===== -->
   
 <!-- ===== BOTTOM START ===== -->
 <div style="position:fixed;bottom:6px;left:10px;right:10px;background:white;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;justify-content:space-around;align-items:center;padding:6px 0 5px;z-index:1000;">
