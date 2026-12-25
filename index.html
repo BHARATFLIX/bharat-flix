@@ -791,21 +791,30 @@ d.innerHTML=`
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div style="display:flex;gap:16px;align-items:center"><span id="ytPP">▶</span><span id="ytMute">🔊</span><span id="ytTime" style="font-size:11px">0:00 / 0:00</span></div>
 <span id="ytFull">⛶</span></div></div></div>
-<div style="padding:10px 12px 80px"><b id="ytTitle"></b>
-<p style="font-size:12px;color:#555">1,25,480 views • आज 12,340</p>
-<div style="display:flex;gap:7px;overflow-x:auto;padding:6px 0">
-<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" onclick="this.textContent='👍 12001'">👍 12000</span>
-<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px">👎</span>
-<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" id="ytShare">↗️ Share</span>
-<span style="background:#f2f2f2;padding:7px 12px;border-radius:18px" onclick="this.textContent='🔖 Saved ✓'">🔖 Save</span></div>
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div style="display:flex;gap:9px;align-items:center"><div style="width:34px;height:34px;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold">B</div>
-<div><b>@BharatFlix</b><p style="margin:0;font-size:11px;color:#555">1.2M Subscribers</p></div></div>
-<span id="ytSub" style="background:#000;color:#fff;padding:7px 14px;border-radius:18px">Subscribe</span></div>
-<p><b>💬 Comments</b></p><div id="ytComments"><p><b>@Ramesh</b> Bahut badhiya 🔥</p><p><b>@Priya</b> Jai Bharat 🇮🇳</p></div>
-<div style="display:flex;gap:7px"><input id="ytCIn" placeholder="Comment likho..." style="flex:1;padding:8px;border:1px solid #ddd;border-radius:18px">
-<button id="ytCBtn" style="border:none;background:#000;color:#fff;padding:8px 14px;border-radius:18px">Bhejo</button></div>
-<h3>Agli Video</h3><div id="ytNextList"></div></div>`;
+<div style="padding:8px 12px 80px"><b id="ytTitle" style="font-size:16px"></b>
+<p style="font-size:12px;color:#555;margin:4px 0">1,25,480 views • आज 12,340</p>
+<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0;font-size:12px;white-space:nowrap">
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px" onclick="this.textContent='👍 12001'">👍 12000</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">👎</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px" id="ytShare">↗ Share</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">⬇ Download</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px" onclick="this.textContent='🔖 Saved ✓'">🔖 Save</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">✂ Clip</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">₹ Thanks</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">⟳ Remix</span>
+<span style="background:#f2f2f2;padding:6px 10px;border-radius:16px">⚑ Report</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0">
+<div style="display:flex;gap:8px;align-items:center"><div style="width:32px;height:32px;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold">B</div>
+<div><b style="font-size:14px">@BharatFlix</b><p style="margin:0;font-size:11px;color:#555">1.2M Subscribers</p></div></div>
+<span id="ytSub" style="background:#000;color:#fff;padding:6px 12px;border-radius:16px;font-size:13px">Subscribe</span></div>
+<div style="background:#f2f2f2;border-radius:10px;padding:8px 10px;margin:6px 0" onclick="var b=this.nextElementSibling;b.style.display=b.style.display=='block'?'none':'block'">
+<b style="font-size:13px">💬 Comments 2</b>
+<p style="margin:3px 0 0;font-size:12px;color:#555">Comment likho...</p></div>
+<div style="display:none">
+<div id="ytComments" style="font-size:13px"><p><b>@Ramesh</b> Bahut badhiya 🔥</p><p><b>@Priya</b> Jai Bharat 🇮🇳</p></div>
+<div style="display:flex;gap:7px"><input id="ytCIn" placeholder="Comment likho..." style="flex:1;padding:7px;border:1px solid #ddd;border-radius:16px">
+<button id="ytCBtn" style="border:none;background:#000;color:#fff;padding:7px 12px;border-radius:16px">Bhejo</button></div></div>
+<h3 style="margin:12px 0 4px">Agli Video</h3><div id="ytNextList"></div></div>`;
 document.body.appendChild(d);
 var v=d.querySelector('#ytv');
 var list=[
