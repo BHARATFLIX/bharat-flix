@@ -1931,7 +1931,7 @@ function previewEditAvatar(input){
   }
 }
 
-// ===== SIGN UP - 1 CLICK = 1 SAVE =====
+// ===== SIGN UP - ASLI AUTH + PROFILE =====
 async function saveUser(){
   if(isSaving) return;
   var name=document.getElementById('full_name').value.trim();
@@ -1941,19 +1941,26 @@ async function saveUser(){
   var pass=document.getElementById('password').value.trim();
   var dob=document.getElementById('date_of_birth').value;
   var gender=document.getElementById('gender').value;
-
   if(!name || !user || !mobile || !email || !pass){
-    alert("Please fill all fields");
-    return;
+    alert("Please fill all fields"); return;
   }
   if(mobile.length !== 10){
-    alert("Mobile Number 10 digit ka hona chahiye");
-    return;
+    alert("Mobile Number 10 digit ka hona chahiye"); return;
   }
-
+  if(pass.length < 6){
+    alert("Password kam se kam 6 akshar ka rakho"); return;
+  }
   isSaving = true;
   var btn=document.querySelector('#signupBox .login-btn');
   if(btn) btn.textContent="Saving...";
+
+  var auth = await supabaseClient.auth.signUp({email:email, password:pass});
+  if(auth.error){
+    isSaving=false;
+    if(btn) btn.textContent="Sign Up";
+    alert("Error: " + auth.error.message);
+    return;
+  }
 
   var {data, error} = await supabaseClient.from('profiles').insert([{
     full_name:name, username:user, mobile_number:mobile,
@@ -1963,13 +1970,13 @@ async function saveUser(){
 
   isSaving = false;
   if(btn) btn.textContent="Sign Up";
-
   if(error){
     alert("Error: " + error.message);
     return;
   }
-
-localStorage.setItem('bharatflix_ever_signed_up', 'yes');
+  localStorage.setItem('bharatflix_ever_signed_up', 'yes');
+  alert("Sign Up Ho Gaya! Ab Login karo");
+  showLogin();
 }
 
 // ===== LOGIN - 1 CLICK = OPEN =====
