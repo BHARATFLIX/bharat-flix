@@ -1659,11 +1659,6 @@ window.addEventListener('popstate',function(){
 <script>
 // ===== UPLOAD CHALU - FINAL =====
 (function(){
-  document.querySelectorAll('div').forEach(function(d){
-    if(d.style.display==='none' && d.innerHTML.includes('Upload Video')){
-      d.style.display='block';
-    }
-  });
   var files = document.querySelectorAll('input[type="file"][accept="video/*"]');
   var titles = document.querySelectorAll('input[placeholder^="Add Title"]');
   var btns = [];
