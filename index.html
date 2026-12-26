@@ -1656,6 +1656,45 @@ window.addEventListener('popstate',function(){
 </div>
 <!-- ===== UPLOAD FINAL END ===== -->
 
+<script>
+// ===== UPLOAD CHALU - FINAL =====
+(function(){
+  document.querySelectorAll('div').forEach(function(d){
+    if(d.style.display==='none' && d.innerHTML.includes('Upload Video')){
+      d.style.display='block';
+    }
+  });
+  var files = document.querySelectorAll('input[type="file"][accept="video/*"]');
+  var titles = document.querySelectorAll('input[placeholder^="Add Title"]');
+  var btns = [];
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.trim()==='Publish') btns.push(b);
+  });
+  btns.forEach(function(btn, i){
+    btn.onclick = async function(){
+      var file = files[i] && files[i].files[0];
+      if(!file){ alert('Pehle Video chuno'); return; }
+      var title = titles[i] ? titles[i].value.trim() : '';
+      if(!title){ alert('Pehle Title likho'); return; }
+      btn.textContent = 'Upload ho raha hai...';
+      btn.disabled = true;
+      var fd = new FormData();
+      fd.append('video', file);
+      fd.append('title', title);
+      fd.append('category', 'normal');
+      fd.append('isReporter', 'no');
+      try{
+        var res = await fetch('/api/upload', { method:'POST', body: fd });
+        var data = await res.json();
+        alert(data.ok ? 'Video godam me chali gayi! Number: ' + data.message_id : 'Nahi gayi: ' + (data.msg || 'Error'));
+      }catch(e){ alert('Error: ' + e.message); }
+      btn.textContent = 'Publish';
+      btn.disabled = false;
+    };
+  });
+})();
+</script>
+  
 <!-- NICHE WALA CODE - SABSE NICHE, SCRIPT SE PEHLE -->
 <div style="text-align:center; padding:10px; background:#000;">
   <details style="color:#fff;">
