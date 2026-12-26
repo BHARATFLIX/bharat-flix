@@ -824,7 +824,7 @@ var list=[
 {t:'Long 4 - Song 🎵',u:'https://www.w3schools.com/html/mov_bbb.mp4',p:'https://picsum.photos/seed/long4/800/450'},
 {t:'Long 5 - Cricket 🏏',u:'https://www.w3schools.com/html/movie.mp4',p:'https://picsum.photos/seed/long5/800/450'},
 {t:'Long 6 - Movie 🎬',u:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',p:'https://picsum.photos/seed/long6/800/450'}];
-var ab=0;
+var ab=0,chala=0;
 function bharo(){var h='';for(var n=1;n<=18;n++){var i=(ab+n)%list.length;
 h+='<div data-i="'+i+'" style="margin:0 -12px 20px;cursor:pointer"><img src="'+list[i].p+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="display:flex;gap:10px;padding:10px 12px 0"><div style="width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#ff6600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold">B</div><div><b style="font-size:15px">'+list[i].t+'</b><p style="margin:3px 0 0;font-size:12px;color:#555">BharatFlix • 1M Views</p></div></div></div>';}
 var box=d.querySelector('#ytNextList');box.innerHTML=h;
