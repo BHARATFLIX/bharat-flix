@@ -1850,7 +1850,9 @@ document.addEventListener('click', function(e) {
   if (e.target.closest('#installBtn')) return;
   if (e.target.closest('#loginBox, #signupBox, .login-popup, .login-popup-box, .login-input, .login-btn, .login-link')) return;
   if (e.target.closest('#loginBtn')) return;
-
+  if (document.fullscreenElement) return;
+  if (window._fsExit && Date.now() - window._fsExit < 1500) return;
+  if (e.target.closest('video')) return;
   if (!isInstalled()) {
     e.preventDefault();
     e.stopPropagation();
@@ -1871,6 +1873,9 @@ if (!localStorage.getItem('bharatflix_user')) {
     return;
   }
 }, true);
+  document.addEventListener('fullscreenchange', function(){
+  if (!document.fullscreenElement) window._fsExit = Date.now();
+});
 </script>
 <!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
   
