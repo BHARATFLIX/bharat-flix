@@ -1989,33 +1989,32 @@ async function saveUser(){
 }
 
 // ===== LOGIN - 1 CLICK = OPEN =====
-document.addEventListener('DOMContentLoaded', function(){
-  var lb=document.getElementById('loginBtn');
-  if(lb){
-    lb.onclick = async function(){
-      var id=document.getElementById('login_email').value.trim();
-      var pass=document.getElementById('login_password').value.trim();
-      if(!id || !pass){ alert("Please fill all fields"); return; }
+async function doLogin(){
+  try{
+    var id=document.getElementById('login_email').value.trim();
+    var pass=document.getElementById('login_password').value.trim();
+    if(!id || !pass){ alert("Please fill all fields"); return; }
 
-      var {data, error} = await supabaseClient.from('profiles')
-        .select('*')
-        .or('mobile_number.eq.'+id+',email.eq.'+id+',username.eq.'+id)
-        .eq('password', pass)
-        .maybeSingle();
+    var {data, error} = await supabaseClient.from('profiles')
+      .select('*')
+      .or('mobile_number.eq.'+id+',email.eq.'+id+',username.eq.'+id)
+      .eq('password', pass)
+      .maybeSingle();
 
-      if(error || !data){ alert("Wrong Mobile / Email / Password"); return; }
+    if(error){ alert("Error: " + error.message); return; }
+    if(!data){ alert("Wrong Mobile / Email / Password"); return; }
 
-      localStorage.setItem('bharatflix_user', JSON.stringify(data));
-      document.getElementById('loginBox').style.display='none';
-      document.getElementById('signupBox').style.display='none';
-      document.getElementById('forgotBox').style.display='none';
-      showBottomBar();
-      // SIRF 1 BAAR - NO 3 BAAR OK
-      alert("Welcome " + data.full_name);
-      location.reload();
-    };
+    localStorage.setItem('bharatflix_user', JSON.stringify(data));
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('signupBox').style.display='none';
+    document.getElementById('forgotBox').style.display='none';
+    showBottomBar();
+    alert("Welcome " + data.full_name);
+    location.reload();
+  }catch(e){
+    alert("Error: " + e.message);
   }
-});
+}
 
 // ===== FORGOT =====
 async function resetPassword(){
