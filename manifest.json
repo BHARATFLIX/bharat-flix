@@ -2,15 +2,15 @@
   "name": "BharatFlix",
   "short_name": "BharatFlix",
   "description": "BharatFlix - Watch Videos Like YouTube",
-  "start_url": "/bharat-flix/index.html",
-  "scope": "/bharat-flix/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "https://bharatflix.github.io/bharat-flix/apk-icon.png",
+      "src": "/apk-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
