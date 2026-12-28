@@ -1674,7 +1674,7 @@ window.addEventListener('popstate',function(){
         fd.append('index', index);
         fd.append('total', total);
         fd.append('title', title);
-        var res = await fetch('/api/chunk', { method:'POST', body: fd });
+        var res = await fetch('https://bharat-flix-one.vercel.app/api/chunk', { method:'POST', body: fd });
         var data = await res.json();
         if(data.ok) return data;
       }catch(e){}
