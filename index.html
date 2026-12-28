@@ -1677,6 +1677,7 @@ window.addEventListener('popstate',function(){
         var res = await fetch('https://bharat-flix-one.vercel.app/api/chunk', { method:'POST', body: fd });
         var data = await res.json();
         if(data.ok) return data;
+        alert('Server bola: ' + JSON.stringify(data)); return null;
       }catch(e){}
       await new Promise(function(r){ setTimeout(r, 2000); });
     }
