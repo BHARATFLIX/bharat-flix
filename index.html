@@ -1656,41 +1656,75 @@ window.addEventListener('popstate',function(){
 <!-- ===== UPLOAD FINAL END ===== -->
 
 <script>
-// ===== UPLOAD CHALU - FINAL =====
+<script>
+// ===== UPLOAD TUKDO ME - FINAL =====
 (function(){
   var files = document.querySelectorAll('#uploadForm input[type="file"][accept="video/*"]');
-var titles = document.querySelectorAll('#uploadForm input[placeholder^="Add Title"]');
+  var titles = document.querySelectorAll('#uploadForm input[placeholder^="Add Title"]');
   var btns = [];
   document.querySelectorAll('button').forEach(function(b){
     if(b.textContent.trim()==='Publish') btns.push(b);
   });
+
+  async function bhejoTukda(tukda, videoId, index, total, title){
+    for(var koshish=1; koshish<=3; koshish++){
+      try{
+        var fd = new FormData();
+        fd.append('chunk', tukda, 'tukda.bin');
+        fd.append('videoId', videoId);
+        fd.append('index', index);
+        fd.append('total', total);
+        fd.append('title', title);
+        var res = await fetch('/api/chunk', { method:'POST', body: fd });
+        var data = await res.json();
+        if(data.ok) return data;
+      }catch(e){}
+      await new Promise(function(r){ setTimeout(r, 2000); });
+    }
+    return null;
+  }
+
   btns.forEach(function(btn, i){
     btn.onclick = async function(){
       var file = files[i] && files[i].files[0];
       if(!file){ alert('Pehle Video chuno'); return; }
       var title = titles[i] ? titles[i].value.trim() : '';
       if(!title){ alert('Pehle Title likho'); return; }
-      btn.textContent = 'Upload ho raha hai...';
+
+      var TUKDA = 3 * 1024 * 1024;
+      var total = Math.ceil(file.size / TUKDA);
+      var videoId = 'BF' + Date.now();
+      var list = [];
       btn.disabled = true;
-      var fd = new FormData();
-      fd.append('video', file);
-      fd.append('title', title);
-      fd.append('category', 'normal');
-      fd.append('isReporter', 'no');
-      try{
-        var res = await fetch('/api/upload', { method:'POST', body: fd });
-        var data = await res.json();
-        alert(data.ok ? 'Video godam me chali gayi! Number: ' + data.message_id : 'Nahi gayi: ' + (data.msg || 'Error'));
-      }catch(e){ alert('Error: ' + e.message); }
-      btn.textContent = 'Publish';
-      btn.disabled = false;
+
+      for(var n=0; n<total; n++){
+        btn.textContent = 'Upload ho raha hai... ' + Math.round(n*100/total) + '% (' + (n+1) + '/' + total + ' tukde)';
+        var tukda = file.slice(n*TUKDA, (n+1)*TUKDA);
+        var data = await bhejoTukda(tukda, videoId, n, total, title);
+        if(!data){
+          alert('Tukda number ' + (n+1) + ' nahi gaya. Net check karke phir Publish dabao.');
+          btn.textContent = 'Publish'; btn.disabled = false; return;
+        }
+        list.push(data.file_id);
+      }
+
+      btn.textContent = 'List bhej raha hai...';
+      var listFile = new Blob([JSON.stringify({
+        videoId: videoId, title: title, size: file.size,
+        type: file.type, total: total, tukde: list
+      })], { type:'application/json' });
+      await bhejoTukda(listFile, videoId, 9999, total, 'LIST-' + title);
+
+      alert('Video godam me chali gayi!\nNumber: ' + videoId + '\nTukde: ' + total);
+      btn.textContent = 'Publish'; btn.disabled = false;
     };
   });
+
   var up=document.getElementById('uploadFile');
-if(up){up.addEventListener('click',function(e){
-e.preventDefault();
-document.getElementById('uploadForm').style.display='block';
-},true);}
+  if(up){up.addEventListener('click',function(e){
+    e.preventDefault();
+    document.getElementById('uploadForm').style.display='block';
+  },true);}
 })();
 </script>
   
