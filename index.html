@@ -1727,6 +1727,70 @@ window.addEventListener('popstate',function(){
   },true);}
 })();
 </script>
+
+<script>
+// ===== UPLOAD ARCHIVE GODAM ME =====
+(function(){
+  var files = document.querySelectorAll('#uploadForm input[type="file"][accept="video/*"]');
+  var titles = document.querySelectorAll('#uploadForm input[placeholder^="Add Title"]');
+  var btns = [];
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.trim()==='Publish') btns.push(b);
+  });
+
+  function chabi(naam, sawal){
+    var v = localStorage.getItem(naam);
+    if(!v){ v = prompt(sawal); if(v) localStorage.setItem(naam, v.trim()); }
+    return v ? v.trim() : '';
+  }
+
+  btns.forEach(function(btn, i){
+    btn.onclick = function(){
+      var file = files[i] && files[i].files[0];
+      if(!file){ alert('Pehle Video chuno'); return; }
+      var title = titles[i] ? titles[i].value.trim() : '';
+      if(!title){ alert('Pehle Title likho'); return; }
+
+      var ak = chabi('archive_access', 'Access Key dalo (pehli chabi)');
+      if(!ak){ alert('Access Key bina nahi hoga'); return; }
+      var sk = chabi('archive_secret', 'Secret Key dalo (dusri chabi)');
+      if(!sk){ alert('Secret Key bina nahi hoga'); return; }
+
+      var id = 'bharatflix-' + Date.now();
+      var naam = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      var url = 'https://s3.us.archive.org/' + id + '/' + naam;
+      var link = 'https://archive.org/download/' + id + '/' + naam;
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('PUT', url, true);
+      xhr.setRequestHeader('Authorization', 'LOW ' + ak + ':' + sk);
+      xhr.setRequestHeader('x-archive-auto-make-bucket', '1');
+      xhr.setRequestHeader('x-archive-meta-title', title);
+      xhr.setRequestHeader('x-archive-meta-mediatype', 'movies');
+      xhr.setRequestHeader('x-archive-meta-description', title);
+
+      btn.disabled = true;
+      xhr.upload.onprogress = function(e){
+        if(e.lengthComputable)
+          btn.textContent = 'Godam ja rahi hai... ' + Math.round(e.loaded*100/e.total) + '%';
+      };
+      xhr.onload = function(){
+        btn.disabled = false; btn.textContent = 'Publish';
+        if(xhr.status===200 || xhr.status===201){
+          prompt('Video godam me chali gayi! Ye Link copy kar lo:', link);
+        }else{
+          alert('Godam bola: ' + xhr.status + ' ' + xhr.responseText.slice(0,200));
+        }
+      };
+      xhr.onerror = function(){
+        btn.disabled = false; btn.textContent = 'Publish';
+        alert('Net ya chabi me gadbad. Phir Publish dabao.');
+      };
+      xhr.send(file);
+    };
+  });
+})();
+</script>
   
 <!-- NICHE WALA CODE - SABSE NICHE, SCRIPT SE PEHLE -->
 <div style="text-align:center; padding:10px; background:#000;">
