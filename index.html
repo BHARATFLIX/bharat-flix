@@ -1984,6 +1984,20 @@ async function doLogin(){
   }
 }
 
+// ===== NAYA = SIGNUP, PURANA = LOGIN =====
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+    if(!installed) return;
+    if(localStorage.getItem('bharatflix_user')) return;
+    if(localStorage.getItem('bharatflix_ever_signed_up')){
+      showLogin();
+    }else{
+      showSignup();
+    }
+  },600);
+});
+  
 // ===== FORGOT =====
 async function resetPassword(){
   var id=document.getElementById('forgot_mobile').value.trim();
