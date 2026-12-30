@@ -1792,23 +1792,24 @@ function isInstalled(){
 function updateInstallBtn(){
   var b=document.getElementById('installBtn');
   if(b) b.style.display=isInstalled()?'none':'block';
-  var box=document.getElementById('installBox');
 }
-updateInstallBtn();
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  window.deferredPrompt=e;
+  updateInstallBtn();
+});
 async function installKaro(){
-  if(window.deferredPrompt){
-    window.deferredPrompt.prompt();
-    await window.deferredPrompt.userChoice;
-    window.deferredPrompt=null;
-    updateInstallBtn();
-  }else{
-    alert('Install taiyaar ho raha hai, 10 second ruko, phir Install dabao');
-  }
+  if(!window.deferredPrompt)return;
+  window.deferredPrompt.prompt();
+  await window.deferredPrompt.userChoice;
+  window.deferredPrompt=null;
+  updateInstallBtn();
 }
 document.addEventListener('click',function(e){
-  if(e.target.closest('#installBtn,#installNowBtn')){ installKaro(); }
+  if(e.target.closest('#installBtn,#installNowBtn')) installKaro();
 });
 window.addEventListener('appinstalled',updateInstallBtn);
+updateInstallBtn();
 
 document.addEventListener('click',function(e){
   if(e.target.closest('#installBtn,#installNowBtn,#installBox')) return;
@@ -1819,7 +1820,8 @@ document.addEventListener('click',function(e){
   if(e.target.closest('video')) return;
   if(!isInstalled()){
     e.preventDefault(); e.stopPropagation();
-    alert('Pehle Install Karo - Bina Install Ke Kuch Nahi Chalega');
+    var box=document.getElementById('installBox');
+    if(box) box.style.display='flex';
     return;
   }
   if(!localStorage.getItem('bharatflix_user')){
