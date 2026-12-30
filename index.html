@@ -109,8 +109,7 @@ body{top:0 !important;}
 .about-wrap{padding:10px;}
 .about-wrap p{font-size:14px;line-height:1.6;}
 
-<!-- ===== INSTALL STYLE START ===== -->
-<style>
+/* INSTALL BUTTON */
 .install-now-btn{
   background:#007BFF;
   color:#FFFFFF;
@@ -122,9 +121,15 @@ body{top:0 !important;}
   margin-top:10px;
 }
 </style>
-<!-- ===== INSTALL STYLE END ===== -->
-  
-</style>
+
+<!-- INSTALL SIGNAL - SABSE PEHLE PAKDO -->
+<script>
+window.deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  window.deferredPrompt=e;
+});
+</script>
 </head>
 <body>
 
