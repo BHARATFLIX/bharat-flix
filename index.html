@@ -1838,6 +1838,17 @@ document.addEventListener('click',function(e){
 document.addEventListener('fullscreenchange',function(){
   if(!document.fullscreenElement) window._fsExit=Date.now();
 });
+  window.addEventListener('load',function(){
+  if(!isInstalled())return;
+  if(localStorage.getItem('bharatflix_user'))return;
+  if(localStorage.getItem('bharatflix_ever_signed_up')){
+    var lb=document.getElementById('loginBox');
+    if(lb){ lb.style.display='flex'; document.body.classList.add('login-open'); }
+  }else{
+    var sb=document.getElementById('signupBox');
+    if(sb){ sb.style.display='flex'; document.body.classList.add('login-open'); }
+  }
+});
 </script>
 <!-- ===== INSTALL + LOGIN GATE END ===== -->
   
