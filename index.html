@@ -1786,81 +1786,61 @@ document.addEventListener('click', function(e){
   }
 </script>
 
-<!-- ===== INSTALL + LOGIN GATE START - NEW ===== -->
+<!-- ===== INSTALL + LOGIN GATE - SAAF WALA ===== -->
 <script>
-let deferredPrompt;
-
-function isInstalled() {
-  if (window.matchMedia('(display-mode: standalone)').matches) return true;
-  return false;
+function isInstalled(){
+  return window.matchMedia('(display-mode: standalone)').matches;
 }
-
-function updateInstallBtn() {
-  let btn = document.getElementById('installBtn');
-  if (!btn) return;
-  if (isInstalled()) {
-    btn.style.display = 'none';
-  } else {
-    btn.style.display = 'block';
-  }
+function updateInstallBtn(){
+  var b=document.getElementById('installBtn');
+  if(b) b.style.display=isInstalled()?'none':'block';
+  var box=document.getElementById('installBox');
+  if(box) box.style.display=isInstalled()?'none':'block';
 }
 updateInstallBtn();
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  let b = document.getElementById('installBtn');
-  if(b) b.style.display = 'block';
-});
-
-document.getElementById('installBtn').addEventListener('click', async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
+async function installKaro(){
+  if(window.deferredPrompt){
+    window.deferredPrompt.prompt();
+    await window.deferredPrompt.userChoice;
+    window.deferredPrompt=null;
     updateInstallBtn();
-  } else {
-    alert('Install karne ke liye - Upar 3 Dots dabao - Add to Home Screen dabao');
+  }else{
+    alert('Install taiyaar ho raha hai, 10 second ruko, phir Install dabao');
   }
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#installBtn,#installNowBtn')){ installKaro(); }
 });
+window.addEventListener('appinstalled',updateInstallBtn);
 
-window.addEventListener('appinstalled', () => {
-  updateInstallBtn();
-});
-
-// LOCK - FINAL - Tumhare Phone Jesa
-document.addEventListener('click', function(e) {
-  if (e.target.closest('#installBtn')) return;
-  if (e.target.closest('#loginBox, #signupBox, .login-popup, .login-popup-box, .login-input, .login-btn, .login-link')) return;
-  if (e.target.closest('#loginBtn')) return;
-  if (document.fullscreenElement) return;
-  if (window._fsExit && Date.now() - window._fsExit < 1500) return;
-  if (e.target.closest('video')) return;
-  if (!isInstalled()) {
-    e.preventDefault();
-    e.stopPropagation();
+document.addEventListener('click',function(e){
+  if(e.target.closest('#installBtn,#installNowBtn,#installBox')) return;
+  if(e.target.closest('#loginBox,#signupBox,.login-popup,.login-popup-box,.login-input,.login-btn,.login-link')) return;
+  if(e.target.closest('#loginBtn')) return;
+  if(document.fullscreenElement) return;
+  if(window._fsExit && Date.now()-window._fsExit<1500) return;
+  if(e.target.closest('video')) return;
+  if(!isInstalled()){
+    e.preventDefault(); e.stopPropagation();
     alert('Pehle Install Karo - Bina Install Ke Kuch Nahi Chalega');
     return;
   }
-
-if (!localStorage.getItem('bharatflix_user')) {
-    e.preventDefault();
-    e.stopPropagation();
-    if (localStorage.getItem('bharatflix_ever_signed_up')) {
-      let lb = document.getElementById('loginBox');
+  if(!localStorage.getItem('bharatflix_user')){
+    e.preventDefault(); e.stopPropagation();
+    if(localStorage.getItem('bharatflix_ever_signed_up')){
+      var lb=document.getElementById('loginBox');
       if(lb){ lb.style.display='flex'; document.body.classList.add('login-open'); }
-    } else {
-      let sb = document.getElementById('signupBox');
+    }else{
+      var sb=document.getElementById('signupBox');
       if(sb){ sb.style.display='flex'; document.body.classList.add('login-open'); }
     }
-    return;
   }
-}, true);
-  document.addEventListener('fullscreenchange', function(){
-  if (!document.fullscreenElement) window._fsExit = Date.now();
+},true);
+document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement) window._fsExit=Date.now();
 });
 </script>
-<!-- ===== INSTALL + LOGIN GATE END - NEW ===== -->
+<!-- ===== INSTALL + LOGIN GATE END ===== -->
   
 <!-- ===== PROFILE STYLE + SCRIPT - FINAL ===== -->
 <style>
