@@ -833,7 +833,7 @@ if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHist
 <span onclick="document.getElementById('youPage').style.display='none'" style="font-size:24px;">✕</span>
 </div>
 <div style="display:flex;gap:14px;align-items:center;padding:6px 16px;">
-<img id="youPhoto" src="https://picsum.photos/seed/bharatflix/200/200" onclick="document.getElementById('photoFile').click()" style="width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eee;">
+<img id="youPhoto" onclick="document.getElementById('photoFile').click()" style="width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eee;">
 <div>
 <b id="youName" style="font-size:19px;">BharatFlix User</b>
 <p id="youId" style="margin:4px 0;color:#555;font-size:13px;">@BharatFlix</p>
@@ -843,11 +843,7 @@ if(bYou)bYou.onclick=function(){alert('👤 You - BharatFlix\n\nMeri Video\nHist
 <input id="photoFile" type="file" accept="image/*" style="display:none;">
 <div style="padding:10px 16px;line-height:3.2;font-size:16px;">
 <div id="youChannel" onclick="channelDabao()">📺 &nbsp;Create Channel</div>
-<div onclick="alert('🎬 Meri Video yahan aayegi')">🎬 &nbsp;Meri Video</div>
-<div onclick="alert('🕘 History yahan aayegi')">🕘 &nbsp;History</div>
-<div onclick="alert('🔖 Save ki hui Video yahan aayegi')">🔖 &nbsp;Save Ki Hui</div>
-<div onclick="alert('⬇️ Download yahan aayega')">⬇️ &nbsp;Download</div>
-<div onclick="alert('👍 Like ki hui Video yahan aayegi')">👍 &nbsp;Like Ki Hui</div>
+<div id="youDashboard" onclick="dashboardKholo()" style="display:none;">📊 &nbsp;Dashboard</div>
 </div></div>
 
 <script>
@@ -878,7 +874,9 @@ function youButtonPhoto(){
   bYou.children[0].innerHTML='<img src="'+p+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
 }
 function channelNaamBadlo(){
-  document.getElementById('youChannel').innerHTML=localStorage.getItem('bfChannel')?'📺 &nbsp;Your Channel':'📺 &nbsp;Create Channel';
+  var hai=localStorage.getItem('bfChannel');
+  document.getElementById('youChannel').innerHTML=hai?'📺 &nbsp;Your Channel':'📺 &nbsp;Create Channel';
+  document.getElementById('youDashboard').style.display=hai?'block':'none';
 }
 function channelDabao(){
   document.getElementById('youPage').style.display='none';
