@@ -1263,16 +1263,22 @@ async function dusriCountryLoadKaro(naam){
   state.onchange=async function(){
     var stateNaam=state.value.replace(/^\d+\.\s*/,'');
     district.innerHTML='<option>District Aa Raha Hai...</option>';
+    var sheher=[];
     try{
       var r2=await fetch('https://countriesnow.space/api/v0.1/countries/state/cities/q?country='+encodeURIComponent(chApiName[naam]||naam)+'&state='+encodeURIComponent(stateNaam));
       var j2=await r2.json();
-      var sheher=j2.data||[];
-      district.innerHTML='<option>Jila Chuno</option>';
-      if(sheher.length)sheher.forEach(function(d,i){district.innerHTML+='<option>'+(i+1)+'. '+d+'</option>';});
-      else district.innerHTML+='<option>Other - City Me Likho</option>';
-    }catch(e){
-      district.innerHTML='<option>Jila Chuno</option><option>Other - City Me Likho</option>';
+      sheher=j2.data||[];
+    }catch(e){}
+    if(!sheher.length){
+      try{
+        var r3=await fetch('https://countriesnow.space/api/v0.1/countries/cities/q?country='+encodeURIComponent(chApiName[naam]||naam));
+        var j3=await r3.json();
+        sheher=j3.data||[];
+      }catch(e){}
     }
+    district.innerHTML='<option>Jila Chuno</option>';
+    if(sheher.length)sheher.forEach(function(d,i){district.innerHTML+='<option>'+(i+1)+'. '+d+'</option>';});
+    else district.innerHTML+='<option>1. '+stateNaam+'</option><option>Other - City Me Likho</option>';
   };
 }
 function countryBadla(){
