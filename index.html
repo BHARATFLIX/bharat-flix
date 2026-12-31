@@ -1320,7 +1320,7 @@ channelFormKholo=function(){puranaForm2();countryBadla();};
 </script>
 <!-- ===== YOU BUTTON + COUNTRY STATE JILA END ===== -->
 
-<!-- ===== CHANNEL FORM BACK - BharatFlix ===== -->
+<!-- ===== CHANNEL FORM BACK - BharatFlix - FINAL ===== -->
 <script>
 function formBandKaro(){
   var f=document.getElementById('channelFormPage');
@@ -1332,7 +1332,8 @@ function formBandKaro(){
 var backBtn=document.createElement('div');
 backBtn.id='formBackBtn';
 backBtn.innerHTML='⬅ BACK';
-  backBtn.style.cssText='display:none;position:fixed;top:10px;left:10px;z-index:100010;padding:8px 18px;text-align:center;font-size:16px;font-weight:900;background:#000;color:#fff;border:2px solid #fff;border-radius:30px;box-shadow:0 3px 12px rgba(0,0,0,.5);cursor:pointer;';
+backBtn.style.cssText='display:none;position:fixed;top:10px;left:10px;z-index:100010;padding:8px 18px;text-align:center;font-size:16px;font-weight:900;background:#000;color:#fff;border:2px solid #fff;border-radius:30px;box-shadow:0 3px 12px rgba(0,0,0,.5);cursor:pointer;';
+backBtn.onclick=function(){formBandKaro();};
 document.body.appendChild(backBtn);
 var puranaForm3=channelFormKholo;
 channelFormKholo=function(){
