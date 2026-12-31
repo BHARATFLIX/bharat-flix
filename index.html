@@ -1017,8 +1017,13 @@ if(window.bYou){
 </div>
 <!-- ===== CHANNEL FORM END - BINA SCRIPT KE ===== -->
 
-  <!-- ===== CHANNEL FORM SCRIPT - BharatFlix ===== -->
+<!-- ===== CHANNEL FORM SCRIPT - BharatFlix - FINAL GODAM WALA ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+var client = window.supabase.createClient(
+  'https://noujvlvcddquyubwzsjm.supabase.co',
+  'sb_publishable_6t6kOZb-zzpiJu1DbluHUw_9dh8jJ37'
+);
 var cfBox=null;
 document.querySelectorAll('div').forEach(function(d){
   if(d.textContent.indexOf('Channel Form - Pura')>-1 && d.children.length<5)cfBox=d;
@@ -1030,7 +1035,7 @@ if(cfWrap){
   cfWrap.style.cssText='display:none;position:fixed;inset:0;z-index:100004;overflow-y:auto;background:#f9f9f9;';
 }
 var cfInputs=cfWrap?cfWrap.querySelectorAll('input,select,textarea,button'):[];
-var cfNaam=['bannerFile','profileFile','chNameIn','chHandleIn','chDescIn','chCatIn','typePublic','typePrivate','typeUnlisted','chLinkIn','chEmailIn','chMobileIn','dobDin','dobMahina','dobSaal','dobDate','genderGents','genderLadies','genderOther','countryIn','stateIn','districtIn','cityIn','pincodeIn','agreeIn','doneBtn','editBtn'];
+var cfNaam=['bannerFile','profileFile','chNameIn','chHandleIn','chDescIn','bioIn','chCatIn','typePublic','typePrivate','typeUnlisted','chLinkIn','chEmailIn','chMobileIn','dobDin','dobMahina','dobSaal','dobDate','genderGents','genderLadies','genderOther','countryIn','stateIn','districtIn','cityIn','pincodeIn','agreeIn','doneBtn','editBtn'];
 cfInputs.forEach(function(el,i){if(cfNaam[i])el.id=cfNaam[i];});
 if(document.getElementById('dobDate'))document.getElementById('dobDate').style.display='none';
 var saal=document.getElementById('dobSaal');
@@ -1057,16 +1062,35 @@ if(cfWrap){
 function channelFormKholo(){
   document.getElementById('channelFormPage').style.display='block';
 }
+function cfVal(id){var e=document.getElementById(id);return e?e.value:'';}
 var done=document.getElementById('doneBtn');
-if(done)done.onclick=function(){
-  var naam=document.getElementById('chNameIn').value.trim();
+if(done)done.onclick=async function(){
+  var naam=cfVal('chNameIn').trim();
   if(!naam){alert('Channel Name likho');return;}
   if(!document.getElementById('agreeIn').checked){alert('I Agree par tick karo');return;}
-  var data={name:naam,handle:document.getElementById('chHandleIn').value,desc:document.getElementById('chDescIn').value,cat:document.getElementById('chCatIn').value,country:document.getElementById('countryIn').value,state:document.getElementById('stateIn').value,district:document.getElementById('districtIn').value,city:document.getElementById('cityIn').value};
+  var gender=document.querySelector('input[name="gender"]:checked');
+  var data={
+    name:naam,
+    handle:cfVal('chHandleIn'),
+    description:cfVal('chDescIn'),
+    bio:cfVal('bioIn'),
+    category:cfVal('chCatIn'),
+    website:cfVal('chLinkIn'),
+    email:cfVal('chEmailIn'),
+    mobile:cfVal('chMobileIn'),
+    gender:gender?gender.value:'',
+    country:cfVal('countryIn'),
+    state:cfVal('stateIn'),
+    district:cfVal('districtIn'),
+    city:cfVal('cityIn'),
+    pincode:cfVal('pincodeIn')
+  };
   localStorage.setItem('bfChannel',JSON.stringify(data));
   localStorage.setItem('bfName',naam);
+  var r=await client.from('channels').insert([data]);
   document.getElementById('channelFormPage').style.display='none';
-  alert('🎉 Channel Ban Gaya\n'+naam+'\n'+data.handle);
+  if(r.error)alert('Channel Phone Me Ban Gaya\nGodam Me Nahi Gaya: '+r.error.message);
+  else alert('🎉 Channel Ban Gaya\nGodam Me Bhi Gaya\n'+naam+'\n'+data.handle);
   if(window.channelKholo)channelKholo();
 };
 var edit=document.getElementById('editBtn');
@@ -1080,7 +1104,7 @@ if(window.channelKholo){
 }
 </script>
 <!-- ===== CHANNEL FORM SCRIPT END ===== -->
-
+  
 <!-- ===== CHANNEL AUTO FIX - BharatFlix ===== -->
 <script>
 function autoBharo(){
