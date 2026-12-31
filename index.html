@@ -1085,19 +1085,20 @@ if(window.channelKholo){
 </script>
 <!-- ===== CHANNEL FORM SCRIPT END ===== -->
 
-  <!-- ===== CHANNEL AUTO FIX - BharatFlix ===== -->
+<!-- ===== CHANNEL AUTO FIX - BharatFlix ===== -->
 <script>
 function autoBharo(){
   var mila={};
   function dhoondo(o){
     if(!o||typeof o!='object')return;
     for(var k in o){
-      var v=o[k];
+      var v=o[k],kk=k.toLowerCase();
       if(typeof v=='string'||typeof v=='number'){
-        if(!mila.email && k.toLowerCase().indexOf('email')>-1)mila.email=v;
-        if(!mila.mobile && (k.toLowerCase().indexOf('mobile')>-1||k.toLowerCase().indexOf('phone')>-1))mila.mobile=v;
-        if(!mila.dob && (k.toLowerCase().indexOf('dob')>-1||k.toLowerCase().indexOf('birth')>-1))mila.dob=v;
-        if(!mila.gender && k.toLowerCase().indexOf('gender')>-1)mila.gender=v;
+        if(!mila.email && kk.indexOf('email')>-1)mila.email=v;
+        if(!mila.mobile && (kk.indexOf('mobile')>-1||kk.indexOf('phone')>-1))mila.mobile=v;
+        if(!mila.dob && (kk.indexOf('dob')>-1||kk.indexOf('birth')>-1))mila.dob=v;
+        if(!mila.gender && kk.indexOf('gender')>-1)mila.gender=v;
+        if(!mila.photo && typeof v=='string' && v.indexOf('http')==0 && (kk.indexOf('avatar')>-1||kk.indexOf('photo')>-1||kk.indexOf('picture')>-1||kk.indexOf('profile')>-1))mila.photo=v;
       }
       dhoondo(v);
     }
@@ -1109,6 +1110,13 @@ function autoBharo(){
   var mo=document.getElementById('chMobileIn');
   if(em&&mila.email&&!em.value)em.value=mila.email;
   if(mo&&mila.mobile&&!mo.value){mo.value=mila.mobile;mo.readOnly=true;mo.style.background='#f2f2f2';}
+  if(mila.photo){
+    window.bfProfilePhoto=mila.photo;
+    ['chProfilePreview','profilePreview','chPhotoPreview','profilePhotoPreview','chProfileImg','profileImg'].forEach(function(id){
+      var img=document.getElementById(id);
+      if(img){img.src=mila.photo;img.style.display='block';}
+    });
+  }
   if(mila.dob){
     var d=new Date(mila.dob);
     if(!isNaN(d)){
@@ -1131,9 +1139,7 @@ async function supabaseAuto(){
   if(client&&client.auth){
     try{
       var r=await client.auth.getUser();
-      if(r.data&&r.data.user){
-        localStorage.setItem('bfUser',JSON.stringify(r.data.user));
-      }
+      if(r.data&&r.data.user)localStorage.setItem('bfUser',JSON.stringify(r.data.user));
     }catch(e){}
   }
   autoBharo();
