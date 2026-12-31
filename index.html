@@ -1054,11 +1054,6 @@ if(cfWrap){
   }
 }
 function channelFormKholo(){
-  var n=localStorage.getItem('bfName')||'';
-  if(n&&document.getElementById('chNameIn')&&!document.getElementById('chNameIn').value){
-    document.getElementById('chNameIn').value=n;
-    document.getElementById('chHandleIn').value='@'+n.replace(/\s+/g,'');
-  }
   document.getElementById('channelFormPage').style.display='block';
 }
 var done=document.getElementById('doneBtn');
